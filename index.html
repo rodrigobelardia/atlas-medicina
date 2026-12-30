@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<style>
+:root{--ink:#142f32;--sub:#596b6f;--pine:#09645a;--light:#e6f3ea;--line:#dee6e2;--paper:#f6f8f5;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
+a,button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;transition:background .16s,box-shadow .16s,transform .16s}button{border:none;padding:0;background:none;text-align:inherit}a,button,.flex,.primary,.row,.chip{display:inline-flex;align-items:center;gap:9px}button:hover,a:hover{color:var(--pine)}button:active,.primary:active{transform:translateY(1px)}:focus-visible{outline:3px solid #da8837;outline-offset:3px}svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1184px,92%);margin:auto}.row{display:flex;justify-content:space-between}.top{height:78px}.logo{font: bold 32px/1 var(--serif);letter-spacing:-1.4px;gap:10px}.logo svg{width:38px;height:38px}nav{display:flex;height:100%;gap:clamp(16px,2.8vw,40px)}nav a{font-size:15px;font-weight:500;color:var(--sub);border-bottom:3px solid transparent;padding-top:3px}nav a.active{font-weight:650;border-color:var(--pine);color:var(--pine)}
+.tools{gap:20px}.avatar,.icon,.badge{display:inline-grid;place-items:center;flex:none}.avatar{border-radius:50%;width:39px;height:39px;background:#d7e9df;color:#155549;font-weight:700;font-size:14px}.icon{border-radius:10px;width:34px;height:34px}.icon:hover,.avatar:hover{background:#edf3ef}.tools .i{width:22px;height:22px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,3vw,45px)/1.16 var(--serif);letter-spacing:-1.5px}h1 em{color:var(--pine);font-style:normal}.intro{margin:34px 0 25px;flex-wrap:wrap}.date{color:var(--sub);font-size:14px;gap:10px}.date svg{color:var(--pine)}h2{font-size:21px;font-weight:650;letter-spacing:-.65px;line-height:1.3}h3{font-size:17px;letter-spacing:-.25px}.muted,small{color:var(--sub)}small{font-size:13px}.kicker{font-size:11px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase}
+.duo{display:grid;grid-template-columns:1.8fr 1fr;gap:24px}.box{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:0 3px 7px #15373904}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 90% 5%,#246f68,transparent 65%),linear-gradient(125deg,#103f40,#0c504a);border-radius:21px;color:white;display:flex;align-items:center;padding:36px 5.3%;min-height:356px}
+#art{width:49%;position:absolute;right:1%;top:50%;transform:translateY(-50%);z-index:-1}.hero .copy{width:57%}.hero .kicker{color:#c3edda;gap:8px}.hero h2{font:normal clamp(39px,3.75vw,56px)/1.025 var(--serif);letter-spacing:-1.5px;margin:22px 0 13px;text-wrap:balance;overflow-wrap:anywhere}.hero h2.long{font-size:clamp(30px,2.7vw,40px)}.hero .topic{color:#c3e6dc;font-size:15px;margin:0 0 17px}.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#ecf7f1}.meta .flex{gap:6px}.meta .i{width:16px;height:16px}.hero .primary{margin-top:27px;background:#d4f4bb;color:#133c32;font-weight:650;gap:18px;padding:13px 21px}.hero .primary:hover{background:#ecffdb}.primary,.secondary{padding:11px 17px;justify-content:center;border-radius:10px;font-weight:600;font-size:14px}.primary{color:white;background:var(--pine)}.primary:hover{color:white;background:#0c4842}.secondary{background:white;border:1px solid var(--line);color:var(--pine)}.secondary:hover{background:#f0f5f2}
+.plan{padding:23px 25px 18px;min-width:0}.plan>.row:first-child{margin-bottom:15px}.add{background:#edf5f0;color:var(--pine);border-radius:50%}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{display:flex;flex-direction:column;gap:3px;padding:6px 0 4px;border-radius:12px;font-size:16px;font-weight:600}.day span{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--sub)}.day:hover{background:var(--paper)}.day.chosen{background:var(--pine);color:white}.day.chosen span{color:#e3f5ed}.day i{width:4px;height:4px;border-radius:50%}.day i.dot{background:#e5a056}
+.line{border-top:1px solid var(--line);margin:17px 0 6px}.task{display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px}.task .desc{font-weight:500;flex:1;overflow-wrap:anywhere}.task small{font-size:12px;white-space:nowrap}.done .desc{text-decoration:line-through;color:var(--sub)}.tick{width:19px;height:19px;border-radius:6px;justify-content:center;color:white;border:1.5px solid #a8bcb5;flex:none}.tick:hover{border-color:var(--pine)}.tick.on{background:var(--pine);border-color:var(--pine);color:white}.tick .i{width:14px;stroke-width:3}.textlink{font-size:14px;font-weight:600;color:var(--pine)}.textlink .i{width:16px}.textlink:hover{text-decoration:underline}.plan .textlink{margin-top:12px}.empty{padding:25px 0;color:var(--sub)}.sec{margin:32px 0 17px}
+.courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.course{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px;gap:18px;border-radius:16px;position:relative}.course:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 8px 24px #1537390d;border-color:#a8c5ba}.course h3{font-size:17px;line-height:1.26;max-width:168px;min-height:2.52em}.course small{margin-top:auto}.badge{width:45px;height:45px;border-radius:14px;background:var(--bg);color:var(--color)}.badge .i{width:25px;height:25px}.course .row>.i{color:#738581;width:18px}.course .row{align-items:flex-start}.course .row>.i{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.item{padding:20px;border-radius:15px;gap:16px}.item .grow,.grow{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;margin-top:3px}.links{display:flex;flex-wrap:wrap;gap:12px 22px}.links a{font-size:14px;font-weight:600;color:var(--pine)}.links .i{width:16px}.links a:hover{text-decoration:underline}footer{margin:34px 0 26px;padding:19px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;flex-wrap:wrap}
+.padded{padding:24px}.stack{display:grid;gap:12px}.filters{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.filters input{flex:1;min-width:min(100%,230px)}input,textarea,select{background:white;border:1px solid #cbd9d4;border-radius:10px;padding:11px 13px;max-width:100%}textarea{resize:vertical;min-height:150px;width:100%}label{display:grid;gap:5px;font-size:14px;font-weight:600}label>*{font-weight:400}dialog{padding:0;border:1px solid var(--line);border-radius:20px;width:min(620px,95%);max-height:88dvh;color:var(--ink);box-shadow:0 20px 100px #0b393535}dialog::backdrop{background:#0d252b70;backdrop-filter:blur(4px)}dialog>.row{padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1}dialog h2{font-size:19px}dialog .padded{display:grid;gap:16px}.danger{color:#a5372a}.alert{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#143c38;color:white;border-radius:12px;padding:13px 20px;z-index:5;box-shadow:0 3px 20px #0a35392a;width:max-content;max-width:94%}
+.reading{max-width:810px;margin:28px auto;display:grid;gap:18px}.article{font-size:17px;line-height:1.7;padding:clamp(18px,4vw,46px);overflow-wrap:anywhere}.article h2{margin:26px 0 14px}.article p{margin:10px 0}.article li{margin:10px 0}.article ol,.article ul{padding-left:24px}.article table{border-collapse:collapse;font-size:15px}.article td,.article th{padding:9px;border-bottom:1px solid var(--line)}.article aside,details{background:#edf5ef;padding:16px;border-radius:13px;margin:14px 0}summary{cursor:pointer;font-weight:650;color:var(--pine)}.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:30px}.flash p{font:normal clamp(24px,3vw,34px)/1.3 var(--serif);max-width:650px}.flash.back{background:#e9f4eb}.compact{display:flex;gap:10px;flex-wrap:wrap}.note{white-space:pre-wrap;overflow-wrap:anywhere}.doc{display:flex;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;overflow-wrap:anywhere}.doc:last-child{border:0}.doc .i{color:var(--pine)}.chip{font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;background:var(--light);color:var(--pine)}.wide{width:100%}
+@media(max-width:1080px){.duo{grid-template-columns:1.55fr 1fr;gap:16px}.plan{padding:18px}.hero{padding:28px;min-height:330px}.meta{gap:9px}.course{padding:15px}.course h3{font-size:15px}.courses{gap:10px}nav{gap:17px}.tools{gap:9px}}
+@media(max-width:900px){.top{flex-wrap:wrap;height:auto;padding-top:14px}.logo{font-size:28px}.logo svg{width:34px}nav{order:3;width:100%;justify-content:space-between;height:51px;gap:0}nav a{font-size:14px}.duo{grid-template-columns:1fr}.hero{padding:34px;min-height:325px}#art{height:98%}.hero h2{font-size:47px}.plan{padding:20px 24px}.task{min-height:44px}.courses{grid-template-columns:repeat(3,1fr)}.course{padding:19px}.grid{grid-template-columns:1fr}.date{font-size:13px}}
+@media(max-width:590px){.wrap{width:91%}.intro{margin:21px 0 17px;gap:7px}.intro h1{font-size:33px}.date{font-size:13px}.intro .date{width:100%}nav a{flex-direction:column;gap:2px;font-size:11px;justify-content:center}nav{height:57px}.hero{padding:24px 20px;min-height:288px}.hero h2,.hero h2.long{font-size:clamp(25px,7.4vw,38px);margin:18px 0 10px;letter-spacing:-.8px}.hero .copy{width:64%}.hero .topic{font-size:12px;margin:0 0 12px}.hero .primary{padding:11px 14px;margin-top:20px}.hero .meta{gap:6px 10px;font-size:12px}#art{width:48%;right:-5%;top:44%}.plan{padding:18px}.course h3{font-size:16px}.courses{grid-template-columns:repeat(2,1fr)}.course{padding:16px;gap:12px}.sec{margin:24px 0 14px}.sec h2,h2{font-size:19px}.textlink{font-size:13px}.article{font-size:16px}.article td{font-size:13px;padding:6px 3px}.padded{padding:17px}.item{padding:14px;gap:12px}.item h3{font-size:15px}.task{gap:9px}.item .badge{width:36px;height:36px}.item .badge .i{width:21px}.smallhide{display:none}.task small{font-size:11px}.reading .row{flex-wrap:wrap}}
+@media(max-width:470px){.plan>.row:first-child{flex-wrap:wrap}.duo,.grid{grid-template-columns:minmax(0,1fr)}.plan{padding:16px}.task .desc{min-width:0}.intro .secondary{padding:8px 12px}.days{gap:1px}.day{font-size:14px}.day span{font-size:10px}.flash{padding:18px}.compact{gap:6px}.compact button{padding:10px}.doc{font-size:14px;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font-size:16px}.kicker,.day span{font-size:12px}.task small,small{font-size:13px}.day{font-size:16px}.tools{gap:10px}.doc>.textlink{min-height:42px}.course .row{align-items:center}.hero .primary{gap:0}.day span{letter-spacing:0}.links button{font-weight:600;color:var(--pine)}.task .desc,.doc .grow{min-width:0;overflow-wrap:anywhere}
+select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27%3E%3Cpath d=%27M4 6l5 5 5-5%27 fill=%27none%27 stroke=%27%230b6156%27 stroke-width=%272%27/%3E%3C/svg%3E") right 10px center no-repeat}
+@media(max-width:590px){nav a{font-size:12px}.day span{font-size:12px}.hero .topic,.hero .meta{font-size:13px}.doc{flex-wrap:wrap}.doc .grow{flex-basis:42%}.hero h2.long{font-size:24px}.course{padding:13px}.course h3{overflow-wrap:anywhere}.tools{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6156"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#d6f7bc"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#0b6156" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
+<div class="flex tools"><button class="icon" data-act="share" aria-label="Compartilhar página" title="Compartilhar página"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></svg></button><button class="icon" data-act="search" aria-label="Buscar no portal" title="Buscar (/)"></button><button data-act="profile" class="avatar" aria-label="Preferências e backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button></div></div></header>
+<main id="app" class="wrap"></main>
+<div class="wrap"><footer class="row"><span>Atlas · Estudos de Medicina</span><div class="links"><button data-act="profile">Meus dados</button><a href="https://portal.unisalesiano.com.br/salaEstudo/alunos/" target="_blank" rel="noopener noreferrer">Portal do aluno</a><button data-act="share">Compartilhar</button></div></footer></div>
+<dialog id="modal"></dialog><div class="alert" role="status" hidden></div>
+<template id="artwork"><svg id="art" viewBox="0 0 400 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="paper" x2="0.3" y2="1"><stop stop-color="#ffe3af"/><stop offset=".5" stop-color="#fff4d5"/><stop offset="1" stop-color="#e8c38f"/></linearGradient>
+ <linearGradient id="spine" x2="0" y2="1"><stop stop-color="#5eafa0"/><stop offset=".35" stop-color="#2f9285"/><stop offset="1" stop-color="#11585b"/></linearGradient>
+ <linearGradient id="cover" x2=".7" y2="1"><stop stop-color="#cdeacc"/><stop offset="1" stop-color="#67bfac"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#78989e"/><stop offset=".4" stop-color="#fdf3d6"/><stop offset=".8" stop-color="#99bfc1"/><stop offset="1" stop-color="#527679"/></linearGradient>
+ <g id="book" stroke="#103e40" stroke-width="2" stroke-linejoin="round">
+ <path fill="currentColor" d="M37 124L185 68 357 123Q363 125 356 130L211 195Q205 198 200 196L37 134Q28 131 37 124"/>
+ <path fill="url(#paper)" d="M202 153L350 92Q342 108 350 125L204 189L195 181Z"/>
+ <path d="M211 164L340 109M211 180L302 140M241 155L347 110M267 158L348 121" stroke="#b59569" stroke-width="1" opacity=".68"/>
+ <path fill="url(#spine)" d="M38 89Q22 97 30 124Q32 132 42 135L207 196Q193 177 208 156Z"/>
+ <path d="M38 98L190 157M39 127L190 182" stroke="#f5cc89" stroke-width="1.3" opacity=".82"/>
+ <path d="M62 106Q56 121 63 137M68 109Q62 123 69 139M166 146Q160 159 166 176M172 148Q166 161 172 178" stroke="#f7d898" stroke-width="3" fill="none"/>
+ <path fill="currentColor" d="M35 90L178 39Q184 37 190 39L356 86Q364 89 355 94L207 159Q202 161 195 158L35 98Q29 95 35 90Z"/>
+ <path d="M48 93L203 151L346 90" fill="none" stroke="#ffe9b8" stroke-width="1.4" opacity=".82"/>
+ </g>
+ <path id="tube" d="M152 115C153 141 204 160 203 213C202 317 353 325 354 224C355 169 277 172 276 142" fill="none"/>
+ <path id="ears" d="M122 58C95 37 67 62 77 84C86 106 131 132 153 125C182 116 205 79 199 49C196 33 174 24 154 40" fill="none"/>
+ <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#ffe6aa"/>
+</defs>
+<g fill="none" stroke="#b2ddc8" opacity=".28">
+<circle cx="211" cy="173" r="147" stroke-dasharray="3 6"/><circle cx="211" cy="173" r="132"/>
+<ellipse cx="210" cy="180" rx="196" ry="82" transform="rotate(-32 210 180)"/>
+</g>
+
+
+<ellipse cx="199" cy="280" rx="155" ry="22" opacity=".2" fill="#041d25"/>
+<use href="#book" color="#449885" transform="translate(8 105) rotate(-4 190 103)"/>
+<use href="#book" color="#efae59" transform="translate(-7 63) rotate(4 190 103)"/>
+<path d="M273 203L304 189L306 233L291 229L275 247Z" stroke="#713927" stroke-width="1.5" fill="#e78351"/>
+<use href="#book" color="url(#cover)" transform="translate(3 21)"/>
+<path fill="url(#cover)" d="M46 114L185 62L353 111L205 175Z"/>
+<path stroke="#437e71" stroke-width="1.5" fill="none" d="M65 114L186 69L330 112L205 166Z"/>
+<path fill="#ffefc6" d="M198 101L211 96L223 100L235 95L250 100L236 106L250 110L237 116L222 111L208 117L194 111L207 106Z"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<use href="#tube" stroke="#052e37" stroke-width="15"/>
+<use href="#tube" stroke="#285860" stroke-width="9" transform="translate(-1 -2)"/>
+<use href="#tube" stroke="#7bb7ae" stroke-width="2" transform="translate(-2 -4)"/>
+<use href="#ears" stroke="#103e40" stroke-width="11"/><use href="#ears" stroke="url(#metal)" stroke-width="7"/>
+<path d="M100 108Q146 147 178 104" stroke="#082f39" stroke-width="15" fill="none"/>
+<path d="M100 106Q146 144 178 102" stroke="#467876" stroke-width="5" fill="none"/>
+<path d="M112 51L124 60M164 33L153 41" stroke="#102e32" stroke-width="15"/>
+<path d="M112 48L124 57M164 30L153 38" stroke="#508280" stroke-width="4"/>
+<path d="M287 157L278 145" stroke="#f3dba5" stroke-width="15"/>
+</g>
+<g transform="translate(273 138) rotate(-18) scale(1 .82)" stroke="#133a3f" stroke-width="2">
+<circle r="33" cy="7" fill="url(#metal)"/><circle r="33" fill="url(#metal)"/>
+<circle r="28" fill="#f8eacb"/><circle r="24" fill="#426d6e"/>
+<circle r="18" fill="#699b95"/><circle r="10" fill="url(#metal)"/>
+</g></svg></template>
+<script id="catalog" type="application/json">{"courses":[{"code":"HP IV","name":"Habilidades Profissionais IV","id":"HP IV","files":["Entrevista e anamnese","Semiologia do abdome","Semiologia da criança e do adolescente","Medidas de tendência central e dispersão","Gráficos e boxplot","Correlação e regressão","Qui-quadrado e teste t de Student"]},{"code":"IESC IV","name":"Interação em Saúde na Comunidade IV","id":"IESC IV","files":["Infecções de transmissão sexual","Infecções de transmissão respiratória","Doenças transmitidas por vetores","Zoonoses"]},{"code":"UC11","name":"Sistema Digestório","id":"UC11","files":["Histologia intestinal","Enzimas pancreáticas","Apendicite","Hérnias da parede abdominal","Refluxo gastroesofágico","Gastrite","Colelitíase","Pancreatite aguda","Diverticulite","Doença inflamatória intestinal","Cirrose hepática","Dispepsia","Hemorragia digestiva"]},{"code":"UC10","name":"Sistema Endocrinológico","id":"UC10","files":["Mecanismos de ação hormonal","Eixo hipotálamo-hipófise","Pâncreas endócrino","Tireoide","Glândulas suprarrenais","Metabolismo energético","Obesidade e dislipidemia","Diabetes gestacional","Hiperprolactinemia","Osteoporose","Síndrome dos ovários policísticos"]},{"code":"UC12","name":"Sistema Hematológico","id":"UC12","files":["Hemograma","Anemias","Hemostasia e coagulação","Imuno-hematologia","Citometria de fluxo","Imunofenotipagem","Alterações morfológicas e reticulócitos","Linfopoese","Cromossomo Philadelphia e JAK2"]}],"lessons":[{"key":"UC11-01","course":"UC11","name":"Histologia intestinal","body":"\n\n\u003ch2>5 min · Comece de memória\u003c/h2>\u003cp>Você viu vilosidades altas. Que camada examinaria agora para diferenciar duodeno de jejuno? Ver criptas basta para reconhecer o intestino grosso?\u003c/p>\n\u003ch2>15 min · Percorra a lâmina\u003c/h2>\u003cp>Localize primeiro o lúmen. Procure projeções da mucosa em direção a ele. Uma vilosidade contém epitélio e lâmina própria. As criptas são glândulas tubulares presentes também no intestino delgado. p. 44 · p. 45\u003c/p>\n\u003ctable>\u003ctbody>\u003ctr>\u003ctd>\u003cb>Duodeno\u003c/b>\u003c/td>\u003ctd>Vilos altos e delgados. Glândulas na submucosa secretam muco alcalino.\u003c/td>\u003ctd>p. 48\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003cb>Jejuno\u003c/b>\u003c/td>\u003ctd>Vilos altos e delgados. A submucosa não apresenta glândulas.\u003c/td>\u003ctd>p. 51\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003cb>Íleo\u003c/b>\u003c/td>\u003ctd>Vilos mais curtos e largos. Submucosa sem glândulas.\u003c/td>\u003ctd>p. 60\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003cb>Intestino grosso\u003c/b>\u003c/td>\u003ctd>Sem vilosidades. Criptas tubulares e muitas células caliciformes.\u003c/td>\u003ctd>p. 62\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003caside>\u003cb>Treino visual\u003c/b>\u003cp>Abra a p. 60 e cubra o título. Descreva as projeções antes de nomear o segmento. Compare com a p. 51. Se a submucosa ficou fora do corte, evite concluir que não há glândulas.\u003c/p>\u003c/aside>\n\u003ch2>10 min · Teste a identificação\u003c/h2>\u003col>\u003cli>Dois cortes têm vilosidades altas e delgadas. Só o primeiro apresenta glândulas na submucosa. Que segmento você reconhece no primeiro?\u003c/li>\u003cli>Uma lâmina tem vilosidades curtas e largas. Por que a ausência de glândulas na submucosa, sozinha, não fecha a identificação?\u003c/li>\u003cli>Um colega viu criptas e concluiu que a lâmina era de intestino grosso. Que achado falta conferir?\u003c/li>\u003c/ol>\n\u003cdetails>\u003csummary>Conferir o gabarito comentado\u003c/summary>\u003col>\u003cli>Duodeno. A altura dos vilos é semelhante nos dois exemplos. A pista decisiva é a presença de glândulas duodenais na submucosa. p. 48 · p. 51\u003c/li>\u003cli>O aspecto dos vilos favorece íleo. Tanto o jejuno quanto o íleo aparecem sem glândulas na submucosa. Se o corte não mostrar essa camada, registre que ela não foi avaliada. p. 51 · p. 60\u003c/li>\u003cli>Verifique se há vilosidades em uma área bem orientada. O delgado também possui criptas. A ausência de vilosidades associada a criptas e muitas células caliciformes favorece o grosso. p. 45 · p. 62\u003c/li>\u003c/ol>\u003c/details>\n\n","cards":[["Que estruturas formam uma vilosidade intestinal?","Epitélio simples prismático e lâmina própria. (UC11 · Histologia do trato gastrointestinal, p. 44)"],["Que sinal na submucosa favorece duodeno em um corte de intestino delgado?","Glândulas duodenais que secretam muco alcalino. (UC11 · Histologia do trato gastrointestinal, p. 48)"],["Qual aspecto a aula mostra para o jejuno?","Vilosidades altas e delgadas com submucosa sem glândulas. (UC11 · Histologia do trato gastrointestinal, p. 51)"],["Como são as vilosidades do íleo na lâmina da aula?","Mais curtas e largas que as do jejuno. (UC11 · Histologia do trato gastrointestinal, p. 60)"],["Como é a mucosa do intestino grosso na aula?","Sem vilosidades, com criptas tubulares e numerosas células caliciformes. (UC11 · Histologia do trato gastrointestinal, p. 62)"]],"sources":["Histologia do trato gastrointestinal · UC11"]},{"key":"UC10-01","course":"UC10","name":"Mecanismos de ação hormonal","body":"\u003cp>\u003cb>UC10 · Laboratório morfofuncional · Aula 01\u003c/b>\u003cbr>Revisão de 30 minutos. Ao final, explique como um hormônio pode alterar o comportamento de uma célula sem entrar nela.\u003c/p>\n\n\u003csmall>01 &nbsp; / &nbsp; 5 minutos\u003c/small>\u003ch2>Comece sem consultar\u003c/h2>\n\u003cp>Desenhe uma membrana e um núcleo. Posicione os receptores de adrenalina, insulina e hormônio tireoidiano. Depois escreva o que você lembra sobre o papel do AMPc.\u003c/p>\n\u003csmall>02 &nbsp; / &nbsp; 15 minutos\u003c/small>\u003ch2>Do receptor à resposta\u003c/h2>\n\u003cp>\u003cb>Localização.\u003c/b> A adrenalina e os hormônios tireoidianos derivam da tirosina. Na via clássica, a adrenalina se liga a receptores na membrana. Os hormônios tireoidianos atuam em receptores nucleares que regulam a transcrição. p. 11, p. 14 e p. 16\u003c/p>\n\u003cp>\u003cb>Receptor com atividade enzimática.\u003c/b> A insulina se liga a um receptor de membrana com atividade tirosina-quinase. A fosforilação de proteínas transmite o sinal ao interior da célula. p. 21\u003c/p>\n\u003caside>\u003cb>Via do AMPc\u003c/b>\u003cp>Na via estimuladora, a adenilil ciclase converte ATP em AMPc. O AMPc ativa a proteína quinase A, que fosforila proteínas-alvo. O acoplamento a Gi reduz a produção de AMPc. p. 25\u003c/p>\n\u003cb>Via da fosfolipase C\u003c/b>\u003cp>A clivagem do PIP₂ produz dois mensageiros. O IP₃ promove a liberação de cálcio de estoques intracelulares. O DAG participa da ativação da proteína quinase C. p. 26\u003c/p>\u003c/aside>\nVolte ao desenho inicial. Marque o que atravessa a membrana e onde a mensagem muda de forma. Em qual das vias a própria proteína receptora tem atividade quinase?\u003c/p>\n\u003csmall>03 &nbsp; / &nbsp; 10 minutos\u003c/small>\u003ch2>Aplique o que lembrou\u003c/h2>\u003col>\u003cli>Adrenalina e hormônios tireoidianos têm a mesma origem química. Isso basta para prever onde seus receptores ficam?\u003c/li>\u003cli>Um experimento ativa Gi e mantém a degradação de AMPc constante. O que tende a acontecer com a concentração de AMPc?\u003c/li>\u003cli>Uma célula mantém a produção de DAG após ativar a fosfolipase C, mas o receptor de IP₃ está bloqueado. Qual resposta fica diretamente prejudicada?\u003c/li>\u003c/ol>\n\u003cdetails>\u003csummary>Conferir o gabarito comentado\u003c/summary>\u003col>\u003cli>Não. Ambos derivam da tirosina. No modelo clássico, a adrenalina atua em receptores de membrana e os hormônios tireoidianos em receptores nucleares. Compare p. 11 e p. 14.\u003c/li>\u003cli>Ela tende a cair. Gi reduz a atividade da adenilil ciclase, diminuindo a conversão de ATP em AMPc. A etapa alterada é a produção do mensageiro. Veja a p. 25.\u003c/li>\u003cli>A liberação de cálcio do retículo endoplasmático mediada por IP₃. O bloqueio ocorre após a clivagem do PIP₂, por isso a produção de DAG pode continuar. É uma previsão a partir do esquema da p. 26.\u003c/li>\u003c/ol>\u003c/details>\n","cards":[["Qual é o precursor comum de adrenalina e hormônios tireoidianos?","Tirosina. A origem comum não determina a localização do receptor. (UC10 · aula 01, p. 11)"],["Onde ficam os receptores clássicos de catecolaminas e de hormônios tireoidianos, respectivamente?","Na membrana plasmática e no núcleo, respectivamente. (UC10 · aula 01, p. 14)"],["Que atividade enzimática intrínseca caracteriza o receptor de insulina?","Tirosina-quinase. O receptor ativado fosforila proteínas da via de sinalização. (UC10 · aula 01, p. 21)"],["Como a ativação de Gi afeta a formação de AMPc?","Inibe a adenilil ciclase, reduzindo a formação de AMPc a partir de ATP. (UC10 · aula 01, p. 25)"],["Quais mensageiros surgem da clivagem de PIP₂ pela fosfolipase C?","IP₃ e DAG. O primeiro mobiliza cálcio intracelular e o segundo participa da ativação de PKC. (UC10 · aula 01, p. 26)"]],"sources":["Ação hormonal · aula 01, UC10"]}]}</script>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<script>
+'use strict'
+const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
+const {courses:C,lessons:L}=JSON.parse($('#catalog').textContent)
+const icons={"LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Microscope":"<path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>","Dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","Droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>"}
+const icon=(n)=>'<svg aria-hidden="true" class="i" viewBox="0 0 24 24">'+icons[n]+'</svg>'
+const e=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const dayOf=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(d)
+let today=dayOf(new Date()), selected=today
+const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>dayOf(new Date(+noon(d)+86400000*k))
+const fmt=(d,opt={day:'2-digit',month:'short'})=>noon(d).toLocaleDateString('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}).replaceAll('.','')
+const fullDate=d=>{const s=fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)}
+const route=()=>location.hash.slice(1).split('/'),go=r=>location.hash=r
+const menu=[['inicio','Início','LayoutGrid'],['disciplinas','Disciplinas','BookOpen'],['agenda','Agenda','CalendarDays'],['revisoes','Revisões','Layers'],['notas','Notas','NotebookPen']]
+const key='atlas.medicina.v1'
+let state={checks:{},tasks:[],notes:[],mastered:{}},tmp,warning=false
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warning=true}
+function toast(msg){const box=$('.alert');box.textContent=msg;box.hidden=false;clearTimeout(tmp);tmp=setTimeout(()=>box.hidden=true,4200)}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Sem armazenamento. Exporte seus dados antes de fechar.')} }
+const styles={'HP IV':['Stethoscope','#e4f3e9','#237659'],'IESC IV':['Users','#e3eefb','#3a65aa'],UC11:['Microscope','#feecd9','#ae591d'],UC10:['Dna','#eee9fd','#7553af'],UC12:['Droplet','#fbe5e7','#b14555']}
+const badge=c=>{const [i,b,f]=styles[c?.code]||['BookOpen','#e5f0e6','#195c4c'];return '<span class="badge" style="--bg:'+b+';--color:'+f+'">'+icon(i)+'</span>'}
+const act=(a,label,cl='textlink',id='',title='')=>'<button type="button" class="'+cl+'" data-act="'+a+'" data-id="'+e(id)+'" '+(title?'aria-label="'+e(title)+'" title="'+e(title)+'"':'')+'>'+label+'</button>'
+const link=(r,t,cl='textlink')=>'<a class="'+cl+'" href="#'+r+'">'+t+'</a>'
+const intro=(h,r='')=>'<div class="row intro"><h1>'+h+'</h1>'+r+'</div>'
+const section=(h,r='')=>'<div class="row sec"><h2>'+h+'</h2>'+r+'</div>'
+const empty=t=>'<p class="empty">'+t+'</p>'
+const bi=(a,i,title,id)=>act(a,icon(i),'icon',id,title)
+let startDate=state.startDate||today
+state.startDate=startDate
+if(!warning)save()
+L[0].date=startDate
+L.slice(1).forEach(l=>l.date=state['start'+l.key]||'')
+const current=L[0], byCourse=l=>C.find(c=>l.course===c.id)
+const listCourses=()=>'<div class="courses">'+C.map((c,i)=>link('disciplina/'+i,'<div class="row">'+badge(c)+''+'</div><h3>'+e(c.name)+'</h3><small>'+e(c.code)+' &nbsp;·&nbsp; '+c.files.length+' '+(c.files.length===1?'tema':'temas')+'</small>','course box')).join('')+'</div>'
+const lessonRow=(l,i=L.indexOf(l))=>link('estudo/'+i,badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+e(byCourse(l)?.code||'Medicina')+' · '+l.cards.length+' cartões · '+(l.date?fmt(l.date,{day:'numeric',month:'short',year:'numeric'}):'Complementar')+'</small></div>'+icon(state.checks['read'+l.key]?'CircleCheck':'ChevronRight'),'row item box lift')
+const labelTask=(id,txt,min,ref)=>({id,txt,min,ref})
+function agenda(d){
+ const tasks=state.tasks.filter(t=>t.date===d)
+ const reviews=[]
+ for(const [i,l] of L.entries()){
+   if(!l.date)continue
+   if(l.date===d)tasks.push(labelTask('read'+l.key,'Estudar '+l.name.replace(/^./,a=>a.toLowerCase()),'15 min','estudo/'+i),labelTask('quiz'+l.key,'Resolver as questões','10 min','estudo/'+i+'/questoes'),labelTask('cards'+l.key,'Revisar '+l.cards.length+' cartões','5 min','cartoes/'+i))
+   for(const k of [1,7,30])if(shift(l.date,k)===d)reviews.push(labelTask('rev'+k+l.key,'D+'+k+' · '+l.name,'5 min','cartoes/'+i+'/'+k))
+ }
+ return tasks.concat(reviews)
+}
+function checks(d,limit=Infinity){
+ const tasks=agenda(d)
+ return tasks.slice(0,limit).map(t=>{
+  const done=!!state.checks[t.id]
+  return '<div class="task '+(done?'done':'')+'"><button class="tick '+(done?'on':'')+'" data-act="toggle" data-id="'+e(t.id)+'" aria-label="'+e(t.txt)+'" aria-pressed="'+done+'">'+(done?icon('Check'):'')+'</button>'+(t.ref?link(t.ref,e(t.txt),'desc'):act('task',e(t.txt),'desc',t.id))+'<small>'+e(t.min||'')+'</small>'+(t.ref?'':bi('task','Pencil','Editar tarefa',t.id))+'</div>'
+ }).join('')||empty('Você tem o dia livre. '+act('task','Adicionar tarefa'))
+}
+function week(){
+ const first=shift(selected,-((noon(selected).getUTCDay()+6)%7))
+ return '<div class="days">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((w,i)=>{
+  const d=shift(first,i)
+  return '<button class="day '+(d===selected?'chosen':'')+'" aria-pressed="'+(d===selected)+'" aria-label="'+fullDate(d)+'" data-act="day" data-id="'+d+'"><span>'+w+'</span>'+d.slice(-2)+'<i class="'+(agenda(d).length?'dot':'')+'"></i></button>'
+ }).join('')+'</div>'
+}
+function plan(short){
+ const right=act('task',icon('Plus'),'icon add','','Adicionar tarefa')
+ return '<section class="box plan"><div class="row"><h2>'+(short?'Minha agenda':fmt(selected,{month:'long',year:'numeric'}).replace(/^./,a=>a.toUpperCase()))+'</h2><div class="flex">'+(short?'':bi('move','ChevronLeft','Semana anterior',-7)+act('today','Hoje')+bi('move','ChevronRight','Próxima semana',7))+right+'</div></div>'+week()+'<div class="line"></div>'+checks(selected,short?3:Infinity)+(short?link('agenda','Ver agenda '+(agenda(selected).length>3?'(+'+(agenda(selected).length-3)+') ':'')+''):'')+'</section>'
+}
+function home(){
+ const l=state.checks['read'+current.key]&&!state.checks['read'+L[1].key]?L[1]:current, c=byCourse(l), ok=state.checks['read'+l.key]
+ return intro('Meus estudos',link('agenda',icon('CalendarDays')+fullDate(today),'date'))+
+ '<div class="duo"><section class="hero">'+$('#artwork').innerHTML+'<div class="copy"><span class="flex kicker">'+icon('BookOpen')+('Estudo em destaque')+'</span><h2 class="'+(l.name.length>30?'long':'')+'">'+e(l.name)+'</h2><p class="topic">'+(c?e(c.name)+' · '+e(c.code):'Medicina')+'</p><div class="meta"><span class="flex">'+icon('Clock3')+'30 min</span><span class="flex">'+icon('Layers')+l.cards.length+' cartões</span></div>'+link('estudo/'+L.indexOf(l),(ok?'Reabrir estudo':'Iniciar estudo')+'','primary')+'</div></section>'+plan(true)+'</div>'+
+ section('Minhas disciplinas',link('disciplinas','Ver todas '+''))+listCourses()+section('Estudos recentes',link('revisoes','Ver revisões '+''))+'<div class="grid">'+L.slice(0,4).map(l=>lessonRow(l)).join('')+'</div>'
+}
+function agendaPage(){
+ const items=[]
+ for(let d=1;d<=30&&items.length<6;d++){
+  const date=shift(selected,d)
+  for(const t of agenda(date))if(!state.checks[t.id]&&items.length<6)items.push(act('day','<span class="chip">'+fmt(date)+'</span><span class="grow">'+e(t.txt)+'</span>'+icon('ChevronRight'),'doc',date))
+ }
+ return intro('Agenda','<input type="date" aria-label="Ir para a data" id="goDate" value="'+selected+'">')+'<div class="duo">'+plan(false)+'<section class="box padded"><h2>Próximos 30 dias</h2>'+(items.join('')||empty('Sem tarefas futuras neste intervalo.'))+'</section></div>'
+}
+function materials(filter='',ci=null,all=false){
+ const q=norm(filter),cards=L.map((l,i)=>({l,i})).filter(({l})=>(!ci||ci.id===l.course)&&norm(l.name+' '+(byCourse(l)?.name||'')).includes(q))
+ const docs=[]
+ for(const c of ci?[ci]:C)for(const name of c.files)if(norm([c.name,c.code,name].join(' ')).includes(q))docs.push('<div class="doc">'+badge(c)+'<div class="grow">'+e(name)+'<br><small>'+e(c.code)+'</small></div>'+act('schedule',icon('Plus')+'Agendar','textlink',name)+'</div>')
+ return (all?'<div class="stack">'+C.filter(c=>norm(c.name+' '+c.code).includes(q)).map(c=>link('disciplina/'+C.indexOf(c),badge(c)+e(c.name),'doc')).join('')+'</div>':'')+(cards.length?section('Estudos')+'<div class="stack">'+cards.map(({l,i})=>lessonRow(l,i)).join('')+'</div>':'')+section('Temas para agendar · '+docs.length)+(docs.length?'<div class="box padded">'+docs.join('')+'</div>':empty('Nenhum tema encontrado.'))
+}
+const searchInput='<input class="wide" id="query" type="search" placeholder="Buscar por tema ou disciplina" aria-label="Buscar materiais">'
+function courses(ci){
+ return (ci?intro(e(ci.name),link('disciplinas','Todas as disciplinas')):intro('Disciplinas')+listCourses())+'<div class="filters">'+searchInput+'</div><div id="results">'+materials('',ci)+'</div>'
+}
+function reviews(){
+ const due=[]
+ for(const [i,l] of L.entries())if(l.date)for(const k of [1,7,30]){
+  const d=shift(l.date,k)
+  if(d<=today&&!state.checks['rev'+k+l.key])due.push(link('cartoes/'+i+'/'+k,icon('Layers')+'D+'+k+' · '+e(l.name)+' · '+fmt(d)+icon('ChevronRight'),'doc'))
+ }
+ return intro('Revisões')+'<div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
+}
+function study(l,i){
+ const c=byCourse(l)
+ const quiz=state.checks['quiz'+l.key],read=state.checks['read'+l.key]
+ return '<div class="reading"><div class="row">'+link('revisoes',''+'Estudos')+act('note',icon('NotebookPen')+'Anotar','secondary','')+'</div><small class="kicker">'+e(c?.name||'Medicina')+' · '+(l.date?fmt(l.date,{day:'numeric',month:'long',year:'numeric'}):'Complementar')+'</small><h1>'+e(l.name)+'</h1><article class="box article">'+l.body+(l.sources?.length?'<p class="muted"><small>Fonte · '+l.sources.map(e).join(' · ')+'</small></p>':'')+'</article><div class="compact">'+act('toggle',icon(read?'CircleCheck':'Circle')+(read?'Leitura concluída':'Concluir leitura'),'secondary','read'+l.key)+act('toggle',icon(quiz?'CircleCheck':'Circle')+(quiz?'Questões feitas':'Marcar questões feitas'),'secondary','quiz'+l.key)+link('cartoes/'+i,'Revisar cartões '+'','primary')+'</div><div class="links">'+(c?link('disciplina/'+C.indexOf(c),'Temas da disciplina '+''):'')+act('anki',icon('Download')+'TSV para Anki','textlink',i)+'</div></div>'
+}
+let deck=0,flip=false
+function flash(l,i,k){
+ const card=l.cards[deck]
+ return '<div class="reading"><div class="row">'+link('revisoes',''+'Revisões')+act('anki',icon('Download')+'Anki','textlink',i)+'</div><h2>'+e(l.name)+'</h2><small>'+(k?'D+'+k+' · ':'')+'Cartão '+(deck+1)+' de '+l.cards.length+'</small>'+act('flip','<small class="kicker">'+(flip?'Resposta':'Pergunta')+'</small><p>'+e(card[flip?1:0])+'</p><span class="textlink">'+icon('RotateCcw')+(flip?'Ver pergunta':'Revelar resposta')+'</span>','flash box'+(flip?' back':''))+'<div class="row">'+(deck?act('previous',icon('ChevronLeft')+'Anterior'):'<span></span>')+(flip?'<div class="compact">'+act('rate','Rever depois','secondary','0')+act('rate','Lembrei '+icon('Check'),'primary','1')+'</div>':'')+'</div></div>'
+}
+function notes(){
+ return intro('Minhas notas',act('note',icon('Plus')+'Nova nota','primary'))+'<p class="muted">Salvas neste navegador. Evite registrar dados pessoais de pacientes ou colegas.</p>'+section('Caderno · '+state.notes.length)+'<div class="grid">'+(state.notes.map(n=>act('note','<div><small>'+e(n.subject)+' · '+fmt(n.date)+'</small><h3 class="note">'+e(n.title)+'</h3><p class="note">'+e(n.body.slice(0,180))+'</p></div>','box item lift',n.id)).join('')||empty('Escreva sua primeira dúvida ou ideia de aula.'))+'</div>'
+}
+function render(reset=false){
+ const [r='inicio',id,k]=route(), l=L[id],ci=C[id]
+ if(l&&!l.date&&(r==='estudo'||r==='cartoes')){l.date=today;state['start'+l.key]=today;save()}
+ const tab=({estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
+ $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(c)+b,tab===a?'active':'')).join('')
+ if(modal.open)modal.close()
+ const y=window.scrollY
+ app.innerHTML= r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ if(reset&&k==='questoes')Array.from(app.querySelectorAll('h2')).find(x=>x.textContent.includes('10 min'))?.scrollIntoView()
+ else window.scrollTo(0,reset?0:y)
+}
+const show=(title,content)=>{modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+bi('close','X','Fechar')+'</div><div class="padded">'+content+'</div>';modal.showModal()}
+function editor(type,id){
+ const task=type==='task',data=(task?state.tasks:state.notes).find(n=>n.id===id)
+ const i=route()[1],c=route()[0]==='estudo'&&L[i]?byCourse(L[i]):null
+ const opts=['Geral',...new Set(C.map(c=>c.name))]
+ show((id?'Editar ':'Nova ')+(task?'tarefa':'nota'),'<form id="editor" class="stack"><label>Título<input required maxlength="140" name="title" value="'+e(data?.txt??data?.title??'')+'" autofocus></label>'+(task?'<label>Data<input type="date" name="date" required value="'+e(data?.date||selected)+'"></label><label>Duração em minutos (opcional)<input type="number" min="1" max="1440" name="minutes" value="'+(parseInt(data?.min)||'')+'"></label>':'<label>Disciplina<select name="subject">'+opts.map(o=>'<option '+((data?.subject||c?.name)===o?'selected':'')+'>'+e(o)+'</option>').join('')+'</select></label><label>Anotação<textarea name="body" placeholder="Fonte, página e o que preciso revisar…" required maxlength="15000">'+e(data?.body||'')+'</textarea></label>')+'<div class="row">'+(id?act('delete','Excluir','danger',id):'<span></span>')+'<button class="primary">Salvar</button></div></form>')
+ $('#editor').onsubmit=ev=>{
+   ev.preventDefault()
+   const f=Object.fromEntries(new FormData(ev.target)),title=f.title.trim()
+   if(!title)return ev.target.elements.title.focus()
+   const item={id:id||type+Date.now()}
+   if(task){Object.assign(item,{date:f.date,txt:title,min:f.minutes?f.minutes+' min':''});selected=f.date}
+   else Object.assign(item,{title,subject:f.subject,body:f.body,date:today})
+   if(data)Object.assign(data,item);else(task?state.tasks:state.notes).unshift(item)
+   save();render();toast(task?'Tarefa salva.':'Nota salva neste navegador.')
+ }
+}
+function download(filename,content,mime){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function profile(){
+ show('Dados do portal','<p>As tarefas, notas e marcações ficam neste navegador e neste endereço. Apenas o conteúdo de estudo é compartilhado com quem abrir o link. Para trocar de computador ou de navegador, leve uma cópia dos seus dados.</p>'+act('export',icon('Download')+'Exportar meus dados','primary')+'<label>Restaurar uma cópia JSON<input type="file" id="restore" accept=".json"></label><small>Ao restaurar, os dados locais serão substituídos após sua confirmação.</small>')
+ $('#restore').onchange=async ev=>{
+  const file=ev.target.files[0];if(!file)return
+  try{
+   const obj=JSON.parse(await file.text())
+   if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
+   if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
+    state={startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered};if(Array.isArray(obj.dates))L.forEach((l,i)=>{const d=obj.dates[i];if(/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(+noon(d)))state[i===0?"startDate":"start"+l.key]=l.date=d});startDate=L[0].date;save();render();toast('Cópia restaurada.')
+   }
+  }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
+ }
+}
+function search(){
+ show('Buscar no Atlas',searchInput.replace('id="query"','id="finder"')+'<div id="matches">'+materials('',null,true)+'</div>')
+ const input=modal.querySelector('input')
+ input.focus();input.oninput=()=>$('#matches').innerHTML=materials(input.value,null,true)
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-act]')
+ if(!btn){if(ev.target.closest('a')&&modal.open)modal.close();return}
+ const {act:a,id}=btn.dataset
+ switch(a){
+ case 'share':{
+ const where=location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
+ const address=location.origin+location.pathname+where
+ show('Compartilhar página','<p>Quem abrir o link verá o portal e os estudos. Suas notas, tarefas e respostas ficam neste navegador.</p><input aria-label="Link do portal" readonly id="shareUrl" value="'+e(address)+'">'+act('copy','Copiar link','primary'))
+ $('#shareUrl').select();return
+}
+case 'copy':{const field=$('#shareUrl');field.select();navigator.clipboard?.writeText(field.value).then(()=>{btn.textContent='Link copiado'}).catch(()=>{btn.textContent='Copie o texto selecionado'});return}
+case 'schedule':{editor('task','');$('#editor').elements.title.value='Revisar '+id;return}
+case 'close':modal.close();return
+ case 'search':search();return
+ case 'profile':profile();return
+ case 'export':download('Atlas-'+today+'.json',JSON.stringify({...state,dates:L.map(l=>l.date),version:1}),'application/json');return
+ case 'task':case 'note':editor(a,id);return
+ case 'delete':
+  if(!confirm('Excluir este item do navegador?'))return
+  state.notes=state.notes.filter(t=>t.id!==id);state.tasks=state.tasks.filter(t=>t.id!==id);delete state.checks[id];save();break
+ case 'day':selected=id;break
+ case 'move':selected=shift(selected,+id);break
+ case 'today':selected=today;break
+ case 'toggle':state.checks[id]=!state.checks[id];save();break
+ case 'anki':download('Atlas-'+(L[id].date||'UC10')+'.tsv',L[id].cards.map(row=>row.join('\t')).join('\n')+'\n','text/tab-separated-values;charset=utf-8');return
+ case 'flip':flip=!flip;break
+ case 'previous':deck=Math.max(0,deck-1);flip=false;break
+ case 'rate':{
+  const [,i,k]=route(),l=L[i]
+  state.mastered[l.key+'-'+deck]=id==='1';save()
+  if(++deck===l.cards.length){
+   const count=l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length
+   state.checks[(k?'rev'+k:'cards')+l.key]=true;save()
+   go('revisoes');toast('Rodada concluída · '+count+' de '+l.cards.length+' lembrados.');return
+  }
+  flip=false;break
+ }}
+ render()
+})
+document.addEventListener('input',ev=>{
+ if(ev.target.id==='goDate'&&/^\d{4}-\d\d-\d\d$/.test(ev.target.value)){selected=ev.target.value;render()}
+ if(ev.target.id==='query'&&!modal.open)$('#results').innerHTML=materials(ev.target.value,C[route()[1]])
+})
+document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!modal.open&&!ev.target.matches('input,textarea,select')){ev.preventDefault();search()}})
+document.addEventListener('click',ev=>{if(ev.target.closest('a')?.hash===location.hash && location.hash==='#inicio'){selected=today;render(true)}})
+window.addEventListener('hashchange',()=>{deck=0;flip=false;if(route()[0]==='inicio')selected=today;render(true)})
+document.addEventListener('visibilitychange',()=>{const t=dayOf(new Date());if(!document.hidden&&today!==t&&!modal.open){selected=today=t;render(true)}})
+$('[data-act="search"]').innerHTML=icon('Search')
+render(true)
+if(warning)toast('Armazenamento indisponível. Exporte seus dados ao sair.')
+</script>
+</body></html>
