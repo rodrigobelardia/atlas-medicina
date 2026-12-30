@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, banco de questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <style>
 :root{--ink:#142f32;--sub:#596b6f;--pine:#09645a;--light:#e6f3ea;--line:#dee6e2;--paper:#f6f8f5;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box} body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
@@ -29,6 +29,10 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,3vw,45px)/1.16 var(--serif);letter
 body{font-size:16px}.kicker,.day span{font-size:12px}.task small,small{font-size:13px}.day{font-size:16px}.tools{gap:10px}.doc>.textlink{min-height:42px}.course .row{align-items:center}.hero .primary{gap:0}.day span{letter-spacing:0}.links button{font-weight:600;color:var(--pine)}.task .desc,.doc .grow{min-width:0;overflow-wrap:anywhere}
 select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27%3E%3Cpath d=%27M4 6l5 5 5-5%27 fill=%27none%27 stroke=%27%230b6156%27 stroke-width=%272%27/%3E%3C/svg%3E") right 10px center no-repeat}
 @media(max-width:590px){nav a{font-size:12px}.day span{font-size:12px}.hero .topic,.hero .meta{font-size:13px}.doc{flex-wrap:wrap}.doc .grow{flex-basis:42%}.hero h2.long{font-size:24px}.course{padding:13px}.course h3{overflow-wrap:anywhere}.tools{gap:5px}}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);align-items:start;gap:22px}.qstack,.qfields label{display:grid;gap:16px;min-width:0}.qstack .row,.qfoot,.qpromo{flex-wrap:wrap}.qstack small{display:block}.qfields,.qmodes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.qfields label{font-size:14px;font-weight:600;gap:7px}.qfields select{width:100%;min-width:0;font-weight:400}.qbox{background:#fff;border:1px solid var(--line);padding:clamp(16px,2.4vw,28px);border-radius:18px}.qmod,.qopt{display:flex;align-items:center;border:1px solid #ccd9d4;padding:15px;border-radius:13px;gap:12px;line-height:1.4}.qmod{align-items:start;flex-direction:column;gap:5px}.qactive,.qopt[aria-pressed=true],.qmod[aria-pressed=true]{background:#edf8f0;border-color:var(--pine);color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}.qopt{width:100%;text-align:left}.qopt b{display:grid;place-items:center;flex:none;background:#f1f4f1;border-radius:9px;width:32px;height:32px}.qopt[aria-pressed=true] b{background:var(--pine);color:white}.qopt:not(:disabled):hover,.qmod:hover,.qpill:hover{border-color:var(--pine)}button:disabled{cursor:default}.primary:disabled{opacity:.5}.qopt:disabled{color:var(--ink)}.qopt.qright,.qwhy{background:#e9f6ee;border-color:#4b9374;color:#135744}.qopt.qwrong{background:#fff2ef;color:#85392c;box-shadow:none;border-color:#d98b80}.qwrong[aria-pressed=true] b{background:#9b4537}.qopt .i{margin-left:auto}.qwhy{border-radius:14px;padding:17px;font-size:15px;line-height:1.55}.qwhy p{margin:7px 0}.qwhy a{font-size:14px;text-decoration:underline}.qmiss{background:#fff3e6;color:#804317}.qmeter{background:#e8eeeb;height:7px;border-radius:6px;overflow:hidden}.qmeter i{background:#167969;display:block;height:100%;border-radius:6px}.qcircle{border-radius:50%;background:conic-gradient(#147565 var(--angle),#e3eee7 0);display:grid;place-items:center;width:78px;height:78px;flex:none}.qcircle span{background:white;border-radius:50%;font:bold 23px var(--serif);width:64px;height:64px;display:grid;place-items:center;color:var(--pine)}.qpromo{margin:20px 0;padding:18px 24px;display:flex;align-items:center;gap:16px}.qpromo h3{font-size:19px}.qpromo .grow{min-width:180px}.qmore{border-top:1px solid var(--line);padding-top:16px}.qbar{display:flex;gap:8px;flex-wrap:wrap}.qpill{font-size:14px;background:white;border:1px solid var(--line);border-radius:20px;padding:9px 14px}.qpill[aria-pressed=true]{color:white;background:var(--pine)}.qcount{font-variant-numeric:tabular-nums}.qanswer{font-weight:500;font-size:clamp(18px,1.8vw,22px);line-height:1.5;letter-spacing:-.2px}.qstar .i{stroke:#995700}.qstar[aria-pressed=true] .i{fill:#f8ca66}.qdeck{max-width:815px;margin:26px auto}.qdeck h1{font-size:clamp(30px,4vw,38px)}.qdeck details{background:#fff;padding:15px 18px;border:1px solid var(--line);margin:0}.qdeck summary{font-weight:600;cursor:pointer}.qdeck details>div{margin-top:12px}.qresults{font:normal 34px var(--serif)}.qfoot{display:flex;gap:12px;align-items:center;justify-content:space-between}.qsub{font-size:14px;color:var(--sub)}.qmini{display:grid;gap:7px;width:100%}.qmini:hover strong{color:var(--pine)}.qmini .row{font-size:14px}.qmini small{font-weight:400}.qmini .qmeter{height:5px}.qmini .row strong{font-weight:600}.qsection .kicker,.qdeck .kicker{color:var(--pine)}.qsection .primary,.qdeck .primary,.qpromo .primary{margin:0}.qsummary{background:#123f3b;color:#fff}.qsummary small{color:#cae8dc}.qsummary .primary{background:#d4f4bb;color:#174439}.qsummary h2{font:normal 29px var(--serif)}.qsummary p{font-size:15px}.qsummary .textlink{color:#dbf6e5}.qnavicon{display:none}
+@media(min-width:901px){nav{gap:clamp(12px,1.65vw,29px)}}@media(min-width:901px) and (max-width:1060px){nav a{font-size:14px;gap:5px}.tools{gap:5px}.top .logo{font-size:27px}.top .logo svg{width:30px}}
+@media(max-width:835px){.qgrid{grid-template-columns:minmax(0,1fr)}.qpromo{gap:12px;padding:16px}.qpromo .qcircle{width:62px;height:62px}.qpromo .qcircle span{width:51px;height:51px;font-size:18px}}
+@media(max-width:590px){nav{gap:2px}nav a{font-size:clamp(10px,2.83vw,12px)}.qmodes,.qfields{gap:10px}.qfields{grid-template-columns:minmax(0,1fr)}.qmod{padding:12px;gap:6px}.qmod small{font-size:12px}.qpromo .primary{width:100%}.qpromo .textlink{font-size:14px}.qopt{padding:12px}.qdeck{margin:17px 0}.qstack{gap:13px}.qfoot .primary{flex-grow:1}.qpill{padding:8px 11px;font-size:13px}.qstack .secondary{padding:10px 12px}.qsummary h2{font-size:26px}.qsection .qbar{gap:6px}}
 </style>
 </head>
 <body>
@@ -137,7 +141,7 @@ SOFTWARE.
 'use strict'
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
 const {courses:C,lessons:L}=JSON.parse($('#catalog').textContent)
-const icons={"LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Microscope":"<path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>","Dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","Droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>"}
+const icons={"Star":"<path d='M12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3Z'/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Microscope":"<path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>","Dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","Droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>"}
 const icon=(n)=>'<svg aria-hidden="true" class="i" viewBox="0 0 24 24">'+icons[n]+'</svg>'
 const e=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -147,7 +151,7 @@ const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>dayOf(new Date(+noon(d)+864
 const fmt=(d,opt={day:'2-digit',month:'short'})=>noon(d).toLocaleDateString('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}).replaceAll('.','')
 const fullDate=d=>{const s=fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)}
 const route=()=>location.hash.slice(1).split('/'),go=r=>location.hash=r
-const menu=[['inicio','Início','LayoutGrid'],['disciplinas','Disciplinas','BookOpen'],['agenda','Agenda','CalendarDays'],['revisoes','Revisões','Layers'],['notas','Notas','NotebookPen']]
+const menu=[['inicio','Início','LayoutGrid'],['disciplinas','Disciplinas','BookOpen'],['questoes','Questões','FileText'],['agenda','Agenda','CalendarDays'],['revisoes','Revisões','Layers'],['notas','Notas','NotebookPen']]
 const key='atlas.medicina.v1'
 let state={checks:{},tasks:[],notes:[],mastered:{}},tmp,warning=false
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warning=true}
@@ -170,6 +174,191 @@ const current=L[0], byCourse=l=>C.find(c=>l.course===c.id)
 const listCourses=()=>'<div class="courses">'+C.map((c,i)=>link('disciplina/'+i,'<div class="row">'+badge(c)+''+'</div><h3>'+e(c.name)+'</h3><small>'+e(c.code)+' &nbsp;·&nbsp; '+c.files.length+' '+(c.files.length===1?'tema':'temas')+'</small>','course box')).join('')+'</div>'
 const lessonRow=(l,i=L.indexOf(l))=>link('estudo/'+i,badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+e(byCourse(l)?.code||'Medicina')+' · '+l.cards.length+' cartões · '+(l.date?fmt(l.date,{day:'numeric',month:'short',year:'numeric'}):'Complementar')+'</small></div>'+icon(state.checks['read'+l.key]?'CircleCheck':'ChevronRight'),'row item box lift')
 const labelTask=(id,txt,min,ref)=>({id,txt,min,ref})
+const rawQuestions=[["hp1","0","Estatística descritiva","3","Tempos de espera em um ambulatório, em minutos, foram 8, 9, 10, 11 e 82. Qual medida representa o centro sem ser puxada para cima pelo último valor?","Média de 24 min","Mediana de 10 min","Amplitude de 74 min","Moda de 10 min","B","Ordene os cinco tempos. O terceiro divide o conjunto ao meio. A média é 24 e sofre influência dos 82 minutos. A amplitude mede dispersão e nenhum valor se repete."],["hp2","0","Estatística descritiva","3","Em quatro atendimentos, a duração foi de 12, 15, 16 e 21 minutos. Qual foi a média aritmética?","15 min","15,5 min","16 min","18 min","C","A soma é 64. Divida pelos quatro atendimentos para obter 16 minutos. Já 15,5 é a mediana, calculada com os dois valores centrais."],["hp3","0","Boxplot","3","Um gráfico de permanência hospitalar mostra Q1 de 3 dias, mediana de 5 e Q3 de 9. Qual é a amplitude interquartil?","2 dias","4 dias","5 dias","6 dias","D","Subtraia o primeiro quartil do terceiro. O resultado, 9 − 3 = 6, descreve a largura da caixa e a dispersão da metade central dos dados."],["hp4","0","Estatística descritiva","3","Duas turmas tiveram média 7 na mesma prova. O desvio padrão foi 0,4 na turma A e 1,8 na turma B. O que se pode concluir?","As notas de B apresentam maior dispersão em torno da média.","A mediana de B é maior.","Todos em A tiraram 7.","B tem mais estudantes.","A","O desvio padrão resume a dispersão em torno da média, na unidade da nota. Ele não permite determinar as medianas nem o tamanho das turmas."],["hp5","0","Boxplot","3","Em um boxplot de idade, a linha da mediana marca 42 anos. Qual interpretação está correta, mesmo se houver idades repetidas?","42 anos é a idade mais frequente.","A soma das idades dividida pelo total é 42.","Pelo menos metade tem até 42 anos e pelo menos metade tem 42 ou mais.","75% das pessoas têm no máximo 42 anos, necessariamente.","C","A mediana separa a amostra ordenada em duas metades. Os empates podem fazer os dois grupos incluírem as mesmas pessoas. A moda e a média respondem a outras perguntas."],["ie1","1","Tuberculose","5","Em uma visita domiciliar, uma família pergunta como ocorre a transmissão da tuberculose pulmonar ativa sem tratamento. Qual é a via principal?","Contato com talheres","Ingestão de água","Contato com lençóis","Inalação de aerossóis contendo bacilos","D","Os bacilos podem permanecer suspensos no ar após fala, tosse ou espirro. Separar objetos de uso diário não atua sobre essa via de transmissão."],["ie2","1","Tuberculose","5","Uma equipe compara mudanças em uma sala de espera. Qual delas reduz diretamente a concentração de aerossóis potencialmente infecciosos no ambiente?","Aumentar a renovação do ar com ventilação adequada.","Trocar as cadeiras de tecido por plástico.","Separar os copos usados pelos pacientes.","Reforçar a limpeza das maçanetas como única medida.","A","A renovação do ar dilui os aerossóis. Limpar superfícies pode ter outras finalidades, mas não substitui a ventilação nem as demais medidas de controle da tuberculose."],["ie3","1","Dengue","4","Qual par identifica corretamente o agente etiológico da dengue e seu principal vetor urbano no Brasil?","Aedes aegypti e vírus DENV, respectivamente","Vírus DENV e fêmea de Aedes aegypti","Vírus DENV e caramujo de água doce","Bactéria e mosquito Anopheles","B","O DENV é o vírus que causa a doença. O mosquito é o vetor. A transmissão usual se dá pela picada da fêmea infectada."],["ie4","1","Dengue","4","Um bairro identificou caixas-d’água abertas e pneus expostos à chuva. Qual intervenção atua mais diretamente nos criadouros do vetor da dengue?","Instalar telas sem mexer nos recipientes.","Apenas distribuir repelentes.","Vedar as caixas e retirar ou armazenar os pneus sem acúmulo de água.","Ferver a água de beber.","C","Eliminar água acumulada e impedir o acesso aos reservatórios reduz locais de reprodução. Telas e repelentes atuam principalmente na proteção contra picadas."],["ie5","1","Tuberculose","5","Ao explicar a investigação de contatos, qual cenário corresponde à exposição respiratória mais relevante para tuberculose?","Compartilhar por horas um quarto mal ventilado com uma pessoa com tuberculose pulmonar transmissível.","Tocar em uma maçaneta usada no dia anterior.","Lavar separadamente a roupa de uma pessoa tratada.","Passar por um copo usado sobre uma mesa.","A","Tempo de convivência e pouca ventilação favorecem a exposição aos aerossóis. O risco não decorre simplesmente de tocar objetos. A avaliação de contatos cabe à equipe de saúde."],["di1","2","Histologia intestinal","0","Uma lâmina mostra projeções da mucosa com eixo de lâmina própria, revestidas por epitélio simples cilíndrico. Como se denominam essas projeções do intestino delgado?","Microvilosidades","Criptas intestinais","Vilosidades","Pregas circulares","C","Uma vilosidade contém lâmina própria. Microvilosidades pertencem ao polo apical de cada célula. Criptas são invaginações e as pregas circulares também incluem submucosa."],["di2","2","Histologia intestinal","0","Em um corte de intestino, há criptas tubulares retas com numerosas células caliciformes e nenhuma vilosidade. Qual segmento é mais provável?","Duodeno","Cólon","Jejuno","Íleo","B","A mucosa do cólon apresenta muitas criptas e células produtoras de muco, sem as vilosidades típicas do delgado. Células caliciformes isoladas não distinguem os segmentos."],["di3","2","Histologia intestinal","0","A presença de glândulas de Brunner na submucosa aponta para qual segmento?","Íleo","Jejuno","Cólon sigmoide","Duodeno","D","As glândulas duodenais de Brunner produzem secreção alcalina que contribui para a proteção da mucosa contra o quimo ácido. Observe a submucosa, não apenas o epitélio."],["di4","2","Absorção intestinal","0","Após a montagem de quilomícrons nos enterócitos, por onde essas partículas entram principalmente na circulação linfática?","Vaso quilífero central da vilosidade","Veia porta diretamente","Lúmen da cripta intestinal","Ducto pancreático","A","O vaso quilífero é um capilar linfático na vilosidade. É o caminho inicial de muitos lipídios de cadeia longa em quilomícrons. Monossacarídeos seguem preferencialmente pelos capilares sanguíneos."],["di5","2","Absorção intestinal","0","Uma alteração reduz a borda em escova dos enterócitos sem destruir a lâmina própria. Qual estrutura foi mais diretamente afetada?","Pregas da submucosa","Vasos quilíferos","Microvilosidades apicais","Camada muscular externa","C","A borda em escova reúne microvilosidades que ampliam a superfície apical. A escala é celular, enquanto as vilosidades incluem tecido conjuntivo."],["en1","3","Ação hormonal","1","Duas células são expostas à mesma concentração de um hormônio. Apenas uma dispõe do receptor funcional correspondente. O que explica a resposta seletiva?","A velocidade do fluxo sanguíneo","O reconhecimento do hormônio por seu receptor específico","A presença de núcleo em qualquer célula","A produção do hormônio pela própria célula-alvo","B","A resposta requer reconhecimento do sinal e vias intracelulares funcionais. Exposição ao hormônio por si só não garante resposta."],["en2","3","Ação hormonal","1","No mecanismo genômico clássico do cortisol, qual evento acontece após sua entrada na célula-alvo?","O cortisol é convertido diretamente em AMPc.","O hormônio permanece exclusivamente na superfície celular.","O hormônio degrada o DNA.","O complexo com receptor intracelular regula a transcrição.","D","O cortisol é esteroide. Seu complexo com o receptor atua na regulação da expressão gênica. AMPc participa de outras vias de sinalização."],["en3","3","Ação hormonal","1","Em um experimento, um hormônio liga-se a um receptor de membrana e ativa a adenilato ciclase. Qual é o segundo mensageiro formado a partir de ATP nessa via?","AMP cíclico","Insulina","Cortisol","Receptor acoplado à proteína G","A","A adenilato ciclase converte ATP em AMPc, que propaga o sinal dentro da célula. O hormônio extracelular é o primeiro mensageiro da cascata."],["en4","3","Pâncreas endócrino","6","Após uma refeição rica em carboidratos, qual combinação de célula pancreática e hormônio favorece a redução da glicemia?","Alfa e insulina","Beta e glucagon","Beta e insulina","Acinar e glucagon","C","Células beta das ilhotas liberam insulina, que favorece captação de glicose em tecidos sensíveis e armazenamento de nutrientes. Células acinares têm função exócrina."],["en5","3","Pâncreas endócrino","6","Quando a glicemia cai durante o jejum, qual resposta pancreática favorece a produção hepática de glicose?","Liberação de insulina pelas células alfa","Liberação de glucagon pelas células alfa","Produção de amilase pelas ilhotas","Secreção de glucagon pelas células beta","B","O glucagon das células alfa favorece glicogenólise e gliconeogênese hepáticas. A insulina das células beta favorece o armazenamento de glicose."],["he1","4","Hemograma","2","Uma amostra de sangue anticoagulado é centrifugada. Qual parâmetro corresponde à fração do volume sanguíneo ocupada pelas hemácias?","Hematócrito","Hemoglobina corpuscular média","Contagem de plaquetas","Concentração plasmática de proteínas","A","O hematócrito é a proporção do volume de eritrócitos no sangue. Ele não equivale à concentração de hemoglobina nem à contagem absoluta das células."],["he2","4","Hemograma","2","Qual componente das hemácias liga reversivelmente a maior parte do oxigênio transportado no sangue?","Fibrinogênio","Albumina","Trombina","Hemoglobina","D","A hemoglobina contém grupos heme com ferro capazes de ligar oxigênio. Uma pequena parcela do oxigênio permanece dissolvida no plasma."],["he3","4","Hemograma","2","Em uma revisão de hematopoiese, qual hormônio produzido principalmente pelos rins estimula a produção de hemácias em resposta à baixa disponibilidade de oxigênio?","Trombopoietina","Eritropoietina","Insulina","Glucagon","B","A eritropoietina estimula precursores eritroides da medula óssea. A trombopoietina atua na linhagem que produz plaquetas."],["he4","4","Hemostasia","7","Após lesão de um pequeno vaso, quais elementos aderem à região lesionada e se agregam para formar o tampão primário?","Hemácias","Linfócitos","Plaquetas","Eosinófilos","C","As plaquetas participam da adesão, ativação e agregação. A formação de fibrina pela coagulação ajuda a estabilizar esse tampão."],["he5","4","Hemostasia","7","Na etapa final da coagulação, qual transformação é catalisada pela trombina?","Hemoglobina em heme","Fibrina em fibrinogênio","Plaquetas em megacariócitos","Fibrinogênio em fibrina","D","A trombina cliva o fibrinogênio solúvel e permite a formação de fibrina. A rede de fibrina reforça o tampão plaquetário."]],qrefs=["https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines","https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones","https://openstax.org/books/anatomy-and-physiology-2e/pages/18-chapter-review","https://openstax.org/books/introductory-statistics-2e/pages/2-key-terms","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tuberculose","https://openstax.org/books/anatomy-and-physiology/pages/17-9-the-endocrine-pancreas","https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis"]
+const Q=rawQuestions.map(([id,ci,topic,source,text,a,b,c,d,key,why])=>({id,ci:+ci,topic,source:+source,text,opts:[a,b,c,d],right:'ABCD'.indexOf(key),why}))
+const qby=id=>Q.find(q=>q.id===id)
+const freshQ=()=>({log:[],stars:[],goal:5,run:null,last:null})
+const qvalid=a=>a&&qby(a.id)&&Number.isInteger(a.pick)&&a.pick>=0&&a.pick<=3&&typeof a.doubt==='boolean'&&/^\d{4}-\d\d-\d\d$/.test(a.date)
+function cleanQ(d){
+ const b=freshQ()
+ if(!d)return b
+ if(Array.isArray(d.log))b.log=d.log.filter(qvalid)
+ if(Array.isArray(d.stars))b.stars=[...new Set(d.stars.filter(qby))]
+ if([3,5,10,15,20,25].includes(d.goal))b.goal=d.goal
+ for(const field of ['run','last']){
+  const r=d[field]
+  if(!r||!Array.isArray(r.ids)||!r.ids.length||r.ids.length>Q.length||!r.ids.every(qby)||!Array.isArray(r.answers)||!r.answers.every((v,i)=>qvalid(v)&&v.id===r.ids[i])||!['exam','tutor'].includes(r.mode))continue
+  if(field==='last'&&r.answers.length!==r.ids.length)continue
+  if(field==='run'&&(!Number.isInteger(r.pos)||r.pos<0||r.pos>=r.ids.length||![r.pos,r.pos+1].includes(r.answers.length)))continue
+  b[field]={...r,secs:Math.max(0,Number(r.secs)||0),pick:[0,1,2,3].includes(r.pick)?r.pick:null,doubt:!!r.doubt}
+ }
+ return b
+}
+state.bank=cleanQ(state.bank)
+const qb=()=>state.bank
+const right=a=>a.pick===qby(a.id).right
+const weak=a=>a&&(a.doubt||!right(a))
+const latest=id=>qb().log.findLast(a=>a.id===id)
+function nextQ(id){
+ const a=latest(id)
+ if(!a)return ''
+ return shift(a.date,weak(a)?1:7)
+}
+const dueQ=(q,day=today)=>!!latest(q.id)&&nextQ(q.id)<=day
+const qToday=()=>qb().log.filter(a=>a.date===today).length
+const qmeter=(done,n)=>`<div class="qmeter"><i style="width:${Math.min(100,100*done/(n||1))}%"></i></div>`
+const qcircle=()=>`<div class="qcircle" style="--angle:${Math.min(360,360*qToday()/qb().goal)}deg"><span>${qToday()}/${qb().goal}</span></div>`
+let qf={ci:'',topic:'',filter:'all',mode:'tutor',limit:5},tick=0
+const clockText=n=>[Math.floor(n/60),n%60].map(i=>String(i).padStart(2,'0')).join(':')
+function qtick(){
+ const r=qb().run
+ if(tick&&r){const delta=Math.floor((Date.now()-tick)/1000);if(delta>0){r.secs+=delta;tick+=1000*delta}}
+}
+function qpause(){if(tick){qtick();tick=0;save()}}
+function qclock(){if(!document.hidden&&route()[0]==='treino'&&qb().run&&!tick)tick=Date.now()}
+setInterval(()=>{if(tick){qtick();const el=$('#qtime');if(el)el.textContent=clockText(qb().run.secs)}},1000)
+window.addEventListener('pagehide',qpause);window.addEventListener('pageshow',qclock)
+document.addEventListener('visibilitychange',()=>document.hidden?qpause():qclock())
+function qlist(f=qf){
+ return Q.filter(q=>(f.ci===''||q.ci===+f.ci)&&(!f.topic||q.topic===f.topic)&&({all:true,new:!latest(q.id),miss:!!weak(latest(q.id)),star:qb().stars.includes(q.id),due:dueQ(q)})[f.filter])
+}
+const missed=()=>Q.filter(q=>weak(latest(q.id)))
+function dailyList(){
+ const score=q=>!latest(q.id)?2:dueQ(q)?weak(latest(q.id))?0:1:weak(latest(q.id))?3:4
+ const offset=Math.floor(+noon(today)/86400000)%5
+ const order=q=>(Q.indexOf(q)%5)*5+(q.ci+offset)%5
+ return [...Q].sort((a,b)=>score(a)-score(b)||(latest(a.id)?.date||'').localeCompare(latest(b.id)?.date||'')||order(a)-order(b)).slice(0,Math.max(1,qb().goal-qToday()))
+}
+const qpromo=()=>`<section class="box qpromo">${qcircle()}<div class="grow"><h3>${qb().run?'Treino em andamento':qToday()>=qb().goal?'Meta do dia atingida':'Questões do dia'}</h3><small>${qb().run?'Questão '+(qb().run.pos+1)+' de '+qb().run.ids.length+' · Progresso salvo':Q.filter(q=>dueQ(q)).length+' para revisar · '+Q.filter(q=>!latest(q.id)).length+' inéditas'}</small></div>${link('questoes','Banco de questões')}${qb().run?link('treino','Continuar treino','primary'):qToday()>=qb().goal?link('questoes/erros','Ver caderno','secondary'):act('qDaily','Treinar agora '+icon('ChevronRight'),'primary')}</section>`
+function qstats(){
+ const n=qb().log.length, ok=qb().log.filter(right).length
+ return `<aside class="qbox qstack"><div class="row"><h2>Meu desempenho</h2>${act('qGoal','Editar meta')}</div><div class="flex">${qcircle()}<div><h3>Questões hoje</h3><small>Meta diária de ${qb().goal} respostas</small></div></div><div class="qmore"><span class="qresults">${n?Math.round(ok*100/n)+'%':'—'}</span><small>${n?ok+' acertos em '+n+' respostas, incluindo repetições.':'A precisão aparece após a primeira resposta.'}</small></div>${C.map((c,i)=>{
+ const a=qb().log.filter(t=>qby(t.id).ci===i),k=a.filter(right).length
+ return act('qSubject',`<span class="row"><strong>${e(c.name.replace('Sistema ',''))}</strong><small>${a.length?k+'/'+a.length+' · '+Math.round(k*100/a.length)+'%':'Sem treino'}</small></span>`+qmeter(k,a.length),'qmini',i)
+ }).join('')}<div class="qmore qstack"><h3>O que revisar</h3>${missed().length?`<p class="qsub">${missed().filter(q=>!right(latest(q.id))).length} erros e ${missed().filter(q=>right(latest(q.id))).length} acertos com dúvida na última tentativa.</p>`+link('questoes/erros','Abrir caderno '+icon('ChevronRight')):empty('Erros e acertos com dúvida ficam aqui até você acertar com segurança.')}</div></aside>`
+}
+function qfilter(name,label,options,value){
+ return `<label>${label}<select id="${name}">${options.map(([v,t])=>`<option value="${e(v)}" ${String(v)===String(value)?'selected':''}>${e(t)}</option>`).join('')}</select></label>`
+}
+const qtoggle=(action,id,body,on,cl='qpill')=>`<button class="${cl}" data-act="${action}" data-id="${e(id)}" aria-pressed="${on}">${body}</button>`
+const qstar=q=>qtoggle('qStar',q.id,icon('Star')+(qb().stars.includes(q.id)?'Salva':'Salvar'),qb().stars.includes(q.id),'qstar textlink')
+function qbank(sub){
+ const n=qlist().length, run=qb().run
+ const topics=[...new Set(Q.filter(q=>qf.ci===''||q.ci===+qf.ci).map(q=>q.topic))]
+ const tabs=[['questoes','Montar treino'],['questoes/erros','Caderno de erros · '+missed().length],['questoes/salvas','Salvas · '+qb().stars.length]]
+ const head=intro('Banco de questões',qb().last?link('resultado','Último resultado '+icon('ChevronRight')):'')+
+ `<div class="qbar" style="margin-bottom:18px">${tabs.map(([v,t])=>`<a href="#${v}" class="qpill" aria-pressed="${v===route().join('/')}">${t}</a>`).join('')}</div>`
+ const banner=run?`<div class="qbox qsummary qstack"><div class="qfoot"><div><h2>Retome seu treino</h2><small>${run.mode==='exam'?'Simulado':'Estudo'} · Questão ${run.pos+1} de ${run.ids.length}</small></div>${link('treino','Continuar','primary')}</div>${act('qDiscard','Encerrar treino atual')}</div>`:''
+ let main
+ if(sub==='erros'||sub==='salvas'){
+ const isMiss=sub==='erros',list=isMiss?missed():Q.filter(q=>qb().stars.includes(q.id))
+ main=`<div class="qbox qstack"><div class="qfoot"><h2>${isMiss?'Para refazer':'Questões salvas'}</h2>${list.length?act('qRepeat','Treinar estas '+icon('RotateCcw'),'primary',sub):''}</div><p class="qsub">${isMiss?'Uma questão sai do caderno após um acerto sem dúvida. O histórico é preservado.':'Use a estrela durante o treino para montar sua lista.'}</p>${list.map(q=>{
+ const a=latest(q.id)
+ return `<div class="qmore qstack"><div class="row"><small>${e(C[q.ci].code)} · ${q.topic}</small>${qstar(q)}</div><p>${q.text}</p><div class="qfoot"><small>${a?(right(a)?a.doubt?'Acerto com dúvida':'Acerto':'Erro')+' · '+fmt(a.date):'Inédita'}</small>${act('qOne','Resolver agora','secondary',q.id)}</div>${a?`<details><summary>Conferir explicação</summary>${qwhy(q,a)}</details>`:''}</div>`
+ }).join('')||empty(isMiss?'Nenhum erro ou dúvida pendente.':'Você ainda não salvou questões.')}</div>`
+ }else{
+ const available=qlist({ci:'',topic:'',filter:'due'}).length
+ main=`<div class="qbox qstack"><div class="qfoot"><h2>Novo treino</h2><span class="chip">${Q.length} questões autorais</span></div><div class="qfields">${qfilter('qci','Disciplina',[['','Todas as disciplinas'],...C.map((c,i)=>[i,c.code+' · '+c.name])],qf.ci)}${qfilter('qtopic','Tema',[['','Todos os temas'],...topics.map(t=>[t,t])],qf.topic)}${qfilter('qfilter','Histórico',[['all','Todas'],['new','Inéditas'],['miss','Erros e dúvidas'],['star','Salvas'],['due','Revisão pendente']],qf.filter)}${qfilter('qlimit','Quantidade máxima',[1,3,5,10,15,25].map(i=>[i,String(i)]),qf.limit)}</div>
+ <h3>Quando ver a correção?</h3><div class="qmodes">${qtoggle('qMode','tutor','<strong>Após cada resposta</strong><small>Estude a explicação antes de avançar.</small>',qf.mode==='tutor','qmod')}${qtoggle('qMode','exam','<strong>No final do simulado</strong><small>Resolva o bloco e depois confira o gabarito.</small>',qf.mode==='exam','qmod')}</div>
+ <div class="qfoot qmore"><div><strong>${n} ${n===1?'disponível':'disponíveis'}</strong><small>${n?'Ordem aleatória · Sem limite de tempo':'Altere os filtros para continuar.'}</small></div>${n?act('qStart','Iniciar com '+Math.min(n,qf.limit)+icon('ChevronRight'),'primary'):act('qClear','Limpar filtros','secondary')}</div></div>
+ <div class="qbox qstack"><div class="row"><h2>Treino do dia</h2><span class="chip">${available} para revisar</span></div><p class="qsub">Primeiro, as revisões vencidas. Depois, questões inéditas de disciplinas diferentes. Erros e dúvidas voltam em 1 dia e acertos seguros em 7 dias.</p><div class="qbar">${qToday()<qb().goal?act('qDaily','Treinar para a meta','secondary'):'<span class="chip">Meta atingida</span>'}${available?act('qDue','Resolver pendências','secondary'):''}</div></div>`
+ }
+ return `<div class="qsection">${head}<div class="qgrid"><div class="qstack">${banner+main}<small>Para estudo acadêmico. Consulte a referência de cada questão ao revisar.</small></div>${qstats()}</div></div>`
+}
+function qwhy(q,a){
+ const status=!right(a)?'Você errou':a.doubt?'Acerto com dúvida':'Acerto seguro'
+ return `<div class="qwhy ${weak(a)?'qmiss':''}"><strong>${status} · Resposta ${'ABCD'[q.right]}</strong><p>${q.why}</p><a href="${qrefs[q.source]}" target="_blank" rel="noopener noreferrer">Consultar ${[4,5].includes(q.source)?'Ministério da Saúde':'OpenStax'} ${icon('ArrowUpRight')}</a></div>`
+}
+function training(){
+ const r=qb().run
+ if(!r)return qb().last?qresult():qbank()
+ const q=qby(r.ids[r.pos]),a=r.answers[r.pos],done=!!a
+ const next=r.pos===r.ids.length-1?'Ver resultado':'Próxima'
+ const label=done?next:r.mode==='exam'?(r.pos===r.ids.length-1?'Finalizar simulado':'Confirmar e avançar'):'Confirmar resposta'
+ return `<section class="qdeck qstack"><div class="qfoot">${link('questoes',icon('ChevronLeft')+'Pausar e sair')}<span class="flex qsub">${icon('Clock3')}<span class="qcount" id="qtime">${clockText(r.secs)}</span></span></div>
+ <div class="qbox qstack"><div class="row"><span class="kicker">${r.mode==='exam'?'Simulado':'Treino'} · ${r.pos+1} de ${r.ids.length}</span>${qstar(q)}</div>${qmeter(r.answers.length,r.ids.length)}
+ <small>${e(C[q.ci].name)} · ${q.topic}</small><h1 class="qanswer" style="font:500 clamp(18px,1.8vw,22px)/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:-.2px">${q.text}</h1>
+ ${q.opts.map((op,i)=>`<button class="qopt ${done?(i===q.right?'qright':i===a.pick?'qwrong':''):''}" data-act="qPick" data-id="${i}" aria-pressed="${i===r.pick}" ${done?'disabled':''}><b>${'ABCD'[i]}</b><span>${op}</span>${done?(i===q.right?icon('CircleCheck'):i===a.pick?icon('X'):''):''}</button>`).join('')}
+ ${done?qwhy(q,a):''}
+ <div class="qfoot">${done?act('qNote',icon('NotebookPen')+'Anotar','textlink',q.id):qtoggle('qDoubt','',icon(r.doubt?'CircleCheck':'Circle')+'Fiquei em dúvida',r.doubt)}<button class="primary" data-act="qConfirm" ${r.pick===null?'disabled':''}>${label} ${icon('ChevronRight')}</button></div>
+ <small>${done?'Revisão na agenda em '+(weak(a)?'1 dia.':'7 dias.'):r.mode==='exam'?'A resposta é definitiva ao avançar. A correção aparece no final.':'Se marcar dúvida, a questão volta para revisão mesmo se acertar.'}</small></div></section>`
+}
+function qresult(){
+ const r=qb().last
+ if(!r)return qbank()
+ const n=r.answers.length,k=r.answers.filter(right).length,redo=r.answers.filter(weak)
+ return `<div class="qdeck qstack"><div class="qfoot"><h1>Resultado</h1>${link('questoes','Voltar ao banco')}</div><div class="qbox qsummary qstack"><small>${r.mode==='exam'?'Simulado':'Treino'} · ${fmt(r.answers.at(-1).date)} · ${clockText(r.secs)}</small><h2>${k} de ${n} · ${Math.round(100*k/n)}% de acerto</h2><p>${n-k} erros · ${redo.filter(right).length} acertos com dúvida · ${n-redo.length} acertos seguros</p><div class="qbar">${redo.length?act('qAgain','Refazer erros e dúvidas','primary'):link('questoes','Novo treino','primary')}${link('questoes/erros','Caderno de erros','textlink')}</div></div>
+ <h2>Gabarito comentado</h2>${r.answers.map((a,i)=>{
+ const q=qby(a.id)
+ return `<details ${i===0?'open':''}><summary>${i+1}. ${q.topic} · ${right(a)?a.doubt?'Dúvida':'Acerto':'Erro'}</summary><div class="qstack"><p>${q.text}</p><p class="qsub">Sua resposta · ${'ABCD'[a.pick]}. ${q.opts[a.pick]}</p><strong>Gabarito · ${'ABCD'[q.right]}. ${q.opts[q.right]}</strong>${qwhy(q,a)}<div class="qfoot">${qstar(q)}${act('qNote',icon('NotebookPen')+'Anotar','textlink',q.id)}</div></div></details>`
+ }).join('')}</div>`
+}
+function qopen(list,mode='tutor'){
+ if(!list.length)return toast('Não há questões para esse filtro.')
+ if(qb().run&&!confirm('Substituir o treino em andamento? As respostas já corrigidas continuam no histórico.'))return
+ qpause()
+ qb().run={ids:list.map(q=>q.id),answers:[],mode,pos:0,pick:null,doubt:false,secs:0}
+ save()
+ if(route()[0]==='treino')render(true);else go('treino')
+}
+function qact(action,id){
+ const b=qb(),r=b.run
+ switch(action){
+ case 'qSubject':
+  qf={ci:id,topic:'',filter:'all',mode:'tutor',limit:5}
+  if(location.hash==='#questoes')render(true);else go('questoes')
+  return
+ case 'qMode':qf.mode=id;break
+ case 'qClear':qf.ci=qf.topic='';qf.filter='all';break
+ case 'qGoal':
+  show('Meta diária',qfilter('newGoal','Respostas por dia',[3,5,10,15,20,25].map(n=>[n,n+' questões']),b.goal)+act('qSaveGoal','Salvar meta','primary'));return
+ case 'qSaveGoal':b.goal=+$('#newGoal').value;break
+ case 'qStart':{
+  const l=qlist()
+  for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+  return qopen(l.slice(0,qf.limit),qf.mode)
+ }
+ case 'qDaily':return qopen(dailyList())
+ case 'qDue':return qopen(Q.filter(q=>dueQ(q)))
+ case 'qOne':return qopen([qby(id)])
+ case 'qRepeat':return qopen(id==='erros'?missed():Q.filter(q=>b.stars.includes(q.id)))
+ case 'qAgain':return qopen(b.last.answers.filter(weak).map(a=>qby(a.id)))
+ case 'qDiscard':if(!confirm('Encerrar o treino incompleto? As respostas já corrigidas ficam salvas.'))return;b.run=null;break
+ case 'qStar':{
+  b.stars=b.stars.includes(id)?b.stars.filter(x=>x!==id):b.stars.concat(id)
+  if(route()[0]==='resultado'){
+   save();document.querySelectorAll('.qstar').forEach(btn=>{if(btn.dataset.id===id)btn.outerHTML=qstar(qby(id))});return
+  }
+  break
+ }
+ case 'qNote':{
+  const q=qby(id);editor('note','')
+  const f=$('#editor').elements;f.title.value=q.topic+' · '+id.toUpperCase();f.subject.value=C[q.ci].name;f.body.value=q.text+'\n\nO que preciso lembrar:\n';f.body.focus();return
+ }
+ case 'qPick':if(!r||r.answers[r.pos])return;r.pick=+id;break
+ case 'qDoubt':if(!r||r.answers[r.pos])return;r.doubt=!r.doubt;break
+ case 'qConfirm':{
+  if(!r||r.pick===null)return
+  qtick()
+  if(!r.answers[r.pos]){
+   const a={id:r.ids[r.pos],pick:r.pick,doubt:r.doubt,date:today}
+   r.answers.push(a)
+   if(r.mode==='tutor'){b.log.push(a);save();render();document.querySelector('.qwhy')?.scrollIntoView({block:'nearest'});return}
+  }
+  if(r.pos===r.ids.length-1){
+   if(r.mode==='exam')b.log.push(...r.answers)
+   tick=0;b.last=r;b.run=null;save();go('resultado');return
+  }
+  r.pos++;r.pick=null;r.doubt=false;save();render(true);return
+ }
+ }
+ save();render()
+}
+document.addEventListener('change',ev=>{
+ const fields={qci:'ci',qtopic:'topic',qfilter:'filter',qlimit:'limit'}
+ const k=fields[ev.target.id]
+ if(k){qf[k]=k==='limit'?+ev.target.value:ev.target.value;if(k==='ci')qf.topic='';render()}
+})
 function agenda(d){
  const tasks=state.tasks.filter(t=>t.date===d)
  const reviews=[]
@@ -178,6 +367,8 @@ function agenda(d){
    if(l.date===d)tasks.push(labelTask('read'+l.key,'Estudar '+l.name.replace(/^./,a=>a.toLowerCase()),'15 min','estudo/'+i),labelTask('quiz'+l.key,'Resolver as questões','10 min','estudo/'+i+'/questoes'),labelTask('cards'+l.key,'Revisar '+l.cards.length+' cartões','5 min','cartoes/'+i))
    for(const k of [1,7,30])if(shift(l.date,k)===d)reviews.push(labelTask('rev'+k+l.key,'D+'+k+' · '+l.name,'5 min','cartoes/'+i+'/'+k))
  }
+ const scheduled=Q.filter(q=>nextQ(q.id)===d||(d===today&&dueQ(q))).length
+ if(scheduled)reviews.unshift(labelTask('bank'+d,'Revisar questões ('+scheduled+')',scheduled+' itens','questoes'))
  return tasks.concat(reviews)
 }
 function checks(d,limit=Infinity){
@@ -202,7 +393,7 @@ function home(){
  const l=state.checks['read'+current.key]&&!state.checks['read'+L[1].key]?L[1]:current, c=byCourse(l), ok=state.checks['read'+l.key]
  return intro('Meus estudos',link('agenda',icon('CalendarDays')+fullDate(today),'date'))+
  '<div class="duo"><section class="hero">'+$('#artwork').innerHTML+'<div class="copy"><span class="flex kicker">'+icon('BookOpen')+('Estudo em destaque')+'</span><h2 class="'+(l.name.length>30?'long':'')+'">'+e(l.name)+'</h2><p class="topic">'+(c?e(c.name)+' · '+e(c.code):'Medicina')+'</p><div class="meta"><span class="flex">'+icon('Clock3')+'30 min</span><span class="flex">'+icon('Layers')+l.cards.length+' cartões</span></div>'+link('estudo/'+L.indexOf(l),(ok?'Reabrir estudo':'Iniciar estudo')+'','primary')+'</div></section>'+plan(true)+'</div>'+
- section('Minhas disciplinas',link('disciplinas','Ver todas '+''))+listCourses()+section('Estudos recentes',link('revisoes','Ver revisões '+''))+'<div class="grid">'+L.slice(0,4).map(l=>lessonRow(l)).join('')+'</div>'
+ qpromo()+section('Minhas disciplinas',link('disciplinas','Ver todas '+''))+listCourses()+section('Estudos recentes',link('revisoes','Ver revisões '+''))+'<div class="grid">'+L.slice(0,4).map(l=>lessonRow(l)).join('')+'</div>'
 }
 function agendaPage(){
  const items=[]
@@ -220,7 +411,7 @@ function materials(filter='',ci=null,all=false){
 }
 const searchInput='<input class="wide" id="query" type="search" placeholder="Buscar por tema ou disciplina" aria-label="Buscar materiais">'
 function courses(ci){
- return (ci?intro(e(ci.name),link('disciplinas','Todas as disciplinas')):intro('Disciplinas')+listCourses())+'<div class="filters">'+searchInput+'</div><div id="results">'+materials('',ci)+'</div>'
+ return (ci?intro(e(ci.name),act('qSubject','Treinar questões','primary',C.indexOf(ci))):intro('Disciplinas')+listCourses())+'<div class="filters">'+searchInput+'</div><div id="results">'+materials('',ci)+'</div>'
 }
 function reviews(){
  const due=[]
@@ -228,12 +419,12 @@ function reviews(){
   const d=shift(l.date,k)
   if(d<=today&&!state.checks['rev'+k+l.key])due.push(link('cartoes/'+i+'/'+k,icon('Layers')+'D+'+k+' · '+e(l.name)+' · '+fmt(d)+icon('ChevronRight'),'doc'))
  }
- return intro('Revisões')+'<div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
+ return intro('Revisões',link('questoes/erros','Caderno de erros · '+missed().length,'secondary'))+qpromo()+'<div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
 }
 function study(l,i){
  const c=byCourse(l)
  const quiz=state.checks['quiz'+l.key],read=state.checks['read'+l.key]
- return '<div class="reading"><div class="row">'+link('revisoes',''+'Estudos')+act('note',icon('NotebookPen')+'Anotar','secondary','')+'</div><small class="kicker">'+e(c?.name||'Medicina')+' · '+(l.date?fmt(l.date,{day:'numeric',month:'long',year:'numeric'}):'Complementar')+'</small><h1>'+e(l.name)+'</h1><article class="box article">'+l.body+(l.sources?.length?'<p class="muted"><small>Fonte · '+l.sources.map(e).join(' · ')+'</small></p>':'')+'</article><div class="compact">'+act('toggle',icon(read?'CircleCheck':'Circle')+(read?'Leitura concluída':'Concluir leitura'),'secondary','read'+l.key)+act('toggle',icon(quiz?'CircleCheck':'Circle')+(quiz?'Questões feitas':'Marcar questões feitas'),'secondary','quiz'+l.key)+link('cartoes/'+i,'Revisar cartões '+'','primary')+'</div><div class="links">'+(c?link('disciplina/'+C.indexOf(c),'Temas da disciplina '+''):'')+act('anki',icon('Download')+'TSV para Anki','textlink',i)+'</div></div>'
+ return '<div class="reading"><div class="row">'+link('revisoes',''+'Estudos')+act('note',icon('NotebookPen')+'Anotar','secondary','')+'</div><small class="kicker">'+e(c?.name||'Medicina')+' · '+(l.date?fmt(l.date,{day:'numeric',month:'long',year:'numeric'}):'Complementar')+'</small><h1>'+e(l.name)+'</h1><article class="box article">'+l.body+(l.sources?.length?'<p class="muted"><small>Fonte · '+l.sources.map(e).join(' · ')+'</small></p>':'')+'</article><div class="compact">'+act('toggle',icon(read?'CircleCheck':'Circle')+(read?'Leitura concluída':'Concluir leitura'),'secondary','read'+l.key)+act('toggle',icon(quiz?'CircleCheck':'Circle')+(quiz?'Questões feitas':'Marcar questões feitas'),'secondary','quiz'+l.key)+act('qSubject','Treinar questões','secondary',C.indexOf(c))+link('cartoes/'+i,'Revisar cartões '+'','primary')+'</div><div class="links">'+(c?link('disciplina/'+C.indexOf(c),'Temas da disciplina '+''):'')+act('anki',icon('Download')+'TSV para Anki','textlink',i)+'</div></div>'
 }
 let deck=0,flip=false
 function flash(l,i,k){
@@ -244,13 +435,14 @@ function notes(){
  return intro('Minhas notas',act('note',icon('Plus')+'Nova nota','primary'))+'<p class="muted">Salvas neste navegador. Evite registrar dados pessoais de pacientes ou colegas.</p>'+section('Caderno · '+state.notes.length)+'<div class="grid">'+(state.notes.map(n=>act('note','<div><small>'+e(n.subject)+' · '+fmt(n.date)+'</small><h3 class="note">'+e(n.title)+'</h3><p class="note">'+e(n.body.slice(0,180))+'</p></div>','box item lift',n.id)).join('')||empty('Escreva sua primeira dúvida ou ideia de aula.'))+'</div>'
 }
 function render(reset=false){
- const [r='inicio',id,k]=route(), l=L[id],ci=C[id]
+ const [r='inicio',id,k]=route(), l=/^\d+$/.test(id)?L[id]:null,ci=/^\d+$/.test(id)?C[id]:null
+ if(r!=='treino')qpause();else qclock()
  if(l&&!l.date&&(r==='estudo'||r==='cartoes')){l.date=today;state['start'+l.key]=today;save()}
- const tab=({estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
+ const tab=({treino:'questoes',resultado:'questoes',estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
  $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(c)+b,tab===a?'active':'')).join('')
  if(modal.open)modal.close()
  const y=window.scrollY
- app.innerHTML= r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ app.innerHTML= r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
  if(reset&&k==='questoes')Array.from(app.querySelectorAll('h2')).find(x=>x.textContent.includes('10 min'))?.scrollIntoView()
  else window.scrollTo(0,reset?0:y)
 }
@@ -276,14 +468,14 @@ function download(filename,content,mime){
  a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function profile(){
- show('Dados do portal','<p>As tarefas, notas e marcações ficam neste navegador e neste endereço. Apenas o conteúdo de estudo é compartilhado com quem abrir o link. Para trocar de computador ou de navegador, leve uma cópia dos seus dados.</p>'+act('export',icon('Download')+'Exportar meus dados','primary')+'<label>Restaurar uma cópia JSON<input type="file" id="restore" accept=".json"></label><small>Ao restaurar, os dados locais serão substituídos após sua confirmação.</small>')
+ show('Dados do portal','<p>As respostas, tarefas, notas e marcações ficam neste navegador e neste endereço. Apenas o conteúdo de estudo é compartilhado com quem abrir o link. Para trocar de computador ou de navegador, leve uma cópia dos seus dados.</p>'+act('export',icon('Download')+'Exportar meus dados','primary')+'<label>Restaurar uma cópia JSON<input type="file" id="restore" accept=".json"></label><small>Ao restaurar, os dados locais serão substituídos após sua confirmação.</small>')
  $('#restore').onchange=async ev=>{
   const file=ev.target.files[0];if(!file)return
   try{
    const obj=JSON.parse(await file.text())
    if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
    if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
-    state={startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered};if(Array.isArray(obj.dates))L.forEach((l,i)=>{const d=obj.dates[i];if(/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(+noon(d)))state[i===0?"startDate":"start"+l.key]=l.date=d});startDate=L[0].date;save();render();toast('Cópia restaurada.')
+    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered};if(Array.isArray(obj.dates))L.forEach((l,i)=>{const d=obj.dates[i];if(/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(+noon(d)))state[i===0?"startDate":"start"+l.key]=l.date=d});startDate=L[0].date;save();render();toast('Cópia restaurada.')
    }
   }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
  }
@@ -297,9 +489,10 @@ document.addEventListener('click',ev=>{
  const btn=ev.target.closest('[data-act]')
  if(!btn){if(ev.target.closest('a')&&modal.open)modal.close();return}
  const {act:a,id}=btn.dataset
+ if(a.startsWith('q'))return qact(a,id)
  switch(a){
  case 'share':{
- const where=location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
+ const where=['questoes','treino','resultado'].includes(route()[0])?'#questoes':location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
  const address=location.origin+location.pathname+where
  show('Compartilhar página','<p>Quem abrir o link verá o portal e os estudos. Suas notas, tarefas e respostas ficam neste navegador.</p><input aria-label="Link do portal" readonly id="shareUrl" value="'+e(address)+'">'+act('copy','Copiar link','primary'))
  $('#shareUrl').select();return
