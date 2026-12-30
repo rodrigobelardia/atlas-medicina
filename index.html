@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, banco de questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, banco de questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <style>
 :root{--ink:#142f32;--sub:#596b6f;--pine:#09645a;--light:#e6f3ea;--line:#dee6e2;--paper:#f6f8f5;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box} body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
@@ -35,11 +35,13 @@ select{appearance:none;padding-right:35px;background:white url("data:image/svg+x
 @media(max-width:590px){nav{gap:2px}nav a{font-size:clamp(10px,2.83vw,12px)}.qmodes,.qfields{gap:10px}.qfields{grid-template-columns:minmax(0,1fr)}.qmod{padding:12px;gap:6px}.qmod small{font-size:12px}.qpromo .primary{width:100%}.qpromo .textlink{font-size:14px}.qopt{padding:12px}.qdeck{margin:17px 0}.qstack{gap:13px}.qfoot .primary{flex-grow:1}.qpill{padding:8px 11px;font-size:13px}.qstack .secondary{padding:10px 12px}.qsummary h2{font-size:26px}.qsection .qbar{gap:6px}}.qplot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.qrail{display:flex;flex-direction:column;justify-content:end;margin:5px auto;height:67px;width:min(24px,75%);border-radius:5px 5px 0 0;overflow:hidden;background:#f0f4f1}.qplot small{font-size:12px}.qrail i,.qlegend small+small:before{background:#de9155}.qrail b,.qlegend small:first-child:before{background:#13786a}.qlegend small:before{display:inline-block;content:"";width:10px;height:10px;border-radius:3px;margin-right:6px}.qlegend{justify-content:center;gap:16px}
 .article h3{margin-top:18px}.article a{color:var(--pine);text-decoration:underline}.article .clinical{border-left:4px solid var(--pine);background:#eff6f0;padding:15px 18px;border-radius:4px 12px 12px 4px}.hero .copy{position:relative}.qdeck .qfoot{flex-wrap:wrap}.doc .grow a{overflow-wrap:anywhere}.qbox label input[type=file]{display:block;max-width:100%;margin:10px 0}.qbox{min-width:0}
 @media print{header,footer,.reading>.row,.reading>.compact,.reading>.links,.reading>.qbox,.alert{display:none!important}body{background:#fff}.reading{display:block;max-width:100%}.article{padding:0;background:none;border:none;font-size:11pt}.article h2,.article h3{break-after:avoid}.article p{break-inside:avoid}}
+.identity{display:grid;justify-items:end;gap:2px}.identity a{font-size:13px}.identity .primary{padding:9px 14px}#who[hidden],.identity:has(#who[hidden]){display:none}#syncText{font-size:11px;max-width:119px;line-height:1.2;color:var(--pine);text-align:right}.authpage{background:#fff;border-radius:20px;max-width:520px;overflow:hidden;margin:42px auto;border:1px solid var(--line)}.loginArt{padding:32px;background:linear-gradient(125deg,#103d37,#106659);color:#fff;border-radius:16px}.loginArt small{color:#cdecb5;font-weight:bold;letter-spacing:2px;font-size:11px}.loginArt h1,.loginArt h2{font:normal 35px/1.15 var(--serif);margin:20px 0 10px}.loginArt p{font-size:15px;color:#e3f3ef}.loginArt .primary{background:#daf5bf;color:#174439;margin-top:18px}.authpage .loginArt{border-radius:0}.authform{padding:28px 32px;gap:15px}.authform label{display:grid;gap:7px;font-size:14px;font-weight:600}.authform input{width:100%;min-width:0;font-size:16px;font-weight:400}.authform .textlink{justify-content:center}.formError{color:#9d3934;font-size:14px}.formError:empty{display:none}.doc .grow small{display:block}.filters:has(#libquery){display:grid;grid-template-columns:1fr auto;gap:12px}#libquery{min-width:0}.qbox .grow{min-width:0}.tools:has(#who:not([hidden])) .avatar{display:none}#liblist a{overflow-wrap:anywhere}
+@media(max-width:1070px){nav{gap:10px}nav a{font-size:13px}.tools{gap:4px}}@media(max-width:900px){nav{gap:2px}.filters:has(#libquery){grid-template-columns:1fr}.authform,.loginArt{padding:22px}.authpage{margin:24px auto}}@media(max-width:590px){nav a{font-size:clamp(10px,2.83vw,12px)}.identity .primary{padding:7px 9px}.identity a{font-size:12px}.identity #syncText{font-size:10px;max-width:87px}.doc .qpill{font-size:11px;gap:5px;padding:7px 9px}.doc .qpill .i{width:16px}.filters .qbar .qpill{font-size:12px;padding:7px 9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6156"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#d6f7bc"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#0b6156" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
-<div class="flex tools"><button class="icon" data-act="share" aria-label="Compartilhar página" title="Compartilhar página"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></svg></button><button class="icon" data-act="search" aria-label="Buscar no portal" title="Buscar (/)"></button><button data-act="profile" class="avatar" aria-label="Preferências e backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button></div></div></header>
+<div class="flex tools"><button class="icon" data-act="share" aria-label="Compartilhar página" title="Compartilhar página"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></svg></button><button class="icon" data-act="search" aria-label="Buscar no portal" title="Buscar (/)"></button><button data-act="profile" class="avatar" aria-label="Preferências e backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button><div class="identity"><a href="#entrar" id="who" class="primary">Entrar</a><span id="syncText" role="status"></span></div></div></div></header>
 <main id="app" class="wrap"></main>
 <div class="wrap"><footer class="row"><span>Atlas · Estudos de Medicina</span><div class="links"><button data-act="profile">Meus dados</button><a href="https://portal.unisalesiano.com.br/salaEstudo/alunos/" target="_blank" rel="noopener noreferrer">Portal do aluno</a><button data-act="share">Compartilhar</button></div></footer></div>
 <dialog id="modal"></dialog><div class="alert" role="status" hidden></div>
@@ -158,7 +160,181 @@ const key='atlas.medicina.v1'
 let state={checks:{},tasks:[],notes:[],mastered:{}},tmp,warning=false
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warning=true}
 function toast(msg){const box=$('.alert');box.textContent=msg;box.hidden=false;clearTimeout(tmp);tmp=setTimeout(()=>box.hidden=true,4200)}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Sem armazenamento. Exporte seus dados antes de fechar.')} }
+const cloudSite=location.origin==='https://atlas-medicina-umber.vercel.app'
+let account=null,onlineLib=null,rev=null,baseState=null,dirty=false,writing=null,retryClock,authCheck=false
+let message='',setup='',viewUser='',readingGroup='capitulos'
+if(cloudSite&&location.hash.startsWith('#ativar/')){
+ const parts=location.hash.split('/')
+ setup=parts[1]||'';viewUser=parts[2]||''
+ history.replaceState(null,'','/#entrar')
+}
+const snapshot=o=>JSON.parse(JSON.stringify(o))
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+async function service(op,body=null){
+ const options={cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(18000)}
+ if(body){
+  const data=JSON.stringify(body)
+  Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','X-Atlas':'1'},body:data,keepalive:new Blob([data]).size<60000})
+ }
+ const r=await fetch('/api/atlas?op='+op,options)
+ const data=await r.json()
+ return {status:r.status,...data}
+}
+function syncLabel(txt){
+ message=txt
+ const tag=$('#syncText')
+ if(tag){tag.textContent=txt;tag.title=txt}
+ const node=$('#who')
+ if(node){
+  node.textContent=account?'Minha conta':'Entrar'
+  node.href=account?'#conta':'#entrar'
+  node.hidden=!cloudSite
+ }
+}
+function loginPage(){
+ if(account)return accountPage()
+ const first=!!setup
+ return `<section class="qdeck authpage"><div class="loginArt"><small>ATLAS &nbsp; / &nbsp; MEDICINA</small><h1>${first?'Ative sua conta':'Entre no Atlas'}</h1><p>Acesse suas leituras e continue a revisão de onde parou, no celular ou no computador.</p></div><form class="qstack authform" id="authForm"><label>Usuário<input name="login" autocomplete="username" required maxlength="64" value="${e(viewUser)}" ${first?'readonly':''} autocapitalize="none" spellcheck="false"></label>
+ <label>${first?'Crie sua senha':'Senha'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}" required minlength="12" maxlength="160" placeholder="${first?'Pelo menos 12 caracteres':'Sua senha'}"></label>
+ ${first?'<label>Repita a senha<input type="password" name="check" autocomplete="new-password" minlength="12" maxlength="160" required></label><small>Use uma senha exclusiva. Salve-a no gerenciador de senhas do seu navegador.</small>':''}
+ <div role="alert" id="authError" class="formError"></div><button type="submit" class="primary">${first?'Ativar e abrir biblioteca':'Entrar na minha conta'}</button>
+ ${first?'':link('inicio','Continuar como visitante','textlink')}
+ <small>${first?'Este convite é individual e só pode ser usado uma vez.':'No primeiro acesso, use o convite privado de ativação.'}</small></form></section>`
+}
+function accountPage(){
+ if(!account)return loginPage()
+ return '<section class="qdeck qstack">'+intro('Minha conta')+`<div class="qbox qstack"><h2>${e(account)}</h2><p>${e(message)}</p><div class="compact">${link('leituras','Minhas leituras','primary')}${act('syncNow','Sincronizar agora','secondary')}${act('profile','Cópia de segurança','secondary')}</div><p class="qsub">Respostas, favoritos, revisões, notas, agenda e treino em andamento acompanham sua conta. Os documentos do Drive abrem com a permissão da conta Google.</p>${act('logout','Sair deste dispositivo','textlink')}</div></section>`
+}
+function mergeState(prev,mine,other){
+ function choose(a,b,c){return same(a,b)?c:b}
+ function dict(a={},b={},c={}){
+  return Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b),...Object.keys(c)])].map(k=>[k,choose(a[k],b[k],c[k])]).filter(x=>x[1]!==undefined))
+ }
+ function list(a,b,c){
+  const byId=xs=>Object.fromEntries(xs.map(x=>[x.id,x]))
+  const combined=Object.values(dict(byId(a),byId(b),byId(c)))
+  for(const x of a){
+   const l=b.find(t=>t.id===x.id),r=c.find(t=>t.id===x.id)
+   if(l&&r&&!same(l,x)&&!same(r,x)&&!same(l,r))combined.push({...r,id:r.id+'-outra-'+Date.now()})
+  }
+  return combined
+ }
+ const s={...other,...mine}
+ for(const k of ['checks','mastered','reading'])s[k]=dict(prev[k],mine[k],other[k])
+ for(const k of ['notes','tasks'])s[k]=list(prev[k],mine[k],other[k])
+ const a=prev.bank,b=mine.bank,c=other.bank
+ s.bank={...c}
+ for(const k of ['goal','run','last'])s.bank[k]=choose(a[k],b[k],c[k])
+ const stars=xs=>Object.fromEntries(xs.map(id=>[id,true]))
+ s.bank.stars=Object.keys(dict(stars(a.stars),stars(b.stars),stars(c.stars)))
+ const add=b.log.slice(a.log.length)
+ s.bank.log=same(b.log,c.log)?b.log:c.log.concat(add)
+ return s
+}
+function installState(s){
+ const n=snapshot(s)
+ n.bank=cleanQ(n.bank)
+ state=n
+}
+function onExpired(){
+ account=null;onlineLib=null;tick=0;dirty=false;clearTimeout(retryClock)
+ if(modal.open)modal.close()
+ location.reload()
+}
+async function flush(){
+ clearTimeout(retryClock)
+ if(writing)return writing
+ if(!account||!dirty)return
+ writing=(async()=>{
+  try{
+   for(let tries=0;dirty&&tries<4;tries++){
+    const next=snapshot(state)
+    syncLabel('Salvando…')
+    const r=await service('save',{version:rev,state:next})
+    if(r.status===401){onExpired();return}
+    if(r.status===409&&r.state){
+     installState(mergeState(baseState,state,r.state))
+     rev=r.version;baseState=snapshot(r.state)
+     if(!modal.open)render()
+     continue
+    }
+    if(!r.ok)throw Error()
+    rev=r.version;baseState=next;dirty=!same(next,state)
+   }
+   if(dirty)throw Error()
+   syncLabel('Sincronizado')
+  }catch{
+   syncLabel('Pendente · tentar novamente')
+   retryClock=setTimeout(flush,12000)
+  }finally{writing=null}
+ })()
+ return writing
+}
+function save(){
+ if(!account){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Sem armazenamento. Exporte seus dados antes de fechar.')}
+  return
+ }
+ dirty=true;syncLabel('Salvando…');clearTimeout(retryClock);retryClock=setTimeout(flush,320)
+}
+async function connectAccount(justSignedIn=false){
+ if(!cloudSite||authCheck)return
+ if(dirty||writing){await flush();if(dirty)return}
+ authCheck=true
+ try{
+  const r=await service('load')
+  if(r.status===401){if(account){onExpired();return}syncLabel('');return}
+  if(r.status!==200||!r.lib||!r.login)throw Error()
+  if(dirty||writing)return
+  if(account&&r.version===rev){onlineLib=r.lib;syncLabel('Sincronizado');return}
+  const first=!account
+  account=r.login;onlineLib=r.lib;rev=r.version
+  if(r.state)installState(r.state)
+  baseState=snapshot(state)
+  syncLabel('Sincronizado')
+  if(!r.state){
+   dirty=true;await flush()
+  }
+  if(first&&justSignedIn&&r.state===null&&!dirty){
+   try{localStorage.removeItem(key)}catch{}
+  }
+  if(justSignedIn||['entrar','conta'].includes(route()[0])&&first){go('leituras')}
+  if(!modal.open)render()
+ }catch{syncLabel('Conexão pendente');if(justSignedIn)toast('Não foi possível carregar os dados. Atualize a página.')}
+ finally{authCheck=false}
+}
+document.addEventListener('submit',async ev=>{
+ if(ev.target.id!=='authForm')return
+ ev.preventDefault()
+ const form=ev.target,err=$('#authError'),submit=form.querySelector('button[type=submit]')
+ const login=form.elements.login.value.trim().toLowerCase(),pass=form.elements.pass.value
+ if(setup&&form.elements.check.value!==pass){err.textContent='As duas senhas precisam ser iguais.';return}
+ submit.disabled=true;err.textContent='Verificando…'
+ try{
+  const r=await service(setup?'activate':'login',{login,pass,invite:setup})
+  if(!r.ok){
+   err.textContent=r.status===429?'Muitas tentativas. Aguarde dez minutos.':r.status===403?'Convite expirado ou já utilizado. Entre com sua senha.':r.status===401?'Confira seu usuário e sua senha.':'Não foi possível entrar agora. Tente novamente.'
+   return
+  }
+  form.reset();setup='';viewUser='';await connectAccount(true)
+ }catch{err.textContent='Sem conexão com o Atlas. Tente outra vez.'}
+ finally{submit.disabled=false}
+})
+async function signOut(){
+ await flush()
+ if(dirty){toast('Aguarde o salvamento antes de sair.');return}
+ try{const r=await service('logout',{});if(!r.ok&&r.status!==401)throw Error()
+ tick=0;account=null;onlineLib=null;location.replace('/#inicio');location.reload()
+ }catch{toast('Não foi possível sair. Verifique a conexão.')}
+}
+window.addEventListener('pagehide',()=>{if(dirty)flush()})
+window.addEventListener('online',()=>{if(account)connectAccount()})
+window.addEventListener('pageshow',ev=>{if(ev.persisted&&cloudSite)location.reload()})
+window.addEventListener('beforeunload',ev=>{if(account&&dirty){ev.preventDefault();ev.returnValue=''}})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&dirty)flush()
+ else if(!document.hidden&&account&&!modal.open)connectAccount()
+})
 const styles={'HP IV':['Stethoscope','#e4f3e9','#237659'],'IESC IV':['Users','#e3eefb','#3a65aa'],UC11:['Microscope','#feecd9','#ae591d'],UC10:['Dna','#eee9fd','#7553af'],UC12:['Droplet','#fbe5e7','#b14555']}
 const badge=c=>{const [i,b,f]=styles[c?.code]||['BookOpen','#e5f0e6','#195c4c'];return '<span class="badge" style="--bg:'+b+';--color:'+f+'">'+icon(i)+'</span>'}
 const act=(a,label,cl='textlink',id='',title='')=>'<button type="button" class="'+cl+'" data-act="'+a+'" data-id="'+e(id)+'" '+(title?'aria-label="'+e(title)+'" title="'+e(title)+'"':'')+'>'+label+'</button>'
@@ -173,41 +349,35 @@ const listCourses=()=>'<div class="courses">'+C.map((c,i)=>link('disciplina/'+i,
 const lessonRow=(l,i=L.indexOf(l))=>link('estudo/'+i,badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+e(byCourse(l)?.code||'Medicina')+' · '+l.cards.length+' cartões · '+(l.date?fmt(l.date,{day:'numeric',month:'short',year:'numeric'}):'Complementar')+'</small></div>'+icon(state.checks['read'+l.key]?'CircleCheck':'ChevronRight'),'row item box lift')
 const labelTask=(id,txt,min,ref)=>({id,txt,min,ref})
 const db=JSON.parse($('#catalog').textContent)
-function myLibrary(){
- if(db.library)return db.library
- try{return JSON.parse(localStorage.getItem('atlas.leituras.v1')||'null')}catch{return null}
-}
+function myLibrary(){return db.library||onlineLib}
 const driveOk=x=>x&&typeof x.titulo==='string'&&/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(x.url)
 const listLink=(x,label)=>driveOk(x)?`<a href="${e(x.url)}" target="_blank" rel="noopener noreferrer" class="textlink">${icon('BookOpen')}${e(label)} ${icon('ArrowUpRight')}</a>`:''
 function myRefs(l){
  const lib=myLibrary(),f=lib?.dias?.[l.date]
- const pdf=db.library&&f?`<a class="secondary" href="${e(f.pdf)}">${icon('Download')}PDF da revisão</a>`:act('pdf','Imprimir ou salvar PDF','secondary')
- return `<section class="qbox qstack"><div class="qfoot"><h3>Leituras da revisão</h3>${pdf}</div>${f?`<div class="links">${listLink(f.cap,'Abrir capítulo')}${listLink(f.res,'Resumo da tutoria')}</div><small>${e(f.trechos)} ${e(f.secoes)}</small>`:''}<div class="links">${link('leituras',f?'Minha biblioteca':'Vincular leituras do Drive')}</div></section>`
+ const pdf=f?`<a class="secondary" href="${e(f.pdf)}" target="_blank" rel="noopener noreferrer">${icon('Download')}PDF da revisão</a>`:act('pdf','Imprimir ou salvar PDF','secondary')
+ return `<section class="qbox qstack"><div class="qfoot"><h3>Leituras da revisão</h3>${pdf}</div>${f?`<div class="links">${listLink(f.cap,'Abrir capítulo')}${listLink(f.res,'Resumo da tutoria')}</div><small>${e(f.trechos)} ${e(f.secoes)}</small>`:''}<div class="links">${link(f?'leituras':'entrar',f?'Minha biblioteca':'Entrar para ver capítulo, resumo e PDF')}</div></section>`
 }
+function bookId(f){return f.url.split('/')[5]}
 function libItems(q=''){
  const d=myLibrary()
  if(!d)return ''
  const find=f=>norm((f.area||'')+' '+f.titulo).includes(norm(q))
- const rows=(items)=>items.filter(find).map(f=>`<div class="doc"><div class="grow">${listLink(f,f.titulo.replace(/\.pdf$/i,''))}<small>${e(f.area||'Resumo compartilhado')}</small></div></div>`).join('')
- const a=rows(d.capitulos),b=rows(d.complementos)
- return a||b?`${a?section('Capítulos já estudados')+'<div class="box padded">'+a+'</div>':''}${b?section('Resumos e tutorias')+'<div class="box padded">'+b+'</div>':''}`:empty('Nenhuma leitura encontrada.')
+ const items=readingGroup==='pdf'?Object.entries(d.dias).reverse().map(([day,v])=>({...v,day,titulo:L.find(l=>l.date===day)?.name||day,area:'Revisão em PDF'})):d[readingGroup]
+ return `<div class="box padded">${items.filter(find).map(f=>{
+ if(f.pdf)return `<div class="doc"><div class="grow"><a class="textlink" target="_blank" rel="noopener noreferrer" href="${e(f.pdf)}">${icon('FileText')}${e(f.titulo)}</a><small>PDF · ${fmt(f.day,{day:'numeric',month:'long',year:'numeric'})}</small></div><a href="${e(f.pdf)}" download class="secondary">${icon('Download')} Baixar</a></div>`
+ const id=bookId(f),done=!!state.reading?.[id]
+ return `<div class="doc"><div class="grow">${listLink(f,f.titulo.replace(/\.pdf$/i,''))}<small>${e(f.area||'Resumo compartilhado')}</small></div>${qtoggle('readBook',id,icon(done?'CircleCheck':'Circle')+(done?'Revisto':'Marcar revisão'),done)}</div>`
+ }).join('')||empty('Nenhuma leitura encontrada.')}</div>`
 }
 function libraryPage(){
  const lib=myLibrary()
+ if(!lib)return intro('Minhas leituras')+`<section class="loginArt"><small>ÁREA PESSOAL</small><h2>Sua biblioteca de Medicina</h2><p>Entre para abrir capítulos, resumos e PDFs e salvar seu progresso entre dispositivos.</p>${link('entrar','Entrar no Atlas','primary')}</section>`
+ const done=lib.capitulos.filter(f=>state.reading?.[bookId(f)]).length
  return intro('Minhas leituras',link('inicio','Voltar ao início'))+
- `<div class="qbox qstack"><h2>${lib?lib.capitulos.length+' capítulos · '+lib.complementos.length+' complementos':'Leituras pessoais'}</h2><p>${lib?'Os capítulos já foram estudados. A revisão é registrada separadamente. Os links abrem o Drive com as permissões da sua conta.':'Abra o arquivo Leituras-Atlas.json da sua entrega neste dispositivo. Os links de capítulos e resumos ficam salvos apenas neste navegador. Use seu Drive para acessar os documentos.'}</p>${db.library?'':`<label>${lib?'Atualizar':'Importar'} biblioteca privada<input id="libfile" type="file" accept=".json"></label>${lib?act('unlinkLib','Remover links deste navegador'):''}`}</div>`+
- (lib?`<div class="filters"><input class="wide" id="libquery" type="search" placeholder="Buscar capítulo, área ou resumo" aria-label="Buscar leitura"></div><div id="liblist">${libItems()}</div>`:'')
+ `<section class="qbox qstack"><div class="qfoot"><h2>${done} de ${lib.capitulos.length} capítulos revistos</h2><span class="chip">${account?'Conta pessoal':'Biblioteca local'}</span></div>${qmeter(done,lib.capitulos.length)}<p class="qsub">Marque cada capítulo ao terminar a revisão. Os originais abrem no Google Drive e as revisões em PDF ficam disponíveis aqui.</p></section>
+ <div class="filters"><div class="qbar">${[['capitulos','Capítulos',lib.capitulos.length],['complementos','Resumos',lib.complementos.length],['pdf','PDFs',Object.keys(lib.dias).length]].map(([v,n,k])=>qtoggle('group',v,n+' · '+k,readingGroup===v)).join('')}</div><input class="wide" id="libquery" type="search" placeholder="Buscar nesta seção" aria-label="Buscar leitura"></div><div id="liblist">${libItems()}</div>`
 }
 document.addEventListener('input',ev=>{if(ev.target.id==='libquery')$('#liblist').innerHTML=libItems(ev.target.value)})
-document.addEventListener('change',async ev=>{
- if(ev.target.id!=='libfile')return
- const file=ev.target.files[0];if(!file)return
- try{
-  const lib=JSON.parse(await file.text())
-  if(lib.atlas!==1||!lib.capitulos?.length||!lib.capitulos.every(driveOk)||!lib.complementos.every(driveOk))throw Error()
-  localStorage.setItem('atlas.leituras.v1',JSON.stringify(lib));render();toast('Leituras vinculadas neste navegador.')
- }catch{toast('Confira o arquivo Leituras-Atlas.json e o armazenamento do navegador.')}
-})
 function activeLesson(l){
  return act('qLesson','Resolver '+l.ids.length+' questões','primary',l.key)
 }
@@ -493,7 +663,7 @@ function flash(l,i,k){
  return '<div class="reading"><div class="row">'+link('revisoes',''+'Revisões')+act('anki',icon('Download')+'Anki','textlink',i)+'</div><h2>'+e(l.name)+'</h2><small>'+(k?'D+'+k+' · ':'')+'Cartão '+(deck+1)+' de '+l.cards.length+'</small>'+act('flip','<small class="kicker">'+(flip?'Resposta':'Pergunta')+'</small><p>'+e(card[flip?1:0])+'</p><span class="textlink">'+icon('RotateCcw')+(flip?'Ver pergunta':'Revelar resposta')+'</span>','flash box'+(flip?' back':''))+'<div class="row">'+(deck?act('previous',icon('ChevronLeft')+'Anterior'):'<span></span>')+(flip?'<div class="compact">'+act('rate','Rever depois','secondary','0')+act('rate','Lembrei '+icon('Check'),'primary','1')+'</div>':'')+'</div></div>'
 }
 function notes(){
- return intro('Minhas notas',act('note',icon('Plus')+'Nova nota','primary'))+'<p class="muted">Salvas neste navegador. Evite registrar dados pessoais de pacientes ou colegas.</p>'+section('Caderno · '+state.notes.length)+'<div class="grid">'+(state.notes.map(n=>act('note','<div><small>'+e(n.subject)+' · '+fmt(n.date)+'</small><h3 class="note">'+e(n.title)+'</h3><p class="note">'+e(n.body.slice(0,180))+'</p></div>','box item lift',n.id)).join('')||empty('Escreva sua primeira dúvida ou ideia de aula.'))+'</div>'
+ return intro('Minhas notas',act('note',icon('Plus')+'Nova nota','primary'))+'<p class="muted">'+(account?'Sincronizadas com sua conta.':'Salvas neste navegador.')+' Evite registrar dados pessoais de pacientes ou colegas.</p>'+section('Caderno · '+state.notes.length)+'<div class="grid">'+(state.notes.map(n=>act('note','<div><small>'+e(n.subject)+' · '+fmt(n.date)+'</small><h3 class="note">'+e(n.title)+'</h3><p class="note">'+e(n.body.slice(0,180))+'</p></div>','box item lift',n.id)).join('')||empty('Escreva sua primeira dúvida ou ideia de aula.'))+'</div>'
 }
 function render(reset=false){
  const [r='inicio',id,k]=route(), l=/^\d+$/.test(id)?L[id]:null,ci=/^\d+$/.test(id)?C[id]:null
@@ -503,7 +673,7 @@ function render(reset=false){
  $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(c)+b,tab===a?'active':'')).join('')
  if(modal.open)modal.close()
  const y=window.scrollY
- app.innerHTML= r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ app.innerHTML= r==='entrar'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
  if(reset&&k==='questoes')app.querySelector('[data-act=qLesson]')?.scrollIntoView({block:'center'})
  else window.scrollTo(0,reset?0:y)
 }
@@ -521,7 +691,7 @@ function editor(type,id){
    if(task){Object.assign(item,{date:f.date,txt:title,min:f.minutes?f.minutes+' min':''});selected=f.date}
    else Object.assign(item,{title,subject:f.subject,body:f.body,date:today})
    if(data)Object.assign(data,item);else(task?state.tasks:state.notes).unshift(item)
-   save();render();toast(task?'Tarefa salva.':'Nota salva neste navegador.')
+   save();render();toast(task?'Tarefa salva.':'Nota salva.')
  }
 }
 function download(filename,content,mime){
@@ -529,14 +699,14 @@ function download(filename,content,mime){
  a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function profile(){
- show('Dados do portal','<p>As respostas, tarefas, notas e marcações ficam neste navegador e neste endereço. Apenas o conteúdo de estudo é compartilhado com quem abrir o link. Para trocar de computador ou de navegador, leve uma cópia dos seus dados.</p>'+act('export',icon('Download')+'Exportar meus dados','primary')+'<label>Restaurar uma cópia JSON<input type="file" id="restore" accept=".json"></label><small>Ao restaurar, os dados locais serão substituídos após sua confirmação.</small>')
+ show('Dados do portal','<p>'+(account?'Seu progresso fica na conta. Você também pode guardar uma cópia privada.':'Seu progresso de visitante fica neste navegador. Entre para sincronizar seus dados.')+'</p>'+act('export',icon('Download')+'Exportar meus dados','primary')+'<label>Restaurar uma cópia JSON<input type="file" id="restore" accept=".json"></label><small>Ao restaurar, os dados locais serão substituídos após sua confirmação.</small>')
  $('#restore').onchange=async ev=>{
   const file=ev.target.files[0];if(!file)return
   try{
    const obj=JSON.parse(await file.text())
    if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
    if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
-    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered};save();render();toast('Cópia restaurada.')
+    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{}};save();render();toast('Cópia restaurada.')
    }
   }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
  }
@@ -552,13 +722,20 @@ document.addEventListener('click',ev=>{
  const {act:a,id}=btn.dataset
  if(a.startsWith('q'))return qact(a,id)
  switch(a){
- case 'unlinkLib':localStorage.removeItem('atlas.leituras.v1');render();return
+ case 'group':if(['capitulos','complementos','pdf'].includes(id)){readingGroup=id;render()}return
+ case 'readBook':{
+  const query=$('#libquery')?.value||''
+  state.reading??={};state.reading[id]=!state.reading[id];save();render()
+  if(query&&$('#libquery')){$('#libquery').value=query;$('#liblist').innerHTML=libItems(query)}return
+ }
+ case 'logout':signOut();return
+ case 'syncNow':connectAccount().then(()=>{render();toast(message||'Confira a conexão.')});return
  case 'pdf':window.print();return
  case 'share':{
  if(location.protocol==='file:'){show('Compartilhar o Atlas','<p>Compartilhe só a versão pública, sem seus links pessoais.</p><input id="shareUrl" readonly value="https://atlas-medicina-umber.vercel.app/">'+act('copy','Copiar link','primary'));return}
  const where=['questoes','treino','resultado'].includes(route()[0])?'#questoes':location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
  const address=location.origin+location.pathname+where
- show('Compartilhar página','<p>Quem abrir o link verá o portal e os estudos. Suas notas, tarefas e respostas ficam neste navegador.</p><input aria-label="Link do portal" readonly id="shareUrl" value="'+e(address)+'">'+act('copy','Copiar link','primary'))
+ show('Compartilhar página','<p>Quem abrir o link verá o portal e os estudos. O link não inclui suas notas, seus documentos nem suas respostas.</p><input aria-label="Link do portal" readonly id="shareUrl" value="'+e(address)+'">'+act('copy','Copiar link','primary'))
  $('#shareUrl').select();return
 }
 case 'copy':{const field=$('#shareUrl');field.select();navigator.clipboard?.writeText(field.value).then(()=>{btn.textContent='Link copiado'}).catch(()=>{btn.textContent='Copie o texto selecionado'});return}
@@ -569,7 +746,7 @@ case 'close':modal.close();return
  case 'export':download('Atlas-'+today+'.json',JSON.stringify({...state,dates:L.map(l=>l.date),version:1}),'application/json');return
  case 'task':case 'note':editor(a,id);return
  case 'delete':
-  if(!confirm('Excluir este item do navegador?'))return
+  if(!confirm('Excluir este item?'))return
   state.notes=state.notes.filter(t=>t.id!==id);state.tasks=state.tasks.filter(t=>t.id!==id);delete state.checks[id];save();break
  case 'day':selected=id;break
  case 'move':selected=shift(selected,+id);break
@@ -599,7 +776,9 @@ document.addEventListener('click',ev=>{if(ev.target.closest('a')?.hash===locatio
 window.addEventListener('hashchange',()=>{deck=0;flip=false;if(route()[0]==='inicio')selected=today;render(true)})
 document.addEventListener('visibilitychange',()=>{const t=dayOf(new Date());if(!document.hidden&&today!==t&&!modal.open){selected=today=t;render(true)}})
 $('[data-act="search"]').innerHTML=icon('Search')
+syncLabel('')
 render(true)
+if(cloudSite&&!setup)connectAccount()
 if(warning)toast('Armazenamento indisponível. Exporte seus dados ao sair.')
 </script>
 </body></html>
