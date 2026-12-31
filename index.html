@@ -37,7 +37,52 @@ select{appearance:none;padding-right:35px;background:white url("data:image/svg+x
 @media print{header,footer,.reading>.row,.reading>.compact,.reading>.links,.reading>.qbox,.alert{display:none!important}body{background:#fff}.reading{display:block;max-width:100%}.article{padding:0;background:none;border:none;font-size:11pt}.article h2,.article h3{break-after:avoid}.article p{break-inside:avoid}}
 .identity{display:grid;justify-items:end;gap:2px}.identity a{font-size:13px}.identity .primary{padding:9px 14px}#who[hidden],.identity:has(#who[hidden]){display:none}#syncText{font-size:11px;max-width:119px;line-height:1.2;color:var(--pine);text-align:right}.authpage{background:#fff;border-radius:20px;max-width:520px;overflow:hidden;margin:42px auto;border:1px solid var(--line)}.loginArt{padding:32px;background:linear-gradient(125deg,#103d37,#106659);color:#fff;border-radius:16px}.loginArt small{color:#cdecb5;font-weight:bold;letter-spacing:2px;font-size:11px}.loginArt h1,.loginArt h2{font:normal 35px/1.15 var(--serif);margin:20px 0 10px}.loginArt p{font-size:15px;color:#e3f3ef}.loginArt .primary{background:#daf5bf;color:#174439;margin-top:18px}.authpage .loginArt{border-radius:0}.authform{padding:28px 32px;gap:15px}.authform label{display:grid;gap:7px;font-size:14px;font-weight:600}.authform input{width:100%;min-width:0;font-size:16px;font-weight:400}.authform .textlink{justify-content:center}.formError{color:#9d3934;font-size:14px}.formError:empty{display:none}.doc .grow small{display:block}.filters:has(#libquery){display:grid;grid-template-columns:1fr auto;gap:12px}#libquery{min-width:0}.qbox .grow{min-width:0}.tools:has(#who:not([hidden])) .avatar{display:none}#liblist a{overflow-wrap:anywhere}
 @media(max-width:1070px){nav{gap:10px}nav a{font-size:13px}.tools{gap:4px}}@media(max-width:900px){nav{gap:2px}.filters:has(#libquery){grid-template-columns:1fr}.authform,.loginArt{padding:22px}.authpage{margin:24px auto}}@media(max-width:590px){nav a{font-size:clamp(10px,2.83vw,12px)}.identity .primary{padding:7px 9px}.identity a{font-size:12px}.identity #syncText{font-size:10px;max-width:87px}.doc .qpill{font-size:11px;gap:5px;padding:7px 9px}.doc .qpill .i{width:16px}.filters .qbar .qpill{font-size:12px;padding:7px 9px}}
-.authform .compact>a{flex:1;text-align:center}.authform input{font-size:16px}.qbox h3,.qbox p,.doc h3,dialog h3,dialog p{overflow-wrap:anywhere}#cardForm textarea{min-height:105px}</style>
+.authform .compact>a{flex:1;text-align:center}.authform input{font-size:16px}.qbox h3,.qbox p,.doc h3,dialog h3,dialog p{overflow-wrap:anywhere}#cardForm textarea{min-height:105px}/* Atlas · área de estudo */
+:root{--ink:#122b3d;--sub:#586d7c;--pine:#007564;--line:#e0e8ec;--paper:#f4f7f9;--light:#e0f5ed;--serif:"Segoe UI",Arial,sans-serif}
+body{font-size:15px} [hidden]{display:none!important}
+.wrap{width:min(1190px,93%)}.top{height:68px}.logo,.loginArt h1,h1,.intro h1{font-family:var(--serif);font-weight:720}.intro h1{font-size:clamp(26px,2.2vw,33px);letter-spacing:-1px}.intro{margin:26px 0 21px}.logo{font-size:26px;letter-spacing:-1px}.logo svg{width:34px;height:34px}
+h2{font-size:19px}h3{font-size:16px}small{line-height:1.45}.qbox,.box{border-radius:16px;box-shadow:0 2px 5px #16394904}.qbox{padding:22px}.stack{align-content:start;min-width:0}.row{min-width:0}.qdeck{max-width:895px}.authpage{max-width:510px}.loginArt h1{font-size:30px}.qwhy,.qopt{font-size:16px}.qopt{border-radius:12px}.qfields{grid-template-columns:repeat(2,minmax(0,1fr))}.qsection{padding-top:2px}.qfields select{max-width:100%}
+header nav a{padding:11px 14px;gap:12px;border:0;font-size:14px;line-height:1.4;border-radius:10px;flex-direction:row;justify-content:flex-start;white-space:nowrap}
+header nav a.active,header nav a:hover{background:#ddf5ed;color:#006d5a}
+.navLabel{display:block;margin:21px 14px 7px;color:#758693;font-size:10px;font-weight:700;letter-spacing:1.4px}
+header .row.top:before{content:'Residência médica';font-size:14px;color:var(--sub);font-weight:600}
+@media screen and (min-width:1001px){
+ body{padding-left:226px}
+ header nav{position:fixed;inset:0 auto 0 0;width:226px;height:100dvh;overflow-y:auto;background:white;padding:74px 15px 25px;border-right:1px solid var(--line);z-index:6;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:start}
+ header .logo{position:fixed;left:27px;top:20px;z-index:7}
+ .top{justify-content:space-between}.tools{margin-left:auto}
+}
+@media screen and (max-width:1000px){
+ header .row.top:before,.navLabel{display:none}
+ header .row.top{flex-wrap:wrap;height:auto;padding-top:12px}
+ header nav{width:100%;display:flex;gap:4px;height:auto;padding:10px 0;order:3;overflow-x:auto;justify-content:start;scrollbar-width:thin}
+ header nav a{padding:8px 11px;font-size:13px;gap:6px;flex:none}
+}
+.statsRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:21px}
+.statTile,.deckTile,.baction{border-radius:15px;background:white;border:1px solid var(--line);padding:18px;gap:14px;min-width:0}
+.statTile:hover,.deckTile:hover,.baction:hover,.topicRow:hover{border-color:#8dcbbc;background:#f4fdf9}
+.statTile strong,.statTile small,.topicRow small,.baction small{display:block}.statTile strong{font-size:24px;line-height:1.25;letter-spacing:-.75px;margin-top:3px}
+.bmark{display:grid;place-items:center;border-radius:13px;width:45px;height:45px;flex:none}.bmark .i{width:23px;height:23px}
+.mint{background:#ddf6ee;color:#007b65}.rose{background:#ffede6;color:#c35327}.blue{background:#e4f0ff;color:#2561b2}.violet{background:#efebff;color:#7051bd}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(283px,1fr);gap:20px}.bgrid>.stack{gap:20px}.brainHome .qbox{gap:10px}.brainHome aside .qmore{border:0;padding:0;margin-top:6px}.brainHome .qplot{gap:9px}.brainHome .qrail{border-radius:6px}
+.brainHero{background:radial-gradient(ellipse at 91% 45%,#117d76,transparent 60%),linear-gradient(113deg,#0b303e,#00554f);color:white;position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:center;min-height:274px;isolation:isolate}
+.neural{position:absolute;width:39%;max-height:96%;top:50%;right:1%;transform:translateY(-50%);z-index:-1}
+.brainCopy{padding:30px;width:72%}.btitle{color:var(--pine);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.brainHero .btitle{color:#acf2d8;letter-spacing:.3px}.brainHero .btitle .i{width:23px;height:23px}
+.brainHero h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-1.05px;line-height:1.12;margin:17px 0 10px}.brainHero p{color:#dbf2ef;max-width:93%;font-size:15px}.brainHero .compact{margin-top:24px;align-items:center;gap:18px}.brainHero .primary{background:#c1f6a8;color:#103d30}.brainHero .primary:hover{background:white}.bhLink,.bhLink:hover{color:white;font-size:14px;font-weight:600}.bhLink:hover{text-decoration:underline}
+.topicRow{width:100%;display:flex;gap:12px;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.topicRow>svg{color:var(--pine)}.topicRow .badge{width:41px;height:41px}.bscore{font-size:12px;font-weight:600;background:#f0f4f8;color:#455d72;border-radius:20px;padding:5px 10px}.topicRow small{margin-top:3px}
+.btools{padding:16px;background:#f2f8f6;border-radius:15px}.bchoices{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.baction{font-size:14px;text-align:left;padding:15px;gap:10px}.baction .i{color:var(--pine)}.baction .i:last-child{margin-left:auto}.baction small{margin-top:4px;font-size:12px}
+.deckStrip{display:flex;gap:12px;overflow-x:auto;padding-bottom:15px;margin-bottom:5px}.deckTile{display:grid;gap:6px;min-width:195px;max-width:245px;overflow-wrap:anywhere}.deckTile .i{color:var(--pine)}.deckTile[aria-pressed=true]{border-color:var(--pine);background:#e5f6ef;box-shadow:inset 0 0 0 1px var(--pine)}
+.bcontext{background:#f0f6f6;padding:14px 17px;border-radius:12px;display:grid;gap:6px;overflow-wrap:anywhere}.bcontext p,#reviewNote p{font-size:14px}.bcontext summary,article summary{cursor:pointer;color:var(--pine);font-weight:600}
+#studio .qbar{margin:15px 0}dialog:has(#studio){width:min(740px,96%)}.candidate{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:10px}.candidate:has(input[type=checkbox]:not(:checked)){background:#f3f6f7}
+#studio label:not(.flex),#reviewNote label,.pickDeck label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+#studio textarea,#studio select,#reviewNote textarea,#reviewNote select,.pickDeck select{font-size:15px;font-weight:400;width:100%;min-width:0}
+#studio textarea{min-height:75px;height:82px;resize:vertical}#studio input[type=checkbox]{width:18px;height:18px;accent-color:var(--pine)}#studio label.flex{font-weight:600;display:flex;width:auto;align-items:center}.saveCards{padding:15px;border-radius:12px;background:#edf8f5}.saveCards select{max-width:100%}.saveCards button{width:100%}
+#app .qstack,#app .qstack>*{min-width:0;overflow-wrap:anywhere}#app .qstack:not(.authpage){grid-template-columns:minmax(0,1fr)}#app .bgrid .stack{grid-template-columns:minmax(0,1fr)}dialog{overscroll-behavior:contain}dialog textarea{max-width:100%}
+@media(max-width:1240px){.statTile{padding:13px;gap:9px}.bmark{width:38px;height:38px}.statTile small{font-size:12px}.brainCopy{padding:23px}.brainHero .compact{gap:11px}.bgrid{gap:15px}.qbox{padding:18px}}
+@media(max-width:845px){.bgrid{grid-template-columns:1fr}.bgrid>aside.stack{grid-template-columns:1fr 1fr!important}.statsRow{grid-template-columns:1fr 1fr;gap:10px}.bchoices{grid-template-columns:1fr}}
+@media(max-width:590px){.wrap{width:92%}.intro{margin:19px 0 15px}.intro h1{font-size:26px}.intro .date{font-size:12px}.statsRow{margin-bottom:14px}.statTile{padding:10px;gap:8px}.statTile strong{font-size:20px}.statTile small{font-size:11px}.bmark{width:32px;height:34px;border-radius:9px}.bmark .i{width:18px;height:18px}.brainCopy{padding:21px;width:100%}.brainHero h2,.brainHero p{max-width:68%}.brainHero{min-height:228px}.brainHero .compact{margin-top:18px;gap:14px}.brainHero .primary{padding:11px 13px}.neural{right:-3%;top:38%;width:38%}.brainHero p{font-size:14px}.bgrid>aside.stack{grid-template-columns:1fr!important}.bgrid>.stack{gap:14px}.qbox,.btools,dialog .padded{padding:14px}.qfields{grid-template-columns:minmax(0,1fr)}.topicRow{gap:7px}.topicRow .badge{width:34px;height:34px}.baction{padding:11px}.candidate{padding:11px}.qbox h2{font-size:18px}#studio .qpill{padding:7px 9px;font-size:12px}header nav a{flex-direction:column;padding:7px 10px;font-size:12px}header .tools{gap:4px}.loginArt h1{font-size:27px}.brainHero .bhLink{font-size:13px}.deckTile{min-width:167px}}
+
+</style>
 </head>
 <body>
 <header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6156"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#d6f7bc"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#0b6156" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
@@ -146,6 +191,8 @@ SOFTWARE.
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
 const {courses:C,lessons:L}=JSON.parse($('#catalog').textContent)
 const icons={"Star":"<path d='M12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3Z'/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Microscope":"<path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>","Dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","Droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>"}
+icons.Brain='<path d="M12 5a3 3 0 0 0-6-1 4 4 0 0 0-3 6 5 5 0 0 0 1 8 4 4 0 0 0 8 0V5a3 3 0 0 1 6-1 4 4 0 0 1 3 6 5 5 0 0 1-1 8 4 4 0 0 1-8 0M6 4q0 4 3 4m9-4q0 4-3 4M4 18q0-4 4-4m12 4q0-4-4-4"/>'
+icons.Pulse='<path d="M3 3v18h18M6 14l4-6 4 5 6-8"/>'
 const icon=(n)=>'<svg aria-hidden="true" class="i" viewBox="0 0 24 24">'+icons[n]+'</svg>'
 const e=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -155,7 +202,7 @@ const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>dayOf(new Date(+noon(d)+864
 const fmt=(d,opt={day:'2-digit',month:'short'})=>noon(d).toLocaleDateString('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}).replaceAll('.','')
 const fullDate=d=>{const s=fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)}
 const route=()=>location.hash.slice(1).split('/'),go=r=>location.hash=r
-const menu=[['inicio','Início','LayoutGrid'],['disciplinas','Disciplinas','BookOpen'],['questoes','Questões','FileText'],['agenda','Agenda','CalendarDays'],['revisoes','Revisões','Layers'],['notas','Notas','NotebookPen']]
+const menu=[["inicio","Início","LayoutGrid"],["questoes","Banco de questões","FileText"],["questoes/erros","Caderno de erros","NotebookPen"],["meus-cartoes","Flashcards","Layers"],["desempenho","Desempenho","Pulse"],["agenda","Agenda","CalendarDays"],["revisoes","Revisões","RotateCcw"],["leituras","Biblioteca","BookOpen"],["disciplinas","Disciplinas","LayoutGrid"],["notas","Minhas notas","NotebookPen"]]
 const key='atlas.medicina.v1'
 let state={checks:{},tasks:[],notes:[],mastered:{}},tmp,warning=false
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warning=true}
@@ -244,29 +291,237 @@ async function manage(op,id,btn){
  }catch{toast(op==='claim'?'Confira a validade do convite.':'Não foi possível concluir. Atualize e tente de novo.')}
  finally{btn.disabled=false}
 }
-function personalCards(){
- const cards=state.cards||[],due=cards.filter(c=>c.due<=today)
- return intro('Meus flashcards',act('createCard','Novo flashcard','primary'))+'<div class="qbox qstack"><div class="qfoot"><h2>'+due.length+' para revisar hoje</h2><span class="chip">'+cards.length+' no total</span></div><p>Marque os cartões que lembrou para revisar em 1, 7 e 30 dias. Os que errou continuam na fila de hoje.</p><div class="compact">'+(due.length?act('practice','Revisar agora','primary'):'')+link('leituras','Minhas leituras','secondary')+link('revisoes','Revisões')+'</div></div>'+section('Meus cartões')+'<div class="stack">'+(cards.map(c=>'<div class="qbox qstack"><small>'+e(c.source||'Geral')+' · '+fmt(c.due)+'</small><h3>'+e(c.front)+'</h3><div class="compact">'+act('practice','Responder','primary',c.id)+act('editCard','Editar','secondary',c.id)+'</div></div>').join('')||empty('Comece com uma pergunta sobre o que acabou de ler.'))+'</div>'
+// Atlas Brain • perguntas, notas e baralhos pessoais
+const ownCards=()=>state.cards||[], deckList=()=>state.decks||[], records=()=>state.mistakes||[]
+const findRecord=id=>records().find(x=>x.id===id)
+const numberQ=q=>'Q'+String(Q.indexOf(q)+1).padStart(2,'0')
+const qTitle=q=>numberQ(q)+' · '+q.topic
+const topicOf=c=>qby(c.qid)?.topic||c.source||'Geral'
+const uniq=xs=>[...new Set(xs.filter(Boolean))]
+const myQuestions=()=>Q.filter(q=>findRecord(q.id)||weak(latest(q.id)))
+const causeList=['Conceito','Distração','Interpretação','Dúvida entre alternativas','Revisar depois']
+const keyPoints={
+ 'clinica-2026-12-30-1':['Dor típica e lipase 8 vezes o limite. É preciso imagem para confirmar pancreatite?','Não. Dor típica e lipase pelo menos 3 vezes o limite já preenchem dois critérios.','Amilase e lipase elevadas contam como dois critérios?','Não. As duas enzimas representam um único critério laboratorial.','A magnitude da lipase define gravidade?','Não. Procure complicações e avalie a duração de eventual falência orgânica.'],
+ 'clinica-2026-12-30-2':['Que estímulo duodenal provoca liberação de secretina?','A chegada de quimo ácido.','Como o pâncreas neutraliza o quimo ácido?','A secretina estimula os ductos a secretar bicarbonato.','Como distinguir a resposta ductal da acinar?','Os ductos fornecem secreção alcalina. Os ácinos liberam enzimas digestivas, sob estímulo da CCK.'],
+ 'clinica-2026-12-30-3':['Como a ativação do tripsinogênio pode lesar o pâncreas?','Sua ativação precoce dentro do ácino pode iniciar uma cascata de proteases e inflamação.','Em que local o tripsinogênio costuma ser ativado?','No duodeno.','Como a secreção de zimogênios protege a glândula?','As proteases são liberadas como precursores inativos, o que limita a digestão do próprio tecido.'],
+ 'clinica-2026-12-30-4':['Qual exame inicial pesquisa causa biliar na pancreatite?','Ultrassonografia abdominal transabdominal.','Por que a lipase não esclarece a etiologia biliar?','A elevação apoia o diagnóstico, mas não mostra cálculos.','Toda pancreatite com diagnóstico claro exige tomografia imediata?','Não. A investigação inicial deve considerar a causa e a evolução clínica.'],
+ 'clinica-2026-12-30-5':['Qual a duração da falência orgânica que caracteriza pancreatite grave?','Mais de 48 horas.','Coleção local sem falência orgânica persistente indica qual categoria de Atlanta?','Moderadamente grave.','O que separa a forma moderadamente grave da grave?','Na grave existe falência orgânica persistente. Complicação local isolada ou falência transitória caracteriza a moderadamente grave.'],
+ ie1:['Qual a via de transmissão da tuberculose pulmonar contagiosa?','A inalação de aerossóis com bacilos.','O que pode suspender bacilos no ar?','Fala, tosse ou espirro de uma pessoa com tuberculose respiratória transmissível.','Por que separar talheres não controla a transmissão?','O risco decorre do ar compartilhado, não do contato com utensílios.'],
+ ie2:['Que medida ambiental diminui a exposição à tuberculose em sala de espera?','Renovar o ar por ventilação adequada.','Como a ventilação reduz a exposição aos bacilos?','A renovação do ar dilui os aerossóis.','Higienizar superfícies substitui a ventilação?','Não. Limpar superfícies não retira os aerossóis suspensos.'],
+ ie5:['Que aspecto do ambiente aumenta a exposição à tuberculose?','A pouca renovação do ar.','Como a duração do contato influencia a exposição?','Convivência prolongada aumenta o tempo de inalação de ar potencialmente contaminado.','O que avaliar ao investigar um contato domiciliar?','O tempo e a proximidade da convivência, a ventilação e a possibilidade de transmissão pelo caso de origem.'],
+ en4:['Que células pancreáticas liberam insulina?','As células beta das ilhotas.','Como a insulina favorece a redução da glicemia após comer?','Favorece a captação de glicose nos tecidos sensíveis e o armazenamento de nutrientes.','Por que as células acinares não são a fonte de insulina?','São células exócrinas que produzem enzimas digestivas.'],
+ en5:['Que hormônio pancreático ajuda a sustentar a glicemia no jejum?','Glucagon, secretado pelas células alfa.','Quais vias hepáticas o glucagon estimula?','Glicogenólise e gliconeogênese.','Como diferenciar a ação de glucagon e insulina no jejum?','O glucagon aumenta a oferta hepática de glicose. A insulina favorece seu uso e armazenamento.'],
+ he1:['O que mede o hematócrito?','A fração do volume sanguíneo ocupada por hemácias.','Hematócrito e contagem de hemácias são equivalentes?','Não. Um expressa uma fração de volume e o outro, número de células por volume.','Hematócrito e hemoglobina medem a mesma coisa?','Não. A hemoglobina é informada como concentração da proteína no sangue.'],
+ he2:['Qual proteína transporta a maior parte do oxigênio no sangue?','A hemoglobina das hemácias.','Em que parte da hemoglobina ocorre a ligação do oxigênio?','No ferro do grupo heme, de modo reversível.','Todo o oxigênio sanguíneo está ligado à hemoglobina?','Não. Uma pequena parte está dissolvida no plasma.'],
+ he3:['Qual hormônio estimula a produção de hemácias?','Eritropoietina.','Sobre quais células age a eritropoietina?','Precursores eritroides na medula óssea.','Qual é a diferença entre eritropoietina e trombopoietina?','A primeira estimula a linhagem eritroide. A segunda estimula a produção de plaquetas.'],
+ he4:['Quais elementos formam o tampão hemostático primário?','Plaquetas.','Quais são as três etapas principais da resposta plaquetária?','Adesão, ativação e agregação.','O que estabiliza o tampão plaquetário?','A rede de fibrina produzida pela coagulação.'],
+ he5:['Que enzima converte fibrinogênio em fibrina?','Trombina.','Qual é o substrato solúvel da trombina na formação da fibrina?','Fibrinogênio.','Qual é o papel da fibrina no coágulo?','Forma uma rede que reforça o tampão plaquetário.']
 }
+function suggest(q,a){
+ const p=keyPoints[q.id],answer=q.opts[q.right]
+ if(p)return [0,2,4].map(i=>({front:p[i],back:p[i+1]}))
+ const explanation=q.why.trim().split(/(?<=[.!?])\s+(?=[A-ZÁ-Ú])/)
+ const clue=explanation[0]
+ const words=clue.match(/[\p{L}\d]+/gu)||[]
+ const term=words.filter(w=>w.length>4).sort((a,b)=>b.length-a.length)[0]
+ const missedOption=a&&!right(a)?q.opts[a.pick]:''
+ return [{front:q.text,back:answer+'\n'+clue},
+ {front:term?q.topic+' · Complete a explicação\n'+clue.replace(term,'[…]'):'Qual é o fundamento desta resposta?\n'+answer,back:clue},
+ {front:q.topic+' · '+(missedOption?'Que detalhe afasta a alternativa “'+missedOption+'”?':'Que justificativa sustenta a resposta “'+answer+'”?')+'\n'+q.text,back:answer+'\n'+q.why}]
+}
+function deckField(id='',prefix=''){
+ return qfilter(prefix+'deck','Deck',[['','Geral'],...deckList().map(d=>[d.id,d.name]),['new','+ Criar novo deck']],id)+'<label hidden>Novo deck<input maxlength="80" id="'+prefix+'name" placeholder="Nome do deck"></label>'
+}
+function wireDeck(prefix=''){
+ const s=$('#'+prefix+'deck'),n=$('#'+prefix+'name')
+ s.onchange=()=>{n.parentElement.hidden=s.value!=='new';n.required=s.value==='new';if(n.required)n.focus()}
+}
+function resolveDeck(prefix=''){
+ const v=$('#'+prefix+'deck').value
+ if(v!=='new')return v
+ return makeDeck($('#'+prefix+'name').value)
+}
+function makeDeck(name){
+ name=name.trim()
+ if(!name)return null
+ if(norm(name)==='geral')return ''
+ const prev=deckList().find(d=>norm(d.name)===norm(name))
+ if(prev)return prev.id
+ const d={id:crypto.randomUUID(),name}
+ ;(state.decks??=[]).push(d)
+ return d.id
+}
+const deckName=id=>deckList().find(d=>d.id===id)?.name||'Geral'
+function newDeck(){
+ show('Criar deck','<form class="stack" id="newDeck"><label>Nome do deck<input name="title" maxlength="80" required autofocus placeholder="Ex. Clínica médica"></label><button class="primary">Criar deck</button></form>')
+ $('#newDeck').onsubmit=ev=>{ev.preventDefault();const id=makeDeck(ev.target.elements.title.value);if(id===null)return;save();filterCards={deck:id||'general',topic:'',question:''};render()}
+}
+function brainActions(q,a){
+ const note=findRecord(q.id),n=ownCards().filter(c=>c.qid===q.id).length
+ return '<div class="btools"><div class="btitle">'+icon('Brain')+' Atlas Brain</div><div class="bchoices">'+
+ act('errorEntry',icon('NotebookPen')+'<span><b>'+(note?'Ver anotação':'Adicionar ao caderno de erros')+'</b><small>'+e(note?.cause||'Registre o que confundiu você')+'</small></span>'+icon('ChevronRight'),'baction',q.id)+
+ act('generate',icon('Layers')+'<span><b>Gerar flashcards</b><small>'+(n?n+' já salvos · ':'')+'3 sugestões editáveis</small></span>'+icon('ChevronRight'),'baction',q.id)+'</div></div>'
+}
+function errorEditor(q){
+ const a=latest(q.id),prev=findRecord(q.id)
+ show('Caderno de erros','<form id="reviewNote" class="stack"><div class="bcontext"><b>'+e(qTitle(q))+'</b><p>'+e(q.text)+'</p><small>'+e(C[q.ci].name)+'</small></div>'+
+ (a?'<p>Sua resposta · '+e(q.opts[a.pick])+'</p>':'')+'<strong>Gabarito · '+e(q.opts[q.right])+'</strong><p>'+e(q.why)+'</p>'+
+ qfilter('reason','O que aconteceu?',causeList.map(c=>[c,c]),prev?.cause||(a?.doubt?causeList[3]:causeList[0]))+
+ '<label>O que quero lembrar<textarea id="lessonNote" maxlength="3500" placeholder="Qual pista deixei passar? Como vou diferenciar na próxima vez?">'+e(prev?.body||'')+'</textarea></label><button class="primary">Salvar no caderno</button></form>')
+ $('#reviewNote').onsubmit=ev=>{
+  ev.preventDefault()
+  const item={id:q.id,body:$('#lessonNote').value.trim(),cause:$('#reason').value,date:today,pick:prev?.pick??a?.pick}
+  if(prev)Object.assign(prev,item);else(state.mistakes??=[]).unshift(item)
+  save();refreshBrain(q);toast('Anotação vinculada à questão.')
+ }
+}
+function refreshBrain(q){
+ if(modal.open)modal.close()
+ if(['resultado','treino'].includes(route()[0])){
+  const target=[...document.querySelectorAll('.btools')].find(el=>el.querySelector('button')?.dataset.id===q.id)
+  if(target)target.outerHTML=brainActions(q,latest(q.id))
+ }else render()
+}
+function generator(q){
+ const stored=()=>ownCards().filter(c=>c.qid===q.id),rows=suggest(q,latest(q.id))
+ show('Criar flashcards','<div id="studio"><div class="bcontext"><strong>'+e(qTitle(q))+'</strong><details><summary>Ver questão e correção</summary><p>'+e(q.text)+'</p><b>'+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></div><div class="qbar" id="modes"></div><form class="stack" id="genForm"></form><div class="stack" hidden id="existing"></div></div>')
+ const f=$('#genForm'),existing=$('#existing')
+ let mode=0
+ const prior=stored()
+ f.innerHTML='<p class="qsub" id="hint">Confira cada sugestão antes de salvar. Edite a frente e o verso ou desmarque o que não quiser.</p>'+rows.concat({front:'',back:''}).map((row,i)=>{
+  const has=prior.some(c=>c.slot===i||c.front===row.front)
+  return '<fieldset class="candidate"><label class="flex"><input type="checkbox" '+(has?'':'checked')+'> '+(i===3?'Manual':'Cartão '+(i+1)+(has?' · já salvo':''))+'</label><label>Frente<textarea maxlength="1600">'+e(row.front)+'</textarea></label><label>Verso<textarea maxlength="4000">'+e(row.back)+'</textarea></label><div class="ownDeck" hidden>'+deckField('','c'+i)+'</div></fieldset>'
+ }).join('')+'<div class="saveCards stack"><label class="flex" id="sameLabel"><input type="checkbox" checked id="oneDeck"> Usar o mesmo deck</label><div id="globalDeck">'+deckField('', 'main')+'</div><span role="alert" class="formError" id="cardError"></span><button class="primary" id="saveDraft">Salvar cartões</button></div>'
+ const fields=[...f.querySelectorAll('fieldset')],all=$('#oneDeck')
+ wireDeck('main');fields.forEach((el,i)=>wireDeck('c'+i))
+ const chosen=()=>fields.filter(el=>!el.hidden&&el.querySelector('input').checked)
+ function update(){
+  for(const [i,field] of fields.entries()){
+   field.hidden=(i===3)!==(mode===1)
+   const single=!all.checked&&mode===0
+   field.querySelector('.ownDeck').hidden=!single
+   field.disabled=field.hidden
+   field.querySelector('.ownDeck input').required=single&&field.querySelector('input').checked&&field.querySelector('select').value==='new'
+  }
+  $('#sameLabel').hidden=mode!==0
+  $('#globalDeck').hidden=!all.checked&&mode===0
+  $('#mainname').required=!$('#globalDeck').hidden&&$('#maindeck').value==='new'
+  const n=chosen().length
+  $('#saveDraft').textContent=n?'Salvar '+n+(n===1?' cartão':' cartões'):'Selecione os cartões'
+  $('#saveDraft').disabled=!n
+ }
+ function draw(){
+  $('#modes').innerHTML=['Atlas Brain','Manual','Já criados · '+stored().length].map((name,i)=>'<button type="button" class="qpill" aria-pressed="'+(mode===i)+'">'+name+'</button>').join('')
+  ;[...$('#modes').children].forEach((el,i)=>el.onclick=()=>{mode=i;draw()})
+  f.hidden=mode===2;existing.hidden=mode!==2;$('#hint').hidden=mode!==0
+  existing.innerHTML=stored().map(c=>'<div class="bcontext"><small>'+e(deckName(c.deck))+'</small><b>'+e(c.front)+'</b><p>'+e(c.back)+'</p>'+act('editCard','Editar','textlink',c.id)+'</div>').join('')||empty('Nenhum cartão salvo para esta questão.')
+  update()
+ }
+ draw();f.onchange=update
+ f.onsubmit=ev=>{
+  ev.preventDefault()
+  const batch=[],err=$('#cardError')
+  for(const field of chosen()){
+   const [front,back]=[...field.querySelectorAll('textarea')].map(t=>t.value.trim())
+   if(!front||!back){err.textContent='Preencha a frente e o verso.';return}
+   const i=fields.indexOf(field)
+   const prefix=all.checked||mode===1?'main':'c'+i
+   if($('#'+prefix+'deck').value==='new'&&!$('#'+prefix+'name').value.trim()){err.textContent='Dê um nome ao deck.';return}
+   batch.push({front,back,prefix,slot:mode===1?null:i})
+  }
+  const add=[]
+  for(const {prefix,...x} of batch){
+   const deck=resolveDeck(prefix)
+   if([...stored(),...add].some(c=>c.front===x.front&&c.back===x.back&&(c.deck||'')===deck))continue
+   add.push({...x,id:crypto.randomUUID(),source:q.topic,qid:q.id,deck,level:0,due:today})
+  }
+  if(!add.length){err.textContent='Estes cartões já estão salvos no deck.';return}
+  ;(state.cards??=[]).unshift(...add);save();refreshBrain(q);toast(add.length===1?'Flashcard salvo.':add.length+' flashcards salvos.')
+ }
+}
+let filterCards={deck:'',topic:'',question:''},reviewQueue=[],notesFilter={topic:'',status:''}
+function filteredCards(){
+ const {deck,topic,question}=filterCards
+ return ownCards().filter(c=>(!deck||(c.deck||'general')===deck)&&(!topic||topicOf(c)===topic)&&(!question||question===c.qid))
+}
+const dueCards=()=>ownCards().filter(c=>c.due<=today)
+function personalCards(){
+ const cards=ownCards(),list=filteredCards(),due=list.filter(c=>c.due<=today)
+ const names=uniq(cards.map(topicOf)),qs=Q.filter(q=>cards.some(c=>c.qid===q.id))
+ return intro('Flashcards','<div class="compact">'+act('newDeck',icon('Plus')+'Criar deck','secondary')+act('createCard','Novo flashcard','primary')+'</div>')+
+ '<div class="deckStrip">'+[['','Todos os decks'],['general','Geral'],...deckList().map(d=>[d.id,d.name])].map(([id,name])=>{
+ const pool=cards.filter(c=>!id||(c.deck||'general')===id)
+ return qtoggle('openDeck',id,icon('Layers')+'<b>'+e(name)+'</b><small>'+pool.length+' cartões · '+pool.filter(c=>c.due<=today).length+' para hoje</small>',filterCards.deck===id,'deckTile')
+ }).join('')+'</div><div class="qbox qstack"><div class="qfields">'+qfilter('cardTopic','Conteúdo',[['','Todos os conteúdos'],...names.map(t=>[t,t])],filterCards.topic)+qfilter('cardQuestion','Questão de origem',[['','Todas as questões'],...qs.map(q=>[q.id,qTitle(q)])],filterCards.question)+'</div><div class="qfoot"><h2>'+due.length+' para revisar hoje</h2><div class="compact">'+(due.length?act('practice','Revisar agora','primary'):'')+(list.length?act('allCards','Revisar seleção','secondary'):'')+'</div></div><p class="qsub">Acertos voltam em 1, 7 e 30 dias. Se errar, o cartão continua na fila de hoje.</p></div>'+section('Meus cartões · '+list.length,link('revisoes','Baralhos das aulas'))+
+ '<div class="stack">'+(list.map(c=>'<div class="qbox qstack"><small>'+e(deckName(c.deck))+' · '+e(topicOf(c))+' · '+fmt(c.due)+'</small><h3>'+e(c.front)+'</h3><div class="compact">'+act('practice','Responder','primary',c.id)+act('editCard','Editar','secondary',c.id)+(qby(c.qid)?act('origin','Ver '+numberQ(qby(c.qid)),'textlink',c.qid):'')+'</div></div>').join('')||empty('Nenhum cartão nesta seleção. Crie um aqui ou a partir de uma correção.')+link('questoes','Ir ao banco de questões'))+'</div>'
+}
+function reviewPanel(q){
+ if(modal.open)modal.close()
+ show('Questão de origem','<div class="stack"><small>'+e(qTitle(q))+'</small><p>'+e(q.text)+'</p><strong>'+e(q.opts[q.right])+'</strong><p>'+e(q.why)+'</p>'+act('qOne','Refazer questão','primary',q.id)+'</div>')
+}
+function notebook(){
+ const groups=myQuestions(),{topic,status}=notesFilter
+ const list=groups.filter(q=>(!topic||q.topic===topic)&&(!status|| (status==='pending'?weak(latest(q.id)):status==='written'?findRecord(q.id):!weak(latest(q.id)))))
+ return '<div class="qbox qstack"><div class="qfoot"><h2>Caderno de erros</h2>'+(list.length?act('tryNotebook','Refazer seleção','primary'):'')+'</div><p class="qsub">Erros e dúvidas entram automaticamente. Suas anotações continuam aqui depois de acertar.</p><div class="qfields">'+qfilter('notebookTopic','Tema',[['','Todos os temas'],...uniq(groups.map(q=>q.topic)).map(t=>[t,t])],topic)+qfilter('notebookStatus','Situação',[['','Todas'],['pending','Pendentes'],['written','Com anotação'],['solved','Acertos seguros']],status)+'</div>'+
+ (list.map(q=>{
+ const a=latest(q.id),rec=findRecord(q.id),pick=rec?.pick??a?.pick
+ return '<article class="qmore qstack" data-notebook="'+e(q.id)+'"><div class="qfoot"><b>'+e(qTitle(q))+'</b><span class="chip">'+(weak(a)?'Pendente':'Acerto seguro')+'</span></div><p>'+e(q.text)+'</p>'+(rec?'<div class="bcontext"><b>'+e(rec.cause)+' · '+fmt(rec.date)+'</b><p style="white-space:pre-wrap">'+e(rec.body)+'</p></div>':'')+'<div class="compact">'+act('qOne','Refazer','secondary',q.id)+act('errorEntry',rec?'Editar nota':'Anotar erro','textlink',q.id)+act('generate','Gerar flashcards','textlink',q.id)+'</div><details><summary>Ver correção</summary><p>Resposta registrada · '+e(q.opts[pick]||'—')+'</p><b>Gabarito · '+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></article>'
+ }).join('')||empty('Nenhuma questão nesta seleção.'))+'</div>'
+}
+document.addEventListener('change',ev=>{
+ const field=ev.target.id
+ if(['notebookTopic','notebookStatus','cardTopic','cardQuestion'].includes(field)){
+  const obj=field.startsWith('card')?filterCards:notesFilter
+  obj[field.endsWith('Topic')?'topic':field==='cardQuestion'?'question':'status']=ev.target.value;render()
+ }
+})
+function topicStats(){
+ return uniq(Q.map(q=>q.topic)).map(topic=>{
+  const list=Q.filter(q=>q.topic===topic),log=qb().log.filter(a=>qby(a.id).topic===topic),n=log.length,ok=log.filter(right).length
+  return {topic,list,n,ok,weakCount:list.filter(q=>weak(latest(q.id))).length,percent:n?Math.round(ok*100/n):0}
+ }).sort((a,b)=>b.weakCount-a.weakCount||b.n-a.n)
+}
+function brainHome(){
+ const log=qb().log,stats=topicStats(),run=qb().run,remaining=Q.filter(q=>dueQ(q)).length,weakQs=missed(),primary=weakQs.length?weakQs:dailyList()
+ const sc=log.length?Math.round(100*log.filter(right).length/log.length)+'%':'—'
+ const title=run?'Retome seu treino':weakQs.length?'Reforce seus pontos fracos':qToday()>=qb().goal?'Meta do dia concluída':'Seu treino de hoje'
+ const desc=run?'Questão '+(run.pos+1)+' de '+run.ids.length+' · Continue de onde parou.':weakQs.length?weakQs.length+' questões com erro ou dúvida. Comece por '+stats[0].topic+'.':primary.length+' questões · '+uniq(primary.map(q=>q.topic)).join(' e ')
+ const start=run?link('treino','Continuar '+icon('ChevronRight'),'primary'):weakQs.length?act('qRepeat','Refazer questões '+icon('ChevronRight'),'primary','erros'):act('qDaily','Iniciar treino '+icon('ChevronRight'),'primary')
+ const metrics=[['questoes','FileText','Respostas hoje',qToday()+' / '+qb().goal,'mint'],['desempenho','Pulse','Acertos',sc,'blue'],['questoes/erros','NotebookPen','Erros e dúvidas',weakQs.length,'rose'],['meus-cartoes','Layers','Cartões para hoje',dueCards().length,'violet']]
+ return '<div class="brainHome">'+intro(account?'Olá, '+e(account.split(' ')[0])+'!':'Painel de estudos',link('agenda',icon('CalendarDays')+fullDate(today),'date'))+
+ '<div class="statsRow">'+metrics.map(([r,i,t,n,c])=>link(r,'<span class="bmark '+c+'">'+icon(i)+'</span><span><small>'+t+'</small><strong>'+n+'</strong></span>','statTile')).join('')+'</div>'+
+ '<div class="bgrid"><div class="stack"><section class="brainHero"><div class="brainCopy"><span class="btitle">'+icon('Brain')+' Atlas Brain</span><h2>'+e(title)+'</h2><p>'+e(desc)+'</p><div class="compact">'+start+link('questoes','Montar treino','bhLink')+'</div></div>'+neuralArt()+'</section>'+
+ '<section class="qbox qstack"><div class="qfoot"><h2>Revisão por conteúdo</h2>'+link('desempenho','Desempenho '+icon('ChevronRight'))+'</div>'+stats.map(t=>act('topicRun',badge(C[t.list[0].ci])+'<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.list.length+' questões'+(t.weakCount?' · '+t.weakCount+' para refazer':'')+'</small></span><span class="bscore">'+(t.n?t.percent+'%':'Inédito')+'</span>'+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</section></div>'+
+ '<aside class="stack"><section class="qbox qstack"><div class="qfoot"><h2>Minha semana</h2>'+act('qGoal','Meta diária')+'</div>'+weekScores()+'</section>'+
+ '<section class="qbox qstack"><h2>Próximos passos</h2>'+link('meus-cartoes',icon('Layers')+'<span class="grow"><b>Flashcards</b><small>'+dueCards().length+' pendentes hoje</small></span>'+icon('ChevronRight'),'topicRow')+link('agenda',icon('CalendarDays')+'<span class="grow"><b>Agenda</b><small>'+remaining+' questões no prazo de revisão</small></span>'+icon('ChevronRight'),'topicRow')+link('estudo/'+L.indexOf(current),icon('BookOpen')+'<span class="grow"><b>'+e(current.name)+'</b><small>Revisão em destaque</small></span>'+icon('ChevronRight'),'topicRow')+'</section></aside></div></div>'
+}
+function neuralArt(){
+ const side='<path d="M116 36C107 16 77 21 70 42C49 41 36 58 37 76C16 87 15 116 31 129C23 150 42 172 62 172C72 194 109 192 116 169Z"/><path d="M70 42Q66 56 80 66L91 71Q103 77 98 94M37 76Q54 67 63 84T83 99M31 129Q46 110 61 121T84 116M62 172Q52 147 75 141T94 154M116 108Q99 103 97 126M116 60Q93 62 93 45"/><path opacity=".5" stroke-width="1.2" d="M40 97L68 74L86 104L44 146L93 164L86 104L108 78L68 74L83 36"/>'
+ const dots=[[40,97],[68,74],[86,104],[44,146],[93,164],[108,78],[83,36]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?5:3)+'" fill="#c6fbac" stroke="none"/>').join('')
+ return '<svg class="neural" viewBox="0 0 260 218" aria-hidden="true"><g transform="translate(10 3)" fill="none" stroke="#8eebce" stroke-width="3" stroke-linecap="round"><g opacity=".24" stroke-width="1"><circle cx="120" cy="105" r="103"/><circle cx="120" cy="105" r="117"/><ellipse cx="120" cy="105" rx="139" ry="55" transform="rotate(-28 120 105)"/></g>'+side+dots+'<g transform="translate(240 0) scale(-1 1)">'+side+dots+'</g></g></svg>'
+}
+
 function composeCard(id,source){
- const c=(state.cards||[]).find(x=>x.id===id)
- show(c?'Editar flashcard':'Novo flashcard','<form class="stack" id="cardForm"><label>Tema ou fonte<input name="source" maxlength="200" value="'+e(c?.source||source||'')+'"></label><label>Pergunta<textarea name="front" required maxlength="800" autofocus>'+e(c?.front||'')+'</textarea></label><label>Resposta<textarea name="back" required maxlength="4000">'+e(c?.back||'')+'</textarea></label><button class="primary">Salvar flashcard</button></form>')
+ const c=(state.cards||[]).find(x=>x.id===id);if(modal.open)modal.close()
+ show(c?'Editar flashcard':'Novo flashcard','<form class="stack" id="cardForm"><div class="pickDeck">'+deckField(c?.deck??(filterCards.deck==='general'?'':filterCards.deck))+'</div><label>Tema ou fonte<input name="source" maxlength="200" value="'+e(c?.source||source||'')+'"></label><label>Pergunta<textarea name="front" required maxlength="800" autofocus>'+e(c?.front||'')+'</textarea></label><label>Resposta<textarea name="back" required maxlength="4000">'+e(c?.back||'')+'</textarea></label><button class="primary">Salvar flashcard</button></form>')
+ wireDeck()
  $('#cardForm').onsubmit=ev=>{
   ev.preventDefault()
   const data=Object.fromEntries(new FormData(ev.target))
   if(!data.front.trim()||!data.back.trim())return
+  data.deck=resolveDeck();if(data.deck===null)return
   if(c)Object.assign(c,data)
   else (state.cards??=[]).unshift({...data,id:crypto.randomUUID(),due:today,level:0})
   save();modal.close()
   if(route()[0]==='meus-cartoes')render()
-  toast('Flashcard salvo em Revisões.')
+  toast('Cartão salvo em Flashcards.')
  }
 }
 function practice(id,answer=false){
- const c=state.cards?.find(x=>id?x.id===id:x.due<=today)
+ const c=state.cards?.find(x=>x.id===(id||reviewQueue[0]))
  if(!c)return
  if(modal.open)modal.close()
- show('Revisar flashcard','<div class="stack"><small>'+e(c.source||'Geral')+'</small><h3>'+e(c.front)+'</h3>'+(answer?'<p style="white-space:pre-wrap">'+e(c.back)+'</p><div class="compact">'+act('missCard','Repetir hoje','secondary',c.id)+act('knowCard','Lembrei','primary',c.id)+'</div>':act('revealCard','Mostrar resposta','primary',c.id))+'</div>')
+ show('Revisar flashcard · '+reviewQueue.length+' na fila','<div class="stack"><small>'+e(c.source||'Geral')+'</small><h3>'+e(c.front)+'</h3>'+(answer?'<p style="white-space:pre-wrap">'+e(c.back)+'</p><div class="compact">'+act('missCard','Repetir hoje','secondary',c.id)+act('knowCard','Lembrei','primary',c.id)+'</div>':act('revealCard','Mostrar resposta','primary',c.id))+'</div>')
 }
 function mergeState(prev,mine,other){
  function choose(a,b,c){return same(a,b)?c:b}
@@ -284,7 +539,7 @@ function mergeState(prev,mine,other){
  }
  const s={...other,...mine}
  for(const k of ['checks','mastered','reading'])s[k]=dict(prev[k],mine[k],other[k])
- for(const k of ['notes','tasks','cards'])s[k]=list(prev[k]||[],mine[k]||[],other[k]||[])
+ for(const k of ['notes','tasks','cards','decks','mistakes'])s[k]=list(prev[k]||[],mine[k]||[],other[k]||[])
  const a=prev.bank,b=mine.bank,c=other.bank
  s.bank={...c}
  for(const k of ['goal','run','last'])s.bank[k]=choose(a[k],b[k],c[k])
@@ -538,17 +793,18 @@ const qstar=q=>qtoggle('qStar',q.id,icon('Star')+(qb().stars.includes(q.id)?'Sal
 function qbank(sub){
  const n=qlist().length, run=qb().run
  const topics=[...new Set(Q.filter(q=>qf.ci===''||q.ci===+qf.ci).map(q=>q.topic))]
- const tabs=[['questoes','Montar treino'],['questoes/erros','Caderno de erros · '+missed().length],['questoes/salvas','Salvas · '+qb().stars.length]]
+ const tabs=[['questoes','Montar treino'],['questoes/erros','Caderno de erros · '+myQuestions().length],['questoes/salvas','Salvas · '+qb().stars.length]]
  const head=intro('Banco de questões',qb().last?link('resultado','Último resultado '+icon('ChevronRight')):'')+
  `<div class="qbar" style="margin-bottom:18px">${tabs.map(([v,t])=>`<a href="#${v}" class="qpill" aria-pressed="${v===route().join('/')}">${t}</a>`).join('')}</div>`
  const banner=run?`<div class="qbox qsummary qstack"><div class="qfoot"><div><h2>Retome seu treino</h2><small>${run.mode==='exam'?'Simulado':'Estudo'} · Questão ${run.pos+1} de ${run.ids.length}</small></div>${link('treino','Continuar','primary')}</div>${act('qDiscard','Encerrar treino atual')}</div>`:''
  let main
- if(sub==='erros'||sub==='salvas'){
- const isMiss=sub==='erros',list=isMiss?missed():Q.filter(q=>qb().stars.includes(q.id))
- main=`<div class="qbox qstack"><div class="qfoot"><h2>${isMiss?'Para refazer':'Questões salvas'}</h2>${list.length?act('qRepeat','Treinar estas '+icon('RotateCcw'),'primary',sub):''}</div><p class="qsub">${isMiss?'Uma questão sai do caderno após um acerto sem dúvida. O histórico é preservado.':'Use a estrela durante o treino para montar sua lista.'}</p>${list.map(q=>{
+ if(sub==='erros')main=notebook()
+ else if(sub==='salvas'){
+ const list=Q.filter(q=>qb().stars.includes(q.id))
+ main=`<div class="qbox qstack"><div class="qfoot"><h2>Questões salvas</h2>${list.length?act('qRepeat','Treinar estas '+icon('RotateCcw'),'primary',sub):''}</div><p class="qsub">Use a estrela durante o treino para montar sua lista.</p>${list.map(q=>{
  const a=latest(q.id)
  return `<div class="qmore qstack"><div class="row"><small>${e(C[q.ci].code)} · ${q.topic}</small>${qstar(q)}</div><p>${q.text}</p><div class="qfoot"><small>${a?(right(a)?a.doubt?'Acerto com dúvida':'Acerto':'Erro')+' · '+fmt(a.date):'Inédita'}</small>${act('qOne','Resolver agora','secondary',q.id)}</div>${a?`<details><summary>Conferir explicação</summary>${qwhy(q,a)}</details>`:''}</div>`
- }).join('')||empty(isMiss?'Nenhum erro ou dúvida pendente.':'Você ainda não salvou questões.')}</div>`
+ }).join('')||empty('Você ainda não salvou questões.')}</div>`
  }else{
  const available=qlist({ci:'',topic:'',filter:'due'}).length
  main=`<div class="qbox qstack"><div class="qfoot"><h2>Novo treino</h2><span class="chip">${Q.length} questões autorais</span></div><div class="qfields">${qfilter('qci','Disciplina',[['','Todas as disciplinas'],...C.map((c,i)=>[i,c.code+' · '+c.name])],qf.ci)}${qfilter('qtopic','Tema',[['','Todos os temas'],...topics.map(t=>[t,t])],qf.topic)}${qfilter('qfilter','Histórico',[['all','Todas'],['new','Inéditas'],['miss','Erros e dúvidas'],['star','Salvas'],['due','Revisão pendente']],qf.filter)}${qfilter('qlimit','Quantidade máxima',[1,3,5,10,15,25].map(i=>[i,String(i)]),qf.limit)}</div>
@@ -560,7 +816,7 @@ function qbank(sub){
 }
 function qwhy(q,a){
  const status=!right(a)?'Você errou':a.doubt?'Acerto com dúvida':'Acerto seguro'
- return `<div class="qwhy ${weak(a)?'qmiss':''}"><strong>${status} · Resposta ${'ABCD'[q.right]}</strong><p>${q.why}</p><a href="${e(qrefs[q.source][1])}" target="_blank" rel="noopener noreferrer">Consultar ${e(qrefs[q.source][0])} ${icon('ArrowUpRight')}</a></div>`
+ return `<div class="qwhy ${weak(a)?'qmiss':''}"><strong>${status} · Resposta ${'ABCD'[q.right]}</strong><p>${q.why}</p><a href="${e(qrefs[q.source][1])}" target="_blank" rel="noopener noreferrer">Consultar ${e(qrefs[q.source][0])} ${icon('ArrowUpRight')}</a></div>${brainActions(q,a)}`
 }
 function training(){
  const r=qb().run
@@ -615,8 +871,8 @@ function qact(action,id){
  case 'qLesson':{const l=L.find(l=>l.key===id);if(l)return qopen(l.ids.map(qby),qf.mode);return}
  case 'qDaily':return qopen(dailyList())
  case 'qDue':return qopen(Q.filter(q=>dueQ(q)))
- case 'qOne':return qopen([qby(id)])
- case 'qRepeat':return qopen(id==='erros'?missed():Q.filter(q=>b.stars.includes(q.id)))
+ case 'qOne':if(modal.open)modal.close();return qopen([qby(id)])
+ case 'qRepeat':return qopen(id==='erros'?missed().sort((a,b)=>topicStats().findIndex(t=>t.topic===a.topic)-topicStats().findIndex(t=>t.topic===b.topic)):Q.filter(q=>b.stars.includes(q.id)))
  case 'qAgain':return qopen(b.last.answers.filter(weak).map(a=>qby(a.id)))
  case 'qDiscard':if(!confirm('Encerrar o treino incompleto? As respostas já corrigidas ficam salvas.'))return;b.run=null;break
  case 'qStar':{
@@ -685,12 +941,7 @@ function plan(short){
  const right=act('task',icon('Plus'),'icon add','','Adicionar tarefa')
  return '<section class="box plan"><div class="row"><h2>'+(short?'Minha agenda':fmt(selected,{month:'long',year:'numeric'}).replace(/^./,a=>a.toUpperCase()))+'</h2><div class="flex">'+(short?'':bi('move','ChevronLeft','Semana anterior',-7)+act('today','Hoje')+bi('move','ChevronRight','Próxima semana',7))+right+'</div></div>'+week()+'<div class="line"></div>'+checks(selected,short?3:Infinity)+(short?link('agenda','Ver agenda '+(agenda(selected).length>3?'(+'+(agenda(selected).length-3)+') ':'')+''):'')+'</section>'
 }
-function home(){
- const l=current, c=byCourse(l), ok=state.checks['read'+l.key]
- return intro('Meus estudos',link('agenda',icon('CalendarDays')+fullDate(today),'date'))+
- '<div class="duo"><section class="hero">'+$('#artwork').innerHTML+'<div class="copy"><span class="flex kicker">'+icon('BookOpen')+('Revisão clínica · '+fmt(l.date))+'</span><h2 class="'+(l.name.length>30?'long':'')+'">'+e(l.name)+'</h2><p class="topic">'+(c?e(c.name)+' · '+e(c.code):'Medicina')+'</p><div class="meta"><span class="flex">'+icon('Clock3')+'30 min</span><span class="flex">'+icon('Layers')+l.cards.length+' cartões</span></div>'+link('estudo/'+L.indexOf(l),(ok?'Reabrir estudo':'Iniciar estudo')+'','primary')+'</div></section>'+plan(true)+'</div>'+
- qpromo()+section('Disciplinas em revisão',link('leituras',icon('BookOpen')+'Minhas leituras'))+listCourses()+section('Estudos recentes',link('revisoes','Ver revisões '+''))+'<div class="grid">'+L.slice(-4).reverse().map(l=>lessonRow(l)).join('')+'</div>'
-}
+function home(){return brainHome()}
 function agendaPage(){
  const items=[]
  for(let d=1;d<=30&&items.length<6;d++){
@@ -715,7 +966,7 @@ function reviews(){
   const d=shift(l.date,k)
   if(d<=today&&!state.checks['rev'+k+l.key])due.push(link('cartoes/'+i+'/'+k,icon('Layers')+'D+'+k+' · '+e(l.name)+' · '+fmt(d)+icon('ChevronRight'),'doc'))
  }
- return intro('Revisões',link('questoes/erros','Caderno de erros · '+missed().length,'secondary'))+qpromo()+'<div class="qbox qstack"><h2>Meus flashcards</h2><p>'+((state.cards||[]).filter(c=>c.due<=today).length)+' para revisar hoje</p><div class="compact">'+act('createCard','Novo flashcard','primary')+link('meus-cartoes','Ver meus cartões · '+(state.cards||[]).length,'secondary')+'</div></div><div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
+ return intro('Revisões',link('questoes/erros','Caderno de erros · '+myQuestions().length,'secondary'))+qpromo()+'<div class="qbox qstack"><h2>Meus flashcards</h2><p>'+((state.cards||[]).filter(c=>c.due<=today).length)+' para revisar hoje</p><div class="compact">'+act('createCard','Novo flashcard','primary')+link('meus-cartoes','Ver meus cartões · '+(state.cards||[]).length,'secondary')+'</div></div><div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
 }
 function study(l,i){
  const c=byCourse(l)
@@ -734,11 +985,12 @@ function render(reset=false){
  const [r='inicio',id,k]=route(), l=/^\d+$/.test(id)?L[id]:null,ci=/^\d+$/.test(id)?C[id]:null
  if(r!=='treino')qpause();else qclock()
  if(l&&!l.date&&(r==='estudo'||r==='cartoes')){l.date=today;state['start'+l.key]=today;save()}
- const tab=({'meus-cartoes':'revisoes',treino:'questoes',resultado:'questoes',estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
- $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(c)+b,tab===a?'active':'')).join('')
+ const tab=r==='questoes'&&id==='erros'?'questoes/erros':({treino:'questoes',resultado:'questoes',estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
+ $('nav').innerHTML=menu.map(([a,b,c],i)=>(i===0?'<span class="navLabel">ESTUDO</span>':i===4?'<span class="navLabel">PROGRESSO</span>':i===7?'<span class="navLabel">CONTEÚDO</span>':'')+link(a,icon(c)+b,tab===a?'active':'')).join('')
+ if(reset&&window.innerWidth<=1000){const active=$('nav a.active');if(active)$('nav').scrollLeft=Math.max(0,active.offsetLeft-80)}
  if(modal.open)modal.close()
  const y=window.scrollY
- app.innerHTML= r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ app.innerHTML= r==='desempenho'?intro('Desempenho')+'<div class="qgrid">'+qstats()+'<div class="qbox qstack"><h2>Prioridades do Atlas Brain</h2><p>Primeiro os temas com mais erros e dúvidas na última tentativa. Os percentuais consideram todas as respostas.</p>'+topicStats().map(t=>act('topicRun','<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.weakCount+' pendentes · '+t.n+' respostas</small></span>'+(t.n?t.percent+'%':'Inédito')+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</div></div>':r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
  if(reset&&k==='questoes')app.querySelector('[data-act=qLesson]')?.scrollIntoView({block:'center'})
  else window.scrollTo(0,reset?0:y)
 }
@@ -771,7 +1023,7 @@ function profile(){
    const obj=JSON.parse(await file.text())
    if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
    if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
-    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{},cards:Array.isArray(obj.cards)?obj.cards.filter(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&typeof c.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.due)):[]};save();render();toast('Cópia restaurada.')
+    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{},decks:Array.isArray(obj.decks)?obj.decks.filter(d=>d&&typeof d.name==='string'&&typeof d.id==='string'):[],mistakes:Array.isArray(obj.mistakes)?obj.mistakes.filter(n=>n&&qby(n.id)&&/^\d{4}-\d\d-\d\d$/.test(n.date)):[],cards:Array.isArray(obj.cards)?obj.cards.filter(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&typeof c.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.due)):[]};save();render();toast('Cópia restaurada.')
    }
   }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
  }
@@ -790,7 +1042,15 @@ document.addEventListener('click',ev=>{
  case 'invite':case 'panel':case 'cancel':case 'allow':case 'deny':case 'claim':manage(a,id,btn);return
  case 'createCard':composeCard('',id);return
  case 'editCard':composeCard(id,'');return
- case 'practice':case 'revealCard':practice(id,a==='revealCard');return
+ case 'topicRun':return qopen(Q.filter(q=>q.topic===id).sort((a,b)=>Number(!!weak(latest(b.id)))-Number(!!weak(latest(a.id)))))
+ case 'errorEntry':return errorEditor(qby(id))
+ case 'generate':return generator(qby(id))
+ case 'origin':return reviewPanel(qby(id))
+ case 'newDeck':return newDeck()
+ case 'openDeck':filterCards={deck:id,topic:'',question:''};render();return
+ case 'tryNotebook':return qopen([...document.querySelectorAll('[data-notebook]')].map(el=>qby(el.dataset.notebook)))
+ case 'practice':case 'allCards':reviewQueue=id?[id]:filteredCards().filter(c=>a==='allCards'||c.due<=today).map(c=>c.id);practice('');return
+ case 'revealCard':practice(id,true);return
  case 'knowCard':case 'missCard':{
   const c=state.cards.find(x=>x.id===id)
   if(!c)return
@@ -798,7 +1058,7 @@ document.addEventListener('click',ev=>{
   c.due=shift(today,[0,1,7,30][c.level])
   state.cards=state.cards.filter(x=>x.id!==id).concat(c)
   save();render()
-  if(state.cards.some(x=>x.due<=today&&x.id!==id))practice('')
+  reviewQueue=reviewQueue.filter(x=>x!==id);if(reviewQueue.length)practice('')
   else toast(c.level?'Próxima revisão em '+fmt(c.due):'Cartão mantido para hoje.')
   return
  }
