@@ -153,6 +153,7 @@ export default async function handler(req,res){
   if(starting&&(!validName(login)||typeof pass!=='string'||!pass.length||pass.length>512))return fail(400)
   // Estes dados ficam só no servidor até a conta ser conferida. Pedir antes economiza uma espera
   if(op==='load')Promise.allSettled([read('leitura/acervo.json',true),read('leitura/documentos.json',true),exams()])
+  const early=op==='load'&&!post&&/^[\w-]{43}$/.test(token||'')?read('conta/progresso.json'):null;early?.catch(()=>{})
   if(['cards','ask','rank'].includes(op))examBank().catch(()=>{})
   const primary=starting||!token.startsWith('s.')?await read(account):null
   if((starting||!token.startsWith('s.'))&&!primary)return fail(503)
@@ -234,7 +235,7 @@ export default async function handler(req,res){
    return json(200,{ok:true})
   }
   if(op==='load'&&!post){
-   const [p,lib,bank]=await Promise.all([read(progress),access?library(admin):{capitulos:[],complementos:[],dias:{}},access?exams().catch(()=>null):null])
+   const [p,lib,bank]=await Promise.all([admin&&early||read(progress),access?library(admin):{capitulos:[],complementos:[],dias:{}},access?exams().catch(()=>null):null])
    if(bank)lib.provas=bank.data.provas.map(({slug,nome,banca,ano,total})=>({slug,nome,banca,ano,total}))
    return json(200,{login:user.login,admin,access,lib,bank:bank?.data.v||null,state:p?.data||null,version:p?.etag||null})
   }

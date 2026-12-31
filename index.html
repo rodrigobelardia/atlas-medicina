@@ -215,6 +215,9 @@ header .row.top:before{content:none}
 @media screen and (max-height:745px) and (min-width:1001px){header nav{padding-top:76px}}
 @media(max-width:590px){header nav a{flex-direction:row}.identity .primary#who{padding:4px 10px 4px 4px}#who.out{padding:9px 14px!important}#who{max-width:138px}.panelTop{padding:20px}.panelTop .art{opacity:.35;width:62%}.swatches{grid-template-columns:1fr 1fr}.rankRow{grid-template-columns:22px 34px minmax(0,1fr) auto;gap:9px;padding:11px 6px}.logo svg.word{width:76px}.logo svg.mark{width:32px;height:32px}.pod .face-av.g{width:50px;height:50px;font-size:27px}.nickRow{grid-template-columns:1fr}.welcome .art{opacity:.4;width:92%}.brainHero .art{opacity:.55;width:58%}}
 @media print{.art{display:none}body{background-image:none;padding-left:0}}
+/* Rolagem na cor do tema */
+html{scrollbar-gutter:stable}
+html,nav,.rvCard,dialog,textarea,select,.heat{scrollbar-color:var(--line2) transparent;scrollbar-width:thin}
 </style>
 </head>
 <body>
@@ -292,8 +295,9 @@ const e=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const dayOf=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(d)
 let today=dayOf(new Date()), selected=today
-const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>dayOf(new Date(+noon(d)+86400000*k))
-const fmt=(d,opt={day:'2-digit',month:'short'})=>noon(d).toLocaleDateString('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}).replaceAll('.','')
+const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>new Date(+noon(d)+86400000*k).toISOString().slice(0,10)
+const fmts=new Map()
+const fmt=(d,opt={day:'2-digit',month:'short'})=>{const k=JSON.stringify(opt);let f=fmts.get(k);if(!f)fmts.set(k,f=new Intl.DateTimeFormat('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}));return f.format(noon(d)).replaceAll('.','')}
 const fullDate=d=>{const s=fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)}
 const route=()=>location.hash.slice(1).split('/'),go=r=>location.hash=r
 let space='res'
@@ -492,7 +496,7 @@ function qstats(){
  const n=slog().length,ok=slog().filter(right).length,m=missed()
  return '<aside class="qbox qstack"><div class="row"><h2>Hoje</h2>'+act('qGoal','Editar meta')+'</div><div class="flex">'+qcircle()+'<div><h3>Questões hoje</h3><small>Meta diária de '+qb().goal+'</small></div></div><div class="qmore"><span class="qresults">'+(n?Math.round(ok*100/n)+'%':'—')+'</span><small>'+(n?ok+' acertos em '+n+' respostas, incluindo repetições.':'A precisão aparece após a primeira resposta.')+'</small></div>'+weekScores()+'<div class="qmore qstack"><h3>O que revisar</h3>'+(m.length?'<p class="qsub">'+m.filter(q=>!right(latest(q.id))).length+' erros e '+m.filter(q=>right(latest(q.id))).length+' acertos com dúvida.</p>'+link('questoes/erros','Abrir caderno '+icon('ChevronRight')):empty('Erros e acertos com dúvida ficam aqui até você acertar com segurança.'))+'</div></aside>'
 }
-function performance(){
+function progressPage(){
  const all=areaStats(),log=slog(),days=streak(log),done=all.reduce((s,a)=>s+a.done,0),groups=uniq(all.map(a=>a.group)),weakT=topicStats().filter(t=>t.weakCount).slice(0,8)
  const row=a=>'<details><summary><span>'+e(a.name)+'<small>'+doneText(a)+(a.weak?' · '+a.weak+' para refazer':'')+'</small></span>'+qmeter(a.ok,a.done)+'<span>'+(pct(a)||'—')+'</span></summary><div class="in">'+a.topics.map(t=>act('topicRun','<span class="grow">'+e(t.topic)+'<small>'+doneText(t)+'</small></span><b>'+(pct(t)||'Inédito')+'</b>','topicRow',t.topic)).join('')+'</div></details>'
  return intro('Desempenho')+(!SQ().length?accessBox():tiles([['questoes/montar','FileText','Respostas',log.length,'mint'],['questoes','CircleCheck','Questões diferentes',done,'violet'],['questoes/erros','Pulse','Acertos',rate(),'blue'],['agenda','Flame','Sequência',days+(days===1?' dia':' dias'),'rose']])+
@@ -1601,7 +1605,7 @@ function render(reset=false){
  if(reset&&window.innerWidth<=1000){const active=$('nav a.active');if(active)$('nav').scrollLeft=Math.max(0,active.offsetLeft-80)}
  if(modal.open)modal.close()
  const y=window.scrollY
- const page= booting&&!['entrar','cadastro'].includes(r)?boot():r==='desempenho'?performance():r==='ranking'?rankPage():r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage(id):r==='leituras'?libraryPage():r==='questoes'?qbank(id,k):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):r==='revisar'?reviewRoute():r==='perguntar'?askPage():home()
+ const page= booting&&!['entrar','cadastro'].includes(r)?boot():r==='desempenho'?progressPage():r==='ranking'?rankPage():r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage(id):r==='leituras'?libraryPage():r==='questoes'?qbank(id,k):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):r==='revisar'?reviewRoute():r==='perguntar'?askPage():home()
  document.body.classList.toggle('calmo',!reset)
  app.innerHTML=page
  wireAsk();wireCaos(r)
