@@ -82,6 +82,10 @@ header .row.top:before{content:'Residência médica';font-size:14px;color:var(--
 @media(max-width:845px){.bgrid{grid-template-columns:1fr}.bgrid>aside.stack{grid-template-columns:1fr 1fr!important}.statsRow{grid-template-columns:1fr 1fr;gap:10px}.bchoices{grid-template-columns:1fr}}
 @media(max-width:590px){.wrap{width:92%}.intro{margin:19px 0 15px}.intro h1{font-size:26px}.intro .date{font-size:12px}.statsRow{margin-bottom:14px}.statTile{padding:10px;gap:8px}.statTile strong{font-size:20px}.statTile small{font-size:11px}.bmark{width:32px;height:34px;border-radius:9px}.bmark .i{width:18px;height:18px}.brainCopy{padding:21px;width:100%}.brainHero h2,.brainHero p{max-width:68%}.brainHero{min-height:228px}.brainHero .compact{margin-top:18px;gap:14px}.brainHero .primary{padding:11px 13px}.neural{right:-3%;top:38%;width:38%}.brainHero p{font-size:14px}.bgrid>aside.stack{grid-template-columns:1fr!important}.bgrid>.stack{gap:14px}.qbox,.btools,dialog .padded{padding:14px}.qfields{grid-template-columns:minmax(0,1fr)}.topicRow{gap:7px}.topicRow .badge{width:34px;height:34px}.baction{padding:11px}.candidate{padding:11px}.qbox h2{font-size:18px}#studio .qpill{padding:7px 9px;font-size:12px}header nav a{flex-direction:column;padding:7px 10px;font-size:12px}header .tools{gap:4px}.loginArt h1{font-size:27px}.brainHero .bhLink{font-size:13px}.deckTile{min-width:167px}}
 
+#studio .bcontext{padding:10px 14px;gap:4px}#studio .bcontext details{margin:0;padding:0;background:none;border:none}#studio .bcontext summary{font-size:13px;margin:0;padding:3px 0}#studio .qbar{margin:12px 0}#studio #hint{font-size:13px}#studio .candidate{padding:12px 16px;gap:6px}#studio .candidate .flex{font-size:13px}#studio .textlink{font-size:13px}.brief{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.brief p{margin:4px 0 0;color:#3d5960}.draftFields{display:grid;gap:10px}#genForm{gap:10px}.saveCards{gap:9px}#studio .candidate:has(input[type=checkbox]:not(:checked)) .brief{opacity:.62}
+@media screen and (min-width:640px){.saveCards{grid-template-columns:1fr auto;align-items:end}.saveCards .flex,.saveCards .formError{grid-column:1/-1}#saveDraft{grid-column:2}.saveCards .formError:not(:empty){grid-row:1}.saveCards #globalDeck{min-width:0}}
+@media screen and (max-height:745px) and (min-width:1001px){header nav{padding-top:62px;gap:2px}header nav a{padding-block:9px}.navLabel{margin-top:14px}.logo{top:14px!important}}
+
 </style>
 </head>
 <body>
@@ -383,17 +387,41 @@ function refreshBrain(q){
  }else render()
 }
 function generator(q){
- const stored=()=>ownCards().filter(c=>c.qid===q.id),rows=suggest(q,latest(q.id))
+ const stored=()=>ownCards().filter(c=>c.qid===q.id),answer=latest(q.id),rows=suggest(q,answer)
  show('Criar flashcards','<div id="studio"><div class="bcontext"><strong>'+e(qTitle(q))+'</strong><details><summary>Ver questão e correção</summary><p>'+e(q.text)+'</p><b>'+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></div><div class="qbar" id="modes"></div><form class="stack" id="genForm"></form><div class="stack" hidden id="existing"></div></div>')
  const f=$('#genForm'),existing=$('#existing')
  let mode=0
  const prior=stored()
  f.innerHTML='<p class="qsub" id="hint">Confira cada sugestão antes de salvar. Edite a frente e o verso ou desmarque o que não quiser.</p>'+rows.concat({front:'',back:''}).map((row,i)=>{
   const has=prior.some(c=>c.slot===i||c.front===row.front)
-  return '<fieldset class="candidate"><label class="flex"><input type="checkbox" '+(has?'':'checked')+'> '+(i===3?'Manual':'Cartão '+(i+1)+(has?' · já salvo':''))+'</label><label>Frente<textarea maxlength="1600">'+e(row.front)+'</textarea></label><label>Verso<textarea maxlength="4000">'+e(row.back)+'</textarea></label><div class="ownDeck" hidden>'+deckField('','c'+i)+'</div></fieldset>'
+  return '<fieldset class="candidate"><div class="qfoot"><label class="flex"><input type="checkbox" '+(has?'':'checked')+'> '+(i===3?'Manual':'Cartão '+(i+1)+(has?' · já salvo':''))+'</label>'+(i<3?'<div class="compact">'+(i===2&&answer&&!right(answer)?'<button type="button" class="textlink focusError">Usar meu erro</button>':'')+'<button class="textlink editSuggestion" aria-expanded="false" type="button">Editar</button></div>':'')+'</div><div class="brief" hidden></div><div class="draftFields"><label>Frente<textarea maxlength="1600">'+e(row.front)+'</textarea></label><label>Verso<textarea maxlength="4000">'+e(row.back)+'</textarea></label></div><div class="ownDeck" hidden>'+deckField('','c'+i)+'</div></fieldset>'
  }).join('')+'<div class="saveCards stack"><label class="flex" id="sameLabel"><input type="checkbox" checked id="oneDeck"> Usar o mesmo deck</label><div id="globalDeck">'+deckField('', 'main')+'</div><span role="alert" class="formError" id="cardError"></span><button class="primary" id="saveDraft">Salvar cartões</button></div>'
  const fields=[...f.querySelectorAll('fieldset')],all=$('#oneDeck')
  wireDeck('main');fields.forEach((el,i)=>wireDeck('c'+i))
+ fields.slice(0,3).forEach((field,i)=>{
+  const brief=field.querySelector('.brief'),editor=field.querySelector('.draftFields'),button=field.querySelector('.editSuggestion'),special=field.querySelector('.focusError')
+  const [front,back]=field.querySelectorAll('textarea')
+  function setEdit(edit){
+   editor.hidden=!edit;brief.hidden=edit
+   button.setAttribute('aria-expanded',String(edit));button.textContent=edit?'Concluir edição':'Editar'
+   brief.innerHTML='<b>'+e(front.value)+'</b><p>'+e(back.value)+'</p>'
+   if(edit)front.focus()
+  }
+  button.onclick=()=>setEdit(editor.hidden)
+  if(special){
+   let old
+   special.onclick=()=>{
+    if(!old){
+     old=[front.value,back.value]
+     front.value='Qual foi a pista que faltou?\\n'+q.text+'\\nMinha escolha incorreta foi “'+q.opts[answer.pick]+'”.'
+     back.value='Resposta correta · '+q.opts[q.right]+'\\n'+q.why
+     special.textContent='Restaurar sugestão'
+    }else{[front.value,back.value]=old;old=null;special.textContent='Usar meu erro'}
+    field.querySelector('input').checked=true;setEdit(false);update()
+   }
+  }
+  setEdit(false)
+ })
  const chosen=()=>fields.filter(el=>!el.hidden&&el.querySelector('input').checked)
  function update(){
   for(const [i,field] of fields.entries()){
@@ -423,7 +451,7 @@ function generator(q){
   const batch=[],err=$('#cardError')
   for(const field of chosen()){
    const [front,back]=[...field.querySelectorAll('textarea')].map(t=>t.value.trim())
-   if(!front||!back){err.textContent='Preencha a frente e o verso.';return}
+   if(!front||!back){if(field.querySelector('.draftFields').hidden)field.querySelector('.editSuggestion').click();err.textContent='Preencha a frente e o verso.';return}
    const i=fields.indexOf(field)
    const prefix=all.checked||mode===1?'main':'c'+i
    if($('#'+prefix+'deck').value==='new'&&!$('#'+prefix+'name').value.trim()){err.textContent='Dê um nome ao deck.';return}
@@ -464,8 +492,8 @@ function notebook(){
  const list=groups.filter(q=>(!topic||q.topic===topic)&&(!status|| (status==='pending'?weak(latest(q.id)):status==='written'?findRecord(q.id):!weak(latest(q.id)))))
  return '<div class="qbox qstack"><div class="qfoot"><h2>Caderno de erros</h2>'+(list.length?act('tryNotebook','Refazer seleção','primary'):'')+'</div><p class="qsub">Erros e dúvidas entram automaticamente. Suas anotações continuam aqui depois de acertar.</p><div class="qfields">'+qfilter('notebookTopic','Tema',[['','Todos os temas'],...uniq(groups.map(q=>q.topic)).map(t=>[t,t])],topic)+qfilter('notebookStatus','Situação',[['','Todas'],['pending','Pendentes'],['written','Com anotação'],['solved','Acertos seguros']],status)+'</div>'+
  (list.map(q=>{
- const a=latest(q.id),rec=findRecord(q.id),pick=rec?.pick??a?.pick
- return '<article class="qmore qstack" data-notebook="'+e(q.id)+'"><div class="qfoot"><b>'+e(qTitle(q))+'</b><span class="chip">'+(weak(a)?'Pendente':'Acerto seguro')+'</span></div><p>'+e(q.text)+'</p>'+(rec?'<div class="bcontext"><b>'+e(rec.cause)+' · '+fmt(rec.date)+'</b><p style="white-space:pre-wrap">'+e(rec.body)+'</p></div>':'')+'<div class="compact">'+act('qOne','Refazer','secondary',q.id)+act('errorEntry',rec?'Editar nota':'Anotar erro','textlink',q.id)+act('generate','Gerar flashcards','textlink',q.id)+'</div><details><summary>Ver correção</summary><p>Resposta registrada · '+e(q.opts[pick]||'—')+'</p><b>Gabarito · '+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></article>'
+ const a=latest(q.id),rec=findRecord(q.id),pick=rec?.pick??a?.pick,related=ownCards().filter(c=>c.qid===q.id).length
+ return '<article class="qmore qstack" data-notebook="'+e(q.id)+'"><div class="qfoot"><b>'+e(qTitle(q))+'</b><span class="chip">'+(weak(a)?'Pendente':'Acerto seguro')+'</span></div><p>'+e(q.text)+'</p>'+(rec?'<div class="bcontext"><b>'+e(rec.cause)+' · '+fmt(rec.date)+'</b><p style="white-space:pre-wrap">'+e(rec.body)+'</p></div>':'')+'<div class="compact">'+act('qOne','Refazer','secondary',q.id)+act('errorEntry',rec?'Editar nota':'Anotar erro','textlink',q.id)+act('generate','Gerar flashcards','textlink',q.id)+(related?act('studyRelated','Revisar cartões · '+related,'textlink',q.id):'')+'</div><details><summary>Ver correção</summary><p>Resposta registrada · '+e(q.opts[pick]||'—')+'</p><b>Gabarito · '+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></article>'
  }).join('')||empty('Nenhuma questão nesta seleção.'))+'</div>'
 }
 document.addEventListener('change',ev=>{
@@ -715,7 +743,7 @@ function weekScores(){
  return `<section class="qmore qstack"><div class="row"><h3>Últimos 7 dias</h3><small>${total} respostas</small></div><div class="qplot">${days.map(({d,n,ok})=>{
   const desc=fullDate(d)+' · '+ok+' acertos em '+n+' respostas'
   return `<div role="img" aria-label="${desc}" title="${desc}"><small>${n}</small><div class="qrail"><i style="height:${(n-ok)/top*100}%"></i><b style="height:${ok/top*100}%"></b></div><small>${d===today?'Hoje':fmt(d,{weekday:'short'})}</small></div>`
- }).join('')}</div><div class="compact qlegend"><small>${ok} acertos</small><small>${total-ok} erros</small></div></section>`
+ }).join('')}</div><div class="compact qlegend"><small>${ok} ${ok===1?"acerto":"acertos"}</small><small>${total-ok} ${total-ok===1?"erro":"erros"}</small></div></section>`
 }
 function nextPractice(){
  const d=Q.map(q=>nextQ(q.id)).filter(Boolean).sort()[0]
@@ -1046,6 +1074,7 @@ document.addEventListener('click',ev=>{
  case 'errorEntry':return errorEditor(qby(id))
  case 'generate':return generator(qby(id))
  case 'origin':return reviewPanel(qby(id))
+ case 'studyRelated':filterCards={deck:'',topic:'',question:id};go('meus-cartoes');return
  case 'newDeck':return newDeck()
  case 'openDeck':filterCards={deck:id,topic:'',question:''};render();return
  case 'tryNotebook':return qopen([...document.querySelectorAll('[data-notebook]')].map(el=>qby(el.dataset.notebook)))
