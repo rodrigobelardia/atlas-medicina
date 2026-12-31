@@ -1,8 +1,9 @@
-// Atlas Brain: escreve flashcards e responde dúvidas na hora, com o Gemini.
+// CAOS IA: escreve flashcards e responde dúvidas na hora, com o Gemini.
 // Só vão a questão, o gabarito e o texto digitado. Nome, conta e histórico não saem daqui.
-// Os dois primeiros escrevem melhor. Os leves só entram se eles falharem ou demorarem.
-const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite']
-// Cota gratuita por dia: 20 pedidos em cada um dos dois primeiros e 500 em cada leve. Quem estoura descansa um pouco.
+// Medido em 31/12/2026: os leves escrevem 6 cartões em 1 a 5 s; os maiores levam até 30 s e só têm 20 pedidos grátis por dia (os leves, 500).
+// Por isso os flashcards começam pelos leves. As perguntas começam pelo maior, com um leve logo atrás.
+const FAST=['gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash'],DEEP=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.1-flash-lite']
+// Quem estoura a cota descansa um pouco.
 const resting=new Map()
 export class BrainBusy extends Error{}
 async function one(model,body,signal){
@@ -16,10 +17,10 @@ async function one(model,body,signal){
  return text
 }
 // O modelo gratuito às vezes fica cheio ou lento. Se falhar, ou demorar, o próximo começa. Vale a primeira resposta.
-async function gemini(system,input,{schema,level='low'}={}){
+async function gemini(system,input,{schema,level='low',models=DEEP,hedge=4000}={}){
  if(!process.env.GEMINI_API_KEY)throw new BrainBusy('chave')
  const body={input,system_instruction:system,store:false,generation_config:{thinking_level:level},...(schema?{response_format:{type:'text',mime_type:'application/json',schema}}:{})}
- const stop=new AbortController(),signal=AbortSignal.any([stop.signal,AbortSignal.timeout(45000)]),awake=MODELS.filter(m=>!(resting.get(m)>Date.now())),line=[...awake,...MODELS]
+ const stop=new AbortController(),signal=AbortSignal.any([stop.signal,AbortSignal.timeout(45000)]),awake=models.filter(m=>!(resting.get(m)>Date.now())),line=[...awake,...models]
  const wait=(ms)=>new Promise(r=>setTimeout(r,ms))
  return new Promise((done,fail)=>{
   let next=0,live=0,ended=false,errors=[]
@@ -27,7 +28,7 @@ async function gemini(system,input,{schema,level='low'}={}){
    if(ended||next>=line.length)return
    const i=next++,model=line[i];live++
    if(i>=awake.length)await wait(1500)
-   const slow=setTimeout(launch,i===0?7000:9000)
+   const slow=setTimeout(launch,i===0?hedge:9000)
    try{const text=await one(model,body,signal);if(!ended){ended=true;if(process.env.BRAIN_LOG)console.error('  usou',model,errors.join(' | '));done(text);stop.abort()}}
    catch(e){
     if(!ended){errors.push(model+' '+e.message);live--;if(next<line.length&&!signal.aborted)launch();else if(!live){ended=true;console.error('brain',errors.join(' | '));fail(new BrainBusy('modelos'))}}
@@ -61,7 +62,7 @@ export async function writeCards({topic,text,options,answer,pick,why,passages=[]
  const input=()=>['<questao>',(topic?'Tema: '+topic+'\n':'')+text,options.map((o,i)=>'ABCDE'[i]+') '+o).join('\n'),'Gabarito: '+answer,pick?'A pessoa marcou, errado: '+pick:'',why?'Comentário: '+why:'',passages.length?'Trechos do material do aluno:\n'+passages.join('\n---\n'):'','</questao>','<ja_feitos>',[...avoid,...out.map(c=>c.front+' → '+c.back)].join('\n')||'nenhum','</ja_feitos>'].filter(Boolean).join('\n')
  for(let i=0;i<2&&out.length<3;i++){
   let list=[]
-  try{list=JSON.parse(await gemini(cardRules,input(),{schema:cardSchema})).cards}catch(e){if(e instanceof BrainBusy)throw e}
+  try{list=JSON.parse(await gemini(cardRules,input(),{schema:cardSchema,models:FAST,hedge:2500})).cards}catch(e){if(e instanceof BrainBusy)throw e}
   for(const c of Array.isArray(list)?list:[]){
    const front=String(c?.front||'').trim(),back=String(c?.back||'').trim(),k=same(front)
    if(!front||!back||words(front)>24||words(back)>40||seen.has(k)||past.some(p=>near(p,front+' '+back))||/alternativa|gabarito|quest[ãa]o/i.test(front))continue
@@ -69,9 +70,9 @@ export async function writeCards({topic,text,options,answer,pick,why,passages=[]
   }
  }
  if(out.length<3)throw new BrainBusy('formato')
- return out.slice(0,3)
+ return out.slice(0,6)
 }
-const askRules=`Você é o Atlas Brain, tutor de residência médica. Responda em português do Brasil a estudantes de medicina.
+const askRules=`Você é o CAOS IA, tutor de residência médica. Responda em português do Brasil a estudantes de medicina.
 - Comece pela resposta. Seja curto: até 180 palavras, salvo se pedirem mais.
 - Parágrafos curtos ou lista com "- ". Sem tabelas, títulos ou markdown além de **negrito**.
 - Use as diretrizes brasileiras atuais. Se houver divergência ou incerteza, diga.

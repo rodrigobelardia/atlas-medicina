@@ -65,8 +65,9 @@ async function library(admin){
  return out
 }
 // Questões das provas na memória do servidor, para o Brain ler a questão certa
-let bankCopy=null
-async function examQuestion(id){
+let bankCopy=null,bankWait=null
+const examBank=()=>bankWait??=readBank().finally(()=>bankWait=null)
+async function readBank(){
  const path=(await exams())?.data.banco
  if(!path||!/^provas\/banco-[a-f0-9]{16}\.json\.gz$/.test(path))return null
  if(bankCopy?.path!==path){
@@ -75,9 +76,12 @@ async function examQuestion(id){
   const b=JSON.parse(gunzipSync(Buffer.from(await new Response(doc.stream).arrayBuffer())))
   bankCopy={path,b,byId:new Map(b.q.map(q=>[q[0],q]))}
  }
- const q=bankCopy.byId.get(id),b=bankCopy.b
+ return bankCopy
+}
+async function examQuestion(id){
+ const bank=await examBank(),b=bank?.b,q=bank?.byId.get(id)
  if(!q)return null
- return {topic:b.temas[q[3]][1],text:q[4],options:q[5].map((o,i)=>o||'(figura)'),answer:[...q[6]].map(c=>q[5]['ABCDE'.indexOf(c)]||'Alternativa '+c).join(' ou '),right:[...q[6]].map(c=>'ABCDE'.indexOf(c)),passages:q[10].map(i=>b.trechos[i][2])}
+ return {topic:b.temas[q[3]].slice(1).join(' · '),text:q[4],options:q[5].map((o,i)=>o||'(figura)'),answer:[...q[6]].map(c=>q[5]['ABCDE'.indexOf(c)]||'Alternativa '+c).join(' ou '),right:[...q[6]].map(c=>'ABCDE'.indexOf(c)),passages:q[10].map(i=>b.trechos[i][2])}
 }
 const line=(v,n)=>typeof v==='string'?v.slice(0,n):''
 async function studyQuestion(body){
@@ -89,6 +93,27 @@ async function studyQuestion(body){
  if(!(right>=0&&right<options.length))return null
  return {topic:line(q.topic,120),text:line(q.text,3000),options,answer:options[right],right:[right],why:line(q.why,2000),passages:[]}
 }
+// Ranking: só questões de residência, cada uma conta uma vez por período, pela primeira resposta
+const dayOf=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(t)
+const back=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')-n*86400000).toISOString().slice(0,10)
+function points(log,byId,from){
+ const seen=new Set();let pts=0,n=0,ok=0
+ for(const a of log){
+  if(a.date<from||seen.has(a.id))continue
+  seen.add(a.id);n++
+  if(byId.get(a.id)[6].includes('ABCDE'[a.pick])){ok++;pts+=10}else pts+=2
+ }
+ return {pts,n,ok}
+}
+function standing(state,byId,now){
+ const today=dayOf(now),raw=state?.bank?.log
+ const log=(Array.isArray(raw)?raw:[]).filter(a=>safeObj(a)&&byId.has(a.id)&&[0,1,2,3,4].includes(a.pick)&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&a.date<=today)
+ const days=new Set(log.map(a=>a.date)),week=(new Date(today+'T12:00:00Z').getUTCDay()+6)%7
+ let d=days.has(today)?today:back(today,1),dias=0
+ while(days.has(d)){dias++;d=back(d,1)}
+ return {w:points(log,byId,back(today,week)),m:points(log,byId,today.slice(0,8)+'01'),t:points(log,byId,''),dias}
+}
+const cleanNick=v=>line(v,60).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e]/g,'').replace(/\s+/g,' ').trim().slice(0,24)
 const recent=new Map()
 function tooFast(who,now){
  const list=(recent.get(who)||[]).filter(t=>now-t<60000)
@@ -126,6 +151,9 @@ export default async function handler(req,res){
   const {pass,invite}=credentials
   const login=typeof credentials.login==='string'?credentials.login.trim().normalize('NFC'):null
   if(starting&&(!validName(login)||typeof pass!=='string'||!pass.length||pass.length>512))return fail(400)
+  // Estes dados ficam só no servidor até a conta ser conferida. Pedir antes economiza uma espera
+  if(op==='load')Promise.allSettled([read('leitura/acervo.json',true),read('leitura/documentos.json',true),exams()])
+  if(['cards','ask','rank'].includes(op))examBank().catch(()=>{})
   const primary=starting||!token.startsWith('s.')?await read(account):null
   if((starting||!token.startsWith('s.'))&&!primary)return fail(503)
   const admin=starting?nameKey(login)===nameKey(primary.data.login):!!primary
@@ -210,6 +238,18 @@ export default async function handler(req,res){
    if(bank)lib.provas=bank.data.provas.map(({slug,nome,banca,ano,total})=>({slug,nome,banca,ano,total}))
    return json(200,{login:user.login,admin,access,lib,bank:bank?.data.v||null,state:p?.data||null,version:p?.etag||null})
   }
+  if(op==='rank'&&!post){
+   if(!access)return fail(403)
+   const group=roster?.data||(await read(members,true))?.data||newGroup(),byId=(await examBank())?.byId
+   if(!byId)return fail(503)
+   const people=[{path:'conta/progresso.json',me:admin},...group.users.filter(u=>u.access===true&&u.uid).map(u=>({path:'conta/estudo/'+u.uid+'.json',me:!admin&&u.uid===user.uid}))]
+   const rows=await Promise.all(people.map(async p=>{
+    const s=(await read(p.path,!p.me).catch(()=>null))?.data,nick=cleanNick(s?.perfil?.nick)
+    // Quem não escolheu um nome não aparece para os outros
+    return p.me||nick?{me:p.me,nick,bicho:line(s?.perfil?.bicho,8),...standing(s,byId,now)}:null
+   }))
+   return json(200,{ok:true,rows:rows.filter(Boolean)})
+  }
   if(['bank','fig','prova'].includes(op)&&!post){
    if(!access)return fail(403)
    const id=url.searchParams.get('id')||''
@@ -262,7 +302,7 @@ export default async function handler(req,res){
    const doc=await get(path,{access:'private'})
    if(!doc)return fail(404)
    res.setHeader('Content-Type','application/pdf')
-   res.setHeader('Content-Disposition','inline; filename="Atlas-'+id.slice(0,10)+'.pdf"')
+   res.setHeader('Content-Disposition','inline; filename="CAOS-'+id.slice(0,10)+'.pdf"')
    res.statusCode=200
    await pipeline(Readable.fromWeb(doc.stream),res)
    return
@@ -276,7 +316,7 @@ export default async function handler(req,res){
    const doc=await get(path,{access:'private',useCache:false})
    if(!doc)return fail(404)
    res.setHeader('Content-Type','application/pdf')
-   res.setHeader('Content-Disposition','inline; filename="Atlas-'+day+'.pdf"')
+   res.setHeader('Content-Disposition','inline; filename="CAOS-'+day+'.pdf"')
    res.statusCode=200;return res.end(Buffer.from(await new Response(doc.stream).arrayBuffer()))
   }
   if(op==='save'&&post){

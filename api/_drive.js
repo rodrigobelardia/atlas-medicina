@@ -36,12 +36,13 @@ export async function get(path,{useCache=true}={}){
   return r&&{stream:r.body,blob:{etag:path}}
  }
  const old=memo.get(path)
- let f=useCache&&old&&Date.now()-old.at<60000?old.f:null
- if(!f){
-  f=await script('le',{path})
-  if(f.id&&f.text===undefined)throw Error('arquivo grande')
-  if(useCache&&f.id)memo.set(path,{at:Date.now(),f})
+ // Guarda o pedido, não só a resposta: duas leituras ao mesmo tempo viram uma
+ let wait=useCache&&old&&Date.now()-old.at<60000?old.wait:null
+ if(!wait){
+  wait=script('le',{path}).then(f=>{if(f.id&&f.text===undefined)throw Error('arquivo grande');return f})
+  if(useCache){const mine={at:Date.now(),wait};memo.set(path,mine);const drop=()=>{if(memo.get(path)===mine)memo.delete(path)};wait.then(f=>{if(!f.id)drop()},drop)}
  }
+ const f=await wait
  return f.id?{stream:new Response(f.text).body,blob:{etag:f.etag}}:null
 }
 export async function put(path,data,{ifMatch,allowOverwrite=false}={}){
