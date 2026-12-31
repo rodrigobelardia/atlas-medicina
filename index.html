@@ -216,7 +216,7 @@ header .row.top:before{content:none}
 @media(max-width:590px){header nav a{flex-direction:row}.identity .primary#who{padding:4px 10px 4px 4px}#who.out{padding:9px 14px!important}#who{max-width:138px}.panelTop{padding:20px}.panelTop .art{opacity:.35;width:62%}.swatches{grid-template-columns:1fr 1fr}.rankRow{grid-template-columns:22px 34px minmax(0,1fr) auto;gap:9px;padding:11px 6px}.logo svg.word{width:76px}.logo svg.mark{width:32px;height:32px}.pod .face-av.g{width:50px;height:50px;font-size:27px}.nickRow{grid-template-columns:1fr}.welcome .art{opacity:.4;width:92%}.brainHero .art{opacity:.55;width:58%}}
 @media print{.art{display:none}body{background-image:none;padding-left:0}}
 /* Rolagem na cor do tema */
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable}html:has(body.focus){scrollbar-gutter:auto}
 html,nav,.rvCard,dialog,textarea,select,.heat{scrollbar-color:var(--line2) transparent;scrollbar-width:thin}
 </style>
 </head>
