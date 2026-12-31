@@ -203,10 +203,10 @@ function loginPage(){
  const reg=route()[0]==='cadastro',first=!!setup||reg
  return `<section class="qdeck authpage"><div class="loginArt"><small>ATLAS &nbsp; / &nbsp; MEDICINA</small><h1>${setup?'Ative sua conta':reg?'Crie sua conta':'Entre no Atlas'}</h1><p>${passLink?'Seu convite inclui a biblioteca completa.':reg?'Tenha seus próprios flashcards, anotações e histórico de questões.':'Continue de onde parou, em qualquer dispositivo.'}</p></div><form class="qstack authform" id="authForm">
  ${setup?'':'<div class="compact">'+link('entrar','Entrar',reg?'secondary':'primary')+link('cadastro','Criar conta',reg?'primary':'secondary')+'</div>'}
- <label>Usuário<input name="login" autocomplete="username" required maxlength="30" minlength="3" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\\-]{2,29}" value="${e(viewUser)}" ${setup?'readonly':''} placeholder="Seu usuário" autocapitalize="none" spellcheck="false"></label>
- ${reg?'<small>De 3 a 30 caracteres. Comece com letra ou número. Use letras sem acento, números, ponto, hífen ou sublinhado.</small>':''}
- <label>${first?'Crie sua senha':'Senha'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}" required minlength="12" maxlength="160" placeholder="${first?'Pelo menos 12 caracteres':'Sua senha'}"></label>
- ${setup?'<label>Repita a senha<input type="password" name="check" autocomplete="new-password" minlength="12" maxlength="160" required></label>':''}
+ <label>Usuário<input name="login" autocomplete="username" required maxlength="160" value="${e(viewUser)}" ${setup?'readonly':''} placeholder="Nome ou apelido" autocapitalize="none" spellcheck="false"></label>
+ ${reg?'<small>Pode usar espaços, acentos e símbolos.</small>':''}
+ <label>${first?'Crie sua senha':'Senha'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}" required maxlength="512" placeholder="Sua senha"></label>
+ ${setup?'<label>Repita a senha<input type="password" name="check" autocomplete="new-password" maxlength="512" required></label>':''}
  ${first?'<small>Sem e-mail. Guarde o usuário e a senha no seu gerenciador de senhas.</small>':''}
  <div role="alert" id="authError" class="formError"></div><button type="submit" class="primary">${setup?'Ativar e abrir biblioteca':reg?'Criar minha conta':'Entrar na minha conta'}</button>
  ${first?'':link('inicio','Continuar como visitante','textlink')}
@@ -369,14 +369,15 @@ document.addEventListener('submit',async ev=>{
  if(ev.target.id!=='authForm')return
  ev.preventDefault()
  const form=ev.target,err=$('#authError'),submit=form.querySelector('button[type=submit]')
- const login=form.elements.login.value.trim().toLowerCase(),pass=form.elements.pass.value
+ const login=form.elements.login.value.trim(),pass=form.elements.pass.value
+ if(!login){err.textContent='Digite seu nome ou apelido.';return}
  if(setup&&form.elements.check.value!==pass){err.textContent='As duas senhas precisam ser iguais.';return}
  submit.disabled=true;err.textContent='Verificando…'
  try{
   const reg=route()[0]==='cadastro'
   const r=await service(setup?'activate':reg?'register':'login',{login,pass,invite:setup||passLink})
   if(!r.ok){
-   err.textContent=r.status===409?'Usuário já cadastrado ou cadastro em andamento. Tente entrar ou escolha outro nome.':r.status===400?'Confira o nome de usuário e use pelo menos 12 caracteres na senha.':r.status===429?'Muitas tentativas. Aguarde dez minutos.':r.status===403?'Convite expirado ou já utilizado. Entre com sua senha.':r.status===401?'Confira seu usuário e sua senha.':'Não foi possível entrar agora. Tente novamente.'
+   err.textContent=r.status===409?'Usuário já cadastrado ou cadastro em andamento. Tente entrar ou escolha outro nome.':r.status===400?'Preencha o usuário e a senha.':r.status===429?'Muitas tentativas. Aguarde dez minutos.':r.status===403?'Convite expirado ou já utilizado. Entre com sua senha.':r.status===401?'Confira seu usuário e sua senha.':'Não foi possível entrar agora. Tente novamente.'
    return
   }
   form.reset();setup='';passLink='';viewUser='';await connectAccount(true)

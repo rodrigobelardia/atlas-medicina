@@ -31,7 +31,8 @@ const members='conta/alunos.json'
 const inviteTTL=7*86400000
 const freshCode=()=>randomBytes(32).toString('base64url')
 const newGroup=()=>({users:[],passes:[]})
-const validName=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_.-]{2,29}$/.test(s)
+const nameKey=s=>s.trim().normalize('NFC').toLowerCase().normalize('NFC')
+const validName=s=>typeof s==='string'&&s.trim().length>0&&s.length<=160&&!/[\u0000-\u001f\u007f-\u009f]/u.test(s)
 function createPass(group,now){
  const code=freshCode()
  group.passes=group.passes.filter(p=>now<p.until).slice(-9)
@@ -77,25 +78,26 @@ export default async function handler(req,res){
   if(post){
    if(req.headers.origin!==origin||req.headers['x-atlas']!=='1'||!/^application\/json\b/i.test(req.headers['content-type']||''))return fail(403)
    if(!safeObj(req.body))return fail(400)
-   if(Buffer.byteLength(JSON.stringify(req.body))>(op==='save'?2500000:3000))return fail(413)
+   if(Buffer.byteLength(JSON.stringify(req.body))>(op==='save'?2500000:8192))return fail(413)
   }else if(req.method!=='GET')return fail(405)
   const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1)
   const starting=post&&['activate','login','register'].includes(op)
   if(!starting&&!token)return fail(401)
   const now=Date.now()
   const credentials=starting?req.body:{}
-  const {login,pass,invite}=credentials
-  if(starting&&(!validName(login)||typeof pass!=='string'||pass.length<12||pass.length>160))return fail(400)
+  const {pass,invite}=credentials
+  const login=typeof credentials.login==='string'?credentials.login.trim().normalize('NFC'):null
+  if(starting&&(!validName(login)||typeof pass!=='string'||!pass.length||pass.length>512))return fail(400)
   const primary=starting||!token.startsWith('s.')?await read(account):null
   if((starting||!token.startsWith('s.'))&&!primary)return fail(503)
-  const admin=starting?login===primary.data.login:!!primary
+  const admin=starting?nameKey(login)===nameKey(primary.data.login):!!primary
   if(admin&&op==='register')return fail(409)
   if(!admin&&op==='activate')return fail(403)
   const roster=(!admin||['panel','permit','invite','cancel'].includes(op))?await read(members):null
   const group=roster?.data||newGroup()
   const saveGroup=()=>write(members,group,roster?.etag)
   const sid=token&&hash(token)
-  let user=admin?primary.data:group.users.find(u=>starting?u.login===login:u.sessions.some(s=>s.id===sid&&s.until>now))
+  let user=admin?primary.data:group.users.find(u=>starting?nameKey(u.login)===nameKey(login):u.sessions.some(s=>s.id===sid&&s.until>now))
   if(op==='register'&&post){
    if(user)return fail(409)
    if(group.users.length>=100)return fail(429)
