@@ -1,4 +1,6 @@
-import {get,put,BlobPreconditionFailedError} from '@vercel/blob'
+import {get,put,BlobPreconditionFailedError} from './_drive.js'
+import {writeCards,answerQuestion,BrainBusy} from './_brain.js'
+import {gunzipSync} from 'node:zlib'
 import {createHash,randomBytes,scrypt,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 
@@ -8,8 +10,8 @@ const cookie='__Host-atlas'
 const account='conta/perfil.json'
 const hash=v=>createHash('sha256').update(v).digest('hex')
 const passwordKey=(v,salt)=>promisify(scrypt)(v,salt,64,{N:131072,r:8,p:1,maxmem:200*1024*1024})
-const read=async path=>{
- const item=await get(path,{access:'private',useCache:false})
+const read=async(path,useCache=false)=>{
+ const item=await get(path,{access:'private',useCache})
  return item?{data:await new Response(item.stream).json(),etag:item.blob.etag}:null
 }
 async function write(path,data,previous){
@@ -48,7 +50,7 @@ function redeem(group,code,student,now){
  return true
 }
 async function library(admin){
- const [lib,files]=await Promise.all([read('leitura/acervo.json'),read('leitura/documentos.json')])
+ const [lib,files]=await Promise.all([read('leitura/acervo.json',true),read('leitura/documentos.json',true)])
  if(!lib||!files)throw Error('acervo')
  function book(x){
   if(!x)return null
@@ -61,6 +63,42 @@ async function library(admin){
   out.dias[day]={cap:book(d.cap),res:book(d.res),trechos:d.trechos,secoes:d.secoes,pdf:'/api/atlas?op=pdf&day='+day}
  }
  return out
+}
+// Questões das provas na memória do servidor, para o Brain ler a questão certa
+let bankCopy=null
+async function examQuestion(id){
+ const path=(await exams())?.data.banco
+ if(!path||!/^provas\/banco-[a-f0-9]{16}\.json\.gz$/.test(path))return null
+ if(bankCopy?.path!==path){
+  const doc=await get(path,{access:'private'})
+  if(!doc)return null
+  const b=JSON.parse(gunzipSync(Buffer.from(await new Response(doc.stream).arrayBuffer())))
+  bankCopy={path,b,byId:new Map(b.q.map(q=>[q[0],q]))}
+ }
+ const q=bankCopy.byId.get(id),b=bankCopy.b
+ if(!q)return null
+ return {topic:b.temas[q[3]][1],text:q[4],options:q[5].map((o,i)=>o||'(figura)'),answer:[...q[6]].map(c=>q[5]['ABCDE'.indexOf(c)]||'Alternativa '+c).join(' ou '),right:[...q[6]].map(c=>'ABCDE'.indexOf(c)),passages:q[10].map(i=>b.trechos[i][2])}
+}
+const line=(v,n)=>typeof v==='string'?v.slice(0,n):''
+async function studyQuestion(body){
+ const id=line(body.id,60)
+ if(id.startsWith('p-'))return examQuestion(id)
+ const q=body.q
+ if(!safeObj(q)||typeof q.text!=='string'||!Array.isArray(q.options))return null
+ const options=q.options.slice(0,5).map(o=>line(o,600)),right=+q.right
+ if(!(right>=0&&right<options.length))return null
+ return {topic:line(q.topic,120),text:line(q.text,3000),options,answer:options[right],right:[right],why:line(q.why,2000),passages:[]}
+}
+const recent=new Map()
+function tooFast(who,now){
+ const list=(recent.get(who)||[]).filter(t=>now-t<60000)
+ if(list.length>=8)return true
+ list.push(now);recent.set(who,list)
+ return false
+}
+const exams=async()=>{
+ const item=await get('provas/indice.json',{access:'private'})
+ return item?{data:await new Response(item.stream).json()}:null
 }
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store, max-age=0')
@@ -78,7 +116,7 @@ export default async function handler(req,res){
   if(post){
    if(req.headers.origin!==origin||req.headers['x-atlas']!=='1'||!/^application\/json\b/i.test(req.headers['content-type']||''))return fail(403)
    if(!safeObj(req.body))return fail(400)
-   if(Buffer.byteLength(JSON.stringify(req.body))>(op==='save'?2500000:8192))return fail(413)
+   if(Buffer.byteLength(JSON.stringify(req.body))>(op==='save'?2500000:['cards','ask'].includes(op)?24000:8192))return fail(413)
   }else if(req.method!=='GET')return fail(405)
   const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1)
   const starting=post&&['activate','login','register'].includes(op)
@@ -168,14 +206,58 @@ export default async function handler(req,res){
    return json(200,{ok:true})
   }
   if(op==='load'&&!post){
-   const [p,lib]=await Promise.all([read(progress),access?library(admin):{capitulos:[],complementos:[],dias:{}}])
-   return json(200,{login:user.login,admin,access,lib,state:p?.data||null,version:p?.etag||null})
+   const [p,lib,bank]=await Promise.all([read(progress),access?library(admin):{capitulos:[],complementos:[],dias:{}},access?exams().catch(()=>null):null])
+   if(bank)lib.provas=bank.data.provas.map(({slug,nome,banca,ano,total})=>({slug,nome,banca,ano,total}))
+   return json(200,{login:user.login,admin,access,lib,bank:bank?.data.v||null,state:p?.data||null,version:p?.etag||null})
+  }
+  if(['bank','fig','prova'].includes(op)&&!post){
+   if(!access)return fail(403)
+   const id=url.searchParams.get('id')||''
+   const index=op==='fig'?null:(await exams())?.data
+   if(op!=='fig'&&!index)return fail(404)
+   const pdf=op==='prova'&&index.provas.find(p=>p.slug===id)?.pdf
+   const path=op==='bank'?index.banco:op==='fig'?/^[a-f0-9]{24}$/.test(id)&&'provas/fig/'+id+'.webp':pdf
+   if(!path||!/^provas\/(?:banco-[a-f0-9]{16}\.json\.gz|fig\/[a-f0-9]{24}\.webp|pdf\/[a-f0-9]{64}\.pdf)$/.test(path))return fail(404)
+   // O navegador guarda uma cópia, mas confirma o acesso com o servidor antes de usar
+   const tag='"'+hash(path).slice(0,32)+'"'
+   res.setHeader('Cache-Control',op==='fig'?'private, max-age=3600':'private, no-cache')
+   res.setHeader('ETag',tag)
+   if(req.headers['if-none-match']===tag){res.statusCode=304;res.end();return}
+   const doc=await get(path,{access:'private'})
+   if(!doc){res.removeHeader('ETag');res.setHeader('Cache-Control','private, no-store');return fail(404)}
+   res.setHeader('Content-Type',op==='bank'?'application/json; charset=utf-8':op==='fig'?'image/webp':'application/pdf')
+   if(op==='bank')res.setHeader('Content-Encoding','gzip')
+   if(op==='prova')res.setHeader('Content-Disposition','inline; filename="Prova-'+id+'.pdf"')
+   res.statusCode=200
+   await pipeline(Readable.fromWeb(doc.stream),res)
+   return
+  }
+  if(['cards','ask'].includes(op)&&post){
+   if(!access)return fail(403)
+   if(tooFast(sid,now))return fail(429)
+   const q=req.body.id?await studyQuestion(req.body):null
+   if(req.body.id&&!q)return fail(404)
+   try{
+    if(op==='cards'){
+     if(!q)return fail(400)
+     const pick=Number.isInteger(req.body.pick)&&!q.right.includes(req.body.pick)?q.options[req.body.pick]:''
+     const avoid=(Array.isArray(req.body.avoid)?req.body.avoid:[]).slice(-30).map(t=>line(t,420)).filter(Boolean)
+     return json(200,{ok:true,cards:await writeCards({...q,pick,avoid})})
+    }
+    const messages=(Array.isArray(req.body.messages)?req.body.messages:[]).slice(-8).filter(safeObj).map(m=>({me:m.me===true,text:line(m.text,2400).trim()})).filter(m=>m.text)
+    if(!messages.length||!messages.at(-1).me)return fail(400)
+    const context=q?'Tema: '+q.topic+'\n'+q.text+'\n'+q.options.map((o,i)=>'ABCDE'[i]+') '+o).join('\n')+'\nGabarito: '+q.answer+(q.why?'\n'+q.why:''):''
+    return json(200,{ok:true,text:await answerQuestion({context,messages})})
+   }catch(err){
+    if(err instanceof BrainBusy)return json(502,{ok:false,brain:true})
+    throw err
+   }
   }
   if(op==='book'&&!post){
    if(!access)return fail(403)
    const id=url.searchParams.get('id')
    if(!/^[a-f0-9]{64}$/.test(id))return fail(404)
-   const path=(await read('leitura/documentos.json'))?.data[id]
+   const path=(await read('leitura/documentos.json',true))?.data[id]
    if(!/^leitura\/arquivos\/[a-f0-9]{64}\.pdf$/.test(path))return fail(404)
    const doc=await get(path,{access:'private'})
    if(!doc)return fail(404)
@@ -189,7 +271,7 @@ export default async function handler(req,res){
    if(!access)return fail(403)
    const day=url.searchParams.get('day')
    if(!/^\d{4}-\d\d-\d\d$/.test(day))return fail(404)
-   const path=(await read('leitura/acervo.json'))?.data.dias[day]?.pdf
+   const path=(await read('leitura/acervo.json',true))?.data.dias[day]?.pdf
    if(!path||!/^leitura\/\d{4}-\d\d-\d\d-[\da-f]{20}\.pdf$/.test(path))return fail(404)
    const doc=await get(path,{access:'private',useCache:false})
    if(!doc)return fail(404)
@@ -202,6 +284,8 @@ export default async function handler(req,res){
    const {version,state}=req.body
    if(!validState(state))return fail(400)
    const p=await read(progress)
+   // Página antiga aberta não conhece as provas e apagaria essas respostas. Ela precisa ser recarregada.
+   if(!(req.body.client>=3)&&JSON.stringify(p?.data.bank||'').includes('"p-'))return fail(426)
    if(version!==(p?.etag||null))return json(409,{version:p?.etag||null,state:p?.data||null})
    try{
     const etag=await write(progress,state,p?.etag)

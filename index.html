@@ -1,54 +1,54 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, banco de questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6156"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
-<style>
-:root{--ink:#142f32;--sub:#596b6f;--pine:#09645a;--light:#e6f3ea;--line:#dee6e2;--paper:#f6f8f5;--serif:Georgia,"Times New Roman",serif}
+<title>Atlas · Estudos de Medicina</title><meta name="description" content="Estude Medicina com resumos, banco de questões comentadas, flashcards e uma agenda de revisões."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f0d0e"><script>try{if(localStorage.getItem("atlas.tema")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<style>:root{--serif:"Segoe UI",Arial,sans-serif}
+
 *{box-sizing:border-box} body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
-a,button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;transition:background .16s,box-shadow .16s,transform .16s}button{border:none;padding:0;background:none;text-align:inherit}a,button,.flex,.primary,.row,.chip{display:inline-flex;align-items:center;gap:9px}button:hover,a:hover{color:var(--pine)}button:active,.primary:active{transform:translateY(1px)}:focus-visible{outline:3px solid #da8837;outline-offset:3px}svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1184px,92%);margin:auto}.row{display:flex;justify-content:space-between}.top{height:78px}.logo{font: bold 32px/1 var(--serif);letter-spacing:-1.4px;gap:10px}.logo svg{width:38px;height:38px}nav{display:flex;height:100%;gap:clamp(16px,2.8vw,40px)}nav a{font-size:15px;font-weight:500;color:var(--sub);border-bottom:3px solid transparent;padding-top:3px}nav a.active{font-weight:650;border-color:var(--pine);color:var(--pine)}
-.tools{gap:20px}.avatar,.icon,.badge{display:inline-grid;place-items:center;flex:none}.avatar{border-radius:50%;width:39px;height:39px;background:#d7e9df;color:#155549;font-weight:700;font-size:14px}.icon{border-radius:10px;width:34px;height:34px}.icon:hover,.avatar:hover{background:#edf3ef}.tools .i{width:22px;height:22px}
+a,button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;transition:background .16s,box-shadow .16s,transform .16s}button{border:none;padding:0;background:none;text-align:inherit}a,button,.flex,.primary,.row,.chip{display:inline-flex;align-items:center;gap:9px}button:hover,a:hover{color:var(--pine)}button:active,.primary:active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--pine);outline-offset:3px}svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+header{background:var(--card);border-bottom:1px solid var(--line)}.wrap{width:min(1184px,92%);margin:auto}.row{display:flex;justify-content:space-between}.top{height:78px}.logo{font: bold 32px/1 var(--serif);letter-spacing:-1.4px;gap:10px}.logo svg{width:38px;height:38px}nav{display:flex;height:100%;gap:clamp(16px,2.8vw,40px)}nav a{font-size:15px;font-weight:500;color:var(--sub);border-bottom:3px solid transparent;padding-top:3px}nav a.active{font-weight:650;border-color:var(--pine);color:var(--pine)}
+.tools{gap:20px}.avatar,.icon,.badge{display:inline-grid;place-items:center;flex:none}.avatar{border-radius:50%;width:39px;height:39px;background:var(--tint);color:var(--pine);font-weight:700;font-size:14px}.icon{border-radius:10px;width:34px;height:34px}.icon:hover,.avatar:hover{background:var(--tint)}.tools .i{width:22px;height:22px}
 h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,3vw,45px)/1.16 var(--serif);letter-spacing:-1.5px}h1 em{color:var(--pine);font-style:normal}.intro{margin:34px 0 25px;flex-wrap:wrap}.date{color:var(--sub);font-size:14px;gap:10px}.date svg{color:var(--pine)}h2{font-size:21px;font-weight:650;letter-spacing:-.65px;line-height:1.3}h3{font-size:17px;letter-spacing:-.25px}.muted,small{color:var(--sub)}small{font-size:13px}.kicker{font-size:11px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase}
-.duo{display:grid;grid-template-columns:1.8fr 1fr;gap:24px}.box{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:0 3px 7px #15373904}
-.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 90% 5%,#246f68,transparent 65%),linear-gradient(125deg,#103f40,#0c504a);border-radius:21px;color:white;display:flex;align-items:center;padding:36px 5.3%;min-height:356px}
-#art{width:49%;position:absolute;right:1%;top:50%;transform:translateY(-50%);z-index:-1}.hero .copy{width:57%}.hero .kicker{color:#c3edda;gap:8px}.hero h2{font:normal clamp(39px,3.75vw,56px)/1.025 var(--serif);letter-spacing:-1.5px;margin:22px 0 13px;text-wrap:balance;overflow-wrap:anywhere}.hero h2.long{font-size:clamp(30px,2.7vw,40px)}.hero .topic{color:#c3e6dc;font-size:15px;margin:0 0 17px}.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#ecf7f1}.meta .flex{gap:6px}.meta .i{width:16px;height:16px}.hero .primary{margin-top:27px;background:#d4f4bb;color:#133c32;font-weight:650;gap:18px;padding:13px 21px}.hero .primary:hover{background:#ecffdb}.primary,.secondary{padding:11px 17px;justify-content:center;border-radius:10px;font-weight:600;font-size:14px}.primary{color:white;background:var(--pine)}.primary:hover{color:white;background:#0c4842}.secondary{background:white;border:1px solid var(--line);color:var(--pine)}.secondary:hover{background:#f0f5f2}
-.plan{padding:23px 25px 18px;min-width:0}.plan>.row:first-child{margin-bottom:15px}.add{background:#edf5f0;color:var(--pine);border-radius:50%}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{display:flex;flex-direction:column;gap:3px;padding:6px 0 4px;border-radius:12px;font-size:16px;font-weight:600}.day span{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--sub)}.day:hover{background:var(--paper)}.day.chosen{background:var(--pine);color:white}.day.chosen span{color:#e3f5ed}.day i{width:4px;height:4px;border-radius:50%}.day i.dot{background:#e5a056}
-.line{border-top:1px solid var(--line);margin:17px 0 6px}.task{display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px}.task .desc{font-weight:500;flex:1;overflow-wrap:anywhere}.task small{font-size:12px;white-space:nowrap}.done .desc{text-decoration:line-through;color:var(--sub)}.tick{width:19px;height:19px;border-radius:6px;justify-content:center;color:white;border:1.5px solid #a8bcb5;flex:none}.tick:hover{border-color:var(--pine)}.tick.on{background:var(--pine);border-color:var(--pine);color:white}.tick .i{width:14px;stroke-width:3}.textlink{font-size:14px;font-weight:600;color:var(--pine)}.textlink .i{width:16px}.textlink:hover{text-decoration:underline}.plan .textlink{margin-top:12px}.empty{padding:25px 0;color:var(--sub)}.sec{margin:32px 0 17px}
-.courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.course{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px;gap:18px;border-radius:16px;position:relative}.course:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 8px 24px #1537390d;border-color:#a8c5ba}.course h3{font-size:17px;line-height:1.26;max-width:168px;min-height:2.52em}.course small{margin-top:auto}.badge{width:45px;height:45px;border-radius:14px;background:var(--bg);color:var(--color)}.badge .i{width:25px;height:25px}.course .row>.i{color:#738581;width:18px}.course .row{align-items:flex-start}.course .row>.i{margin-top:4px}
+.duo{display:grid;grid-template-columns:1.8fr 1fr;gap:24px}.box{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 3px 7px #0000000d}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,var(--hero2),var(--hero1));border-radius:21px;color:white;display:flex;align-items:center;padding:36px 5.3%;min-height:356px}
+#art{width:49%;position:absolute;right:1%;top:50%;transform:translateY(-50%);z-index:-1}.hero .copy{width:57%}.hero .kicker{color:var(--onhero);gap:8px}.hero h2{font:normal clamp(39px,3.75vw,56px)/1.025 var(--serif);letter-spacing:-1.5px;margin:22px 0 13px;text-wrap:balance;overflow-wrap:anywhere}.hero h2.long{font-size:clamp(30px,2.7vw,40px)}.hero .topic{color:var(--onhero);font-size:15px;margin:0 0 17px}.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--onhero)}.meta .flex{gap:6px}.meta .i{width:16px;height:16px}.primary,.secondary{padding:11px 17px;justify-content:center;border-radius:10px;font-weight:600;font-size:14px}.primary{color:white;background:var(--btn)}.primary:hover{color:white;background:var(--btn2)}.secondary{background:var(--card);border:1px solid var(--line);color:var(--pine)}.secondary:hover{background:var(--tint)}
+.plan{padding:23px 25px 18px;min-width:0}.plan>.row:first-child{margin-bottom:15px}.add{background:var(--tint);color:var(--pine);border-radius:50%}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{display:flex;flex-direction:column;gap:3px;padding:6px 0 4px;border-radius:12px;font-size:16px;font-weight:600}.day span{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--sub)}.day:hover{background:var(--paper)}.day.chosen{background:var(--btn);color:white}.day.chosen span,.day.chosen:hover{color:#fff}.day i{width:4px;height:4px;border-radius:50%}.day i.dot{background:var(--btn)}
+.line{border-top:1px solid var(--line);margin:17px 0 6px}.task{display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px}.task .desc{font-weight:500;flex:1;overflow-wrap:anywhere}.task small{font-size:12px;white-space:nowrap}.done .desc{text-decoration:line-through;color:var(--sub)}.tick{width:19px;height:19px;border-radius:6px;justify-content:center;color:white;border:1.5px solid var(--line2);flex:none}.tick:hover{border-color:var(--pine)}.tick.on{background:var(--btn);border-color:var(--pine);color:white}.tick .i{width:14px;stroke-width:3}.textlink{font-size:14px;font-weight:600;color:var(--pine)}.textlink .i{width:16px}.textlink:hover{text-decoration:underline}.plan .textlink{margin-top:12px}.empty{padding:25px 0;color:var(--sub)}.sec{margin:32px 0 17px}
+.courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.course{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px;gap:18px;border-radius:16px;position:relative}.course:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0000000d;border-color:var(--line2)}.course h3{font-size:17px;line-height:1.26;max-width:168px;min-height:2.52em}.course small{margin-top:auto}.badge{width:45px;height:45px;border-radius:14px;background:var(--bg);color:var(--color)}.badge .i{width:25px;height:25px}.course .row>.i{color:var(--sub);width:18px}.course .row{align-items:flex-start}.course .row>.i{margin-top:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.item{padding:20px;border-radius:15px;gap:16px}.item .grow,.grow{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;margin-top:3px}.links{display:flex;flex-wrap:wrap;gap:12px 22px}.links a{font-size:14px;font-weight:600;color:var(--pine)}.links .i{width:16px}.links a:hover{text-decoration:underline}footer{margin:34px 0 26px;padding:19px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;flex-wrap:wrap}
-.padded{padding:24px}.stack{display:grid;gap:12px}.filters{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.filters input{flex:1;min-width:min(100%,230px)}input,textarea,select{background:white;border:1px solid #cbd9d4;border-radius:10px;padding:11px 13px;max-width:100%}textarea{resize:vertical;min-height:150px;width:100%}label{display:grid;gap:5px;font-size:14px;font-weight:600}label>*{font-weight:400}dialog{padding:0;border:1px solid var(--line);border-radius:20px;width:min(620px,95%);max-height:88dvh;color:var(--ink);box-shadow:0 20px 100px #0b393535}dialog::backdrop{background:#0d252b70;backdrop-filter:blur(4px)}dialog>.row{padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1}dialog h2{font-size:19px}dialog .padded{display:grid;gap:16px}.danger{color:#a5372a}.alert{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#143c38;color:white;border-radius:12px;padding:13px 20px;z-index:5;box-shadow:0 3px 20px #0a35392a;width:max-content;max-width:94%}
-.reading{max-width:810px;margin:28px auto;display:grid;gap:18px}.article{font-size:17px;line-height:1.7;padding:clamp(18px,4vw,46px);overflow-wrap:anywhere}.article h2{margin:26px 0 14px}.article p{margin:10px 0}.article li{margin:10px 0}.article ol,.article ul{padding-left:24px}.article table{border-collapse:collapse;font-size:15px}.article td,.article th{padding:9px;border-bottom:1px solid var(--line)}.article aside,details{background:#edf5ef;padding:16px;border-radius:13px;margin:14px 0}summary{cursor:pointer;font-weight:650;color:var(--pine)}.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:30px}.flash p{font:normal clamp(24px,3vw,34px)/1.3 var(--serif);max-width:650px}.flash.back{background:#e9f4eb}.compact{display:flex;gap:10px;flex-wrap:wrap}.note{white-space:pre-wrap;overflow-wrap:anywhere}.doc{display:flex;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;overflow-wrap:anywhere}.doc:last-child{border:0}.doc .i{color:var(--pine)}.chip{font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;background:var(--light);color:var(--pine)}.wide{width:100%}
+.padded{padding:24px}.stack{display:grid;gap:12px}.filters{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.filters input{flex:1;min-width:min(100%,230px)}input,textarea,select{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;max-width:100%}textarea{resize:vertical;min-height:150px;width:100%}label{display:grid;gap:5px;font-size:14px;font-weight:600}label>*{font-weight:400}dialog{padding:0;border:1px solid var(--line);border-radius:20px;width:min(620px,95%);max-height:88dvh;color:var(--ink);box-shadow:0 20px 100px var(--shade)}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}dialog>.row{padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}dialog h2{font-size:19px}dialog .padded{display:grid;gap:16px}.danger{color:var(--pine)}.alert{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#3a1518;color:white;border-radius:12px;padding:13px 20px;z-index:5;box-shadow:0 3px 20px var(--shade);width:max-content;max-width:94%}
+.reading{max-width:810px;margin:28px auto;display:grid;gap:18px}.article{font-size:17px;line-height:1.7;padding:clamp(18px,4vw,46px);overflow-wrap:anywhere}.article h2{margin:26px 0 14px}.article p{margin:10px 0}.article li{margin:10px 0}.article ol,.article ul{padding-left:24px}.article table{border-collapse:collapse;font-size:15px}.article td,.article th{padding:9px;border-bottom:1px solid var(--line)}.article aside,details{background:var(--tint);padding:16px;border-radius:13px;margin:14px 0}summary{cursor:pointer;font-weight:650;color:var(--pine)}.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:30px}.flash p{font:normal clamp(24px,3vw,34px)/1.3 var(--serif);max-width:650px}.flash.back{background:var(--tint)}.compact{display:flex;gap:10px;flex-wrap:wrap}.note{white-space:pre-wrap;overflow-wrap:anywhere}.doc{display:flex;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;overflow-wrap:anywhere}.doc:last-child{border:0}.doc .i{color:var(--pine)}.chip{font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;background:var(--light);color:var(--pine)}.wide{width:100%}
 @media(max-width:1080px){.duo{grid-template-columns:1.55fr 1fr;gap:16px}.plan{padding:18px}.hero{padding:28px;min-height:330px}.meta{gap:9px}.course{padding:15px}.course h3{font-size:15px}.courses{gap:10px}nav{gap:17px}.tools{gap:9px}}
 @media(max-width:900px){.top{flex-wrap:wrap;height:auto;padding-top:14px}.logo{font-size:28px}.logo svg{width:34px}nav{order:3;width:100%;justify-content:space-between;height:51px;gap:0}nav a{font-size:14px}.duo{grid-template-columns:1fr}.hero{padding:34px;min-height:325px}#art{height:98%}.hero h2{font-size:47px}.plan{padding:20px 24px}.task{min-height:44px}.courses{grid-template-columns:repeat(3,1fr)}.course{padding:19px}.grid{grid-template-columns:1fr}.date{font-size:13px}}
-@media(max-width:590px){.wrap{width:91%}.intro{margin:21px 0 17px;gap:7px}.intro h1{font-size:33px}.date{font-size:13px}.intro .date{width:100%}nav a{flex-direction:column;gap:2px;font-size:11px;justify-content:center}nav{height:57px}.hero{padding:24px 20px;min-height:288px}.hero h2,.hero h2.long{font-size:clamp(25px,7.4vw,38px);margin:18px 0 10px;letter-spacing:-.8px}.hero .copy{width:64%}.hero .topic{font-size:12px;margin:0 0 12px}.hero .primary{padding:11px 14px;margin-top:20px}.hero .meta{gap:6px 10px;font-size:12px}#art{width:48%;right:-5%;top:44%}.plan{padding:18px}.course h3{font-size:16px}.courses{grid-template-columns:repeat(2,1fr)}.course{padding:16px;gap:12px}.sec{margin:24px 0 14px}.sec h2,h2{font-size:19px}.textlink{font-size:13px}.article{font-size:16px}.article td{font-size:13px;padding:6px 3px}.padded{padding:17px}.item{padding:14px;gap:12px}.item h3{font-size:15px}.task{gap:9px}.item .badge{width:36px;height:36px}.item .badge .i{width:21px}.smallhide{display:none}.task small{font-size:11px}.reading .row{flex-wrap:wrap}}
+@media(max-width:590px){.wrap{width:91%}.intro{margin:21px 0 17px;gap:7px}.intro h1{font-size:33px}.date{font-size:13px}.intro .date{width:100%}nav a{flex-direction:column;gap:2px;font-size:11px;justify-content:center}nav{height:57px}.hero{padding:24px 20px;min-height:288px}.hero h2,.hero h2.long{font-size:clamp(25px,7.4vw,38px);margin:18px 0 10px;letter-spacing:-.8px}.hero .copy{width:64%}.hero .topic{font-size:12px;margin:0 0 12px}.hero .meta{gap:6px 10px;font-size:12px}#art{width:48%;right:-5%;top:44%}.plan{padding:18px}.course h3{font-size:16px}.courses{grid-template-columns:repeat(2,1fr)}.course{padding:16px;gap:12px}.sec{margin:24px 0 14px}.sec h2,h2{font-size:19px}.textlink{font-size:13px}.article{font-size:16px}.article td{font-size:13px;padding:6px 3px}.padded{padding:17px}.item{padding:14px;gap:12px}.item h3{font-size:15px}.task{gap:9px}.item .badge{width:36px;height:36px}.item .badge .i{width:21px}.smallhide{display:none}.task small{font-size:11px}.reading .row{flex-wrap:wrap}}
 @media(max-width:470px){.plan>.row:first-child{flex-wrap:wrap}.duo,.grid{grid-template-columns:minmax(0,1fr)}.plan{padding:16px}.task .desc{min-width:0}.intro .secondary{padding:8px 12px}.days{gap:1px}.day{font-size:14px}.day span{font-size:10px}.flash{padding:18px}.compact{gap:6px}.compact button{padding:10px}.doc{font-size:14px;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-body{font-size:16px}.kicker,.day span{font-size:12px}.task small,small{font-size:13px}.day{font-size:16px}.tools{gap:10px}.doc>.textlink{min-height:42px}.course .row{align-items:center}.hero .primary{gap:0}.day span{letter-spacing:0}.links button{font-weight:600;color:var(--pine)}.task .desc,.doc .grow{min-width:0;overflow-wrap:anywhere}
-select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27%3E%3Cpath d=%27M4 6l5 5 5-5%27 fill=%27none%27 stroke=%27%230b6156%27 stroke-width=%272%27/%3E%3C/svg%3E") right 10px center no-repeat}
+body{font-size:16px}.kicker,.day span{font-size:12px}.task small,small{font-size:13px}.day{font-size:16px}.tools{gap:10px}.doc>.textlink{min-height:42px}.course .row{align-items:center}.day span{letter-spacing:0}.links button{font-weight:600;color:var(--pine)}.task .desc,.doc .grow{min-width:0;overflow-wrap:anywhere}
+select{appearance:none;padding-right:35px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27%3E%3Cpath d=%27M4 6l5 5 5-5%27 fill=%27none%27 stroke=%27%23c9434a%27 stroke-width=%272%27/%3E%3C/svg%3E") right 10px center no-repeat}
 @media(max-width:590px){nav a{font-size:12px}.day span{font-size:12px}.hero .topic,.hero .meta{font-size:13px}.doc{flex-wrap:wrap}.doc .grow{flex-basis:42%}.hero h2.long{font-size:24px}.course{padding:13px}.course h3{overflow-wrap:anywhere}.tools{gap:5px}}
-.qgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);align-items:start;gap:22px}.qstack,.qfields label{display:grid;gap:16px;min-width:0}.qstack .row,.qfoot,.qpromo{flex-wrap:wrap}.qstack small{display:block}.qfields,.qmodes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.qfields label{font-size:14px;font-weight:600;gap:7px}.qfields select{width:100%;min-width:0;font-weight:400}.qbox{background:#fff;border:1px solid var(--line);padding:clamp(16px,2.4vw,28px);border-radius:18px}.qmod,.qopt{display:flex;align-items:center;border:1px solid #ccd9d4;padding:15px;border-radius:13px;gap:12px;line-height:1.4}.qmod{align-items:start;flex-direction:column;gap:5px}.qactive,.qopt[aria-pressed=true],.qmod[aria-pressed=true]{background:#edf8f0;border-color:var(--pine);color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}.qopt{width:100%;text-align:left}.qopt b{display:grid;place-items:center;flex:none;background:#f1f4f1;border-radius:9px;width:32px;height:32px}.qopt[aria-pressed=true] b{background:var(--pine);color:white}.qopt:not(:disabled):hover,.qmod:hover,.qpill:hover{border-color:var(--pine)}button:disabled{cursor:default}.primary:disabled{opacity:.5}.qopt:disabled{color:var(--ink)}.qopt.qright,.qwhy{background:#e9f6ee;border-color:#4b9374;color:#135744}.qopt.qwrong{background:#fff2ef;color:#85392c;box-shadow:none;border-color:#d98b80}.qwrong[aria-pressed=true] b{background:#9b4537}.qopt .i{margin-left:auto}.qwhy{border-radius:14px;padding:17px;font-size:15px;line-height:1.55}.qwhy p{margin:7px 0}.qwhy a{font-size:14px;text-decoration:underline}.qmiss{background:#fff3e6;color:#804317}.qmeter{background:#e8eeeb;height:7px;border-radius:6px;overflow:hidden}.qmeter i{background:#167969;display:block;height:100%;border-radius:6px}.qcircle{border-radius:50%;background:conic-gradient(#147565 var(--angle),#e3eee7 0);display:grid;place-items:center;width:78px;height:78px;flex:none}.qcircle span{background:white;border-radius:50%;font:bold 23px var(--serif);width:64px;height:64px;display:grid;place-items:center;color:var(--pine)}.qpromo{margin:20px 0;padding:18px 24px;display:flex;align-items:center;gap:16px}.qpromo h3{font-size:19px}.qpromo .grow{min-width:180px}.qmore{border-top:1px solid var(--line);padding-top:16px}.qbar{display:flex;gap:8px;flex-wrap:wrap}.qpill{font-size:14px;background:white;border:1px solid var(--line);border-radius:20px;padding:9px 14px}.qpill[aria-pressed=true]{color:white;background:var(--pine)}.qcount{font-variant-numeric:tabular-nums}.qanswer{font-weight:500;font-size:clamp(18px,1.8vw,22px);line-height:1.5;letter-spacing:-.2px}.qstar .i{stroke:#995700}.qstar[aria-pressed=true] .i{fill:#f8ca66}.qdeck{max-width:815px;margin:26px auto}.qdeck h1{font-size:clamp(30px,4vw,38px)}.qdeck details{background:#fff;padding:15px 18px;border:1px solid var(--line);margin:0}.qdeck summary{font-weight:600;cursor:pointer}.qdeck details>div{margin-top:12px}.qresults{font:normal 34px var(--serif)}.qfoot{display:flex;gap:12px;align-items:center;justify-content:space-between}.qsub{font-size:14px;color:var(--sub)}.qmini{display:grid;gap:7px;width:100%}.qmini:hover strong{color:var(--pine)}.qmini .row{font-size:14px}.qmini small{font-weight:400}.qmini .qmeter{height:5px}.qmini .row strong{font-weight:600}.qsection .kicker,.qdeck .kicker{color:var(--pine)}.qsection .primary,.qdeck .primary,.qpromo .primary{margin:0}.qsummary{background:#123f3b;color:#fff}.qsummary small{color:#cae8dc}.qsummary .primary{background:#d4f4bb;color:#174439}.qsummary h2{font:normal 29px var(--serif)}.qsummary p{font-size:15px}.qsummary .textlink{color:#dbf6e5}.qnavicon{display:none}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);align-items:start;gap:22px}.qstack,.qfields label{display:grid;gap:16px;min-width:0}.qstack .row,.qfoot,.qpromo{flex-wrap:wrap}.qstack small{display:block}.qfields,.qmodes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.qfields label{font-size:14px;font-weight:600;gap:7px}.qfields select{width:100%;min-width:0;font-weight:400}.qbox{background:var(--card);border:1px solid var(--line);padding:clamp(16px,2.4vw,28px);border-radius:18px}.qmod,.qopt{display:flex;align-items:center;border:1px solid var(--line2);padding:15px;border-radius:13px;gap:12px;line-height:1.4}.qmod{align-items:start;flex-direction:column;gap:5px}.qactive,.qopt[aria-pressed=true],.qmod[aria-pressed=true]{background:var(--tint);border-color:var(--pine);color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}.qopt{width:100%;text-align:left}.qopt b{display:grid;place-items:center;flex:none;background:var(--soft);border-radius:9px;width:32px;height:32px}.qopt[aria-pressed=true] b{background:var(--btn);color:white}.qopt:not(:disabled):hover,.qmod:hover,.qpill:hover{border-color:var(--pine)}button:disabled{cursor:default}.primary:disabled{opacity:.5}.qopt:disabled{color:var(--ink)}.qopt.qright,.qwhy{background:var(--okbg);border-color:var(--okline);color:var(--okink)}.qopt.qwrong{background:var(--badbg);color:var(--badink);box-shadow:none;border-color:var(--badline)}.qwrong[aria-pressed=true] b{background:var(--bad)}.qopt .i{margin-left:auto}.qwhy{border-radius:14px;padding:17px;font-size:15px;line-height:1.55}.qwhy p{margin:7px 0}.qwhy a{font-size:14px;text-decoration:underline}.qmiss{background:var(--warnbg);color:var(--warnink)}.qmeter{background:var(--soft);height:7px;border-radius:6px;overflow:hidden}.qmeter i{background:var(--btn);display:block;height:100%;border-radius:6px}.qcircle{border-radius:50%;background:conic-gradient(var(--btn) var(--angle),var(--soft) 0);display:grid;place-items:center;width:78px;height:78px;flex:none}.qcircle span{background:var(--card);border-radius:50%;font:bold 23px var(--serif);width:64px;height:64px;display:grid;place-items:center;color:var(--pine)}.qpromo{margin:20px 0;padding:18px 24px;display:flex;align-items:center;gap:16px}.qpromo h3{font-size:19px}.qpromo .grow{min-width:180px}.qmore{border-top:1px solid var(--line);padding-top:16px}.qbar{display:flex;gap:8px;flex-wrap:wrap}.qpill{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:9px 14px}.qpill[aria-pressed=true]{color:white;background:var(--btn)}.qcount{font-variant-numeric:tabular-nums}.qanswer{font-weight:500;font-size:clamp(18px,1.8vw,22px);line-height:1.5;letter-spacing:-.2px}.qstar .i{stroke:var(--star)}.qstar[aria-pressed=true] .i{fill:var(--star)}.qdeck{max-width:815px;margin:26px auto}.qdeck h1{font-size:clamp(30px,4vw,38px)}.qdeck details{background:var(--card);padding:15px 18px;border:1px solid var(--line);margin:0}.qdeck summary{font-weight:600;cursor:pointer}.qdeck details>div{margin-top:12px}.qresults{font:normal 34px var(--serif)}.qfoot{display:flex;gap:12px;align-items:center;justify-content:space-between}.qsub{font-size:14px;color:var(--sub)}.qmini{display:grid;gap:7px;width:100%}.qmini:hover strong{color:var(--pine)}.qmini .row{font-size:14px}.qmini small{font-weight:400}.qmini .qmeter{height:5px}.qmini .row strong{font-weight:600}.qsection .kicker,.qdeck .kicker{color:var(--pine)}.qsection .primary,.qdeck .primary,.qpromo .primary{margin:0}.qsummary{background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff}.qsummary small{color:var(--onhero)}.qsummary .primary{background:#d4f4bb;color:#174439}.qsummary h2{font:normal 29px var(--serif)}.qsummary p{font-size:15px}.qsummary .textlink{color:var(--onhero)}.qnavicon{display:none}
 @media(min-width:901px){nav{gap:clamp(12px,1.65vw,29px)}}@media(min-width:901px) and (max-width:1060px){nav a{font-size:14px;gap:5px}.tools{gap:5px}.top .logo{font-size:27px}.top .logo svg{width:30px}}
 @media(max-width:835px){.qgrid{grid-template-columns:minmax(0,1fr)}.qpromo{gap:12px;padding:16px}.qpromo .qcircle{width:62px;height:62px}.qpromo .qcircle span{width:51px;height:51px;font-size:18px}}
-@media(max-width:590px){nav{gap:2px}nav a{font-size:clamp(10px,2.83vw,12px)}.qmodes,.qfields{gap:10px}.qfields{grid-template-columns:minmax(0,1fr)}.qmod{padding:12px;gap:6px}.qmod small{font-size:12px}.qpromo .primary{width:100%}.qpromo .textlink{font-size:14px}.qopt{padding:12px}.qdeck{margin:17px 0}.qstack{gap:13px}.qfoot .primary{flex-grow:1}.qpill{padding:8px 11px;font-size:13px}.qstack .secondary{padding:10px 12px}.qsummary h2{font-size:26px}.qsection .qbar{gap:6px}}.qplot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.qrail{display:flex;flex-direction:column;justify-content:end;margin:5px auto;height:67px;width:min(24px,75%);border-radius:5px 5px 0 0;overflow:hidden;background:#f0f4f1}.qplot small{font-size:12px}.qrail i,.qlegend small+small:before{background:#de9155}.qrail b,.qlegend small:first-child:before{background:#13786a}.qlegend small:before{display:inline-block;content:"";width:10px;height:10px;border-radius:3px;margin-right:6px}.qlegend{justify-content:center;gap:16px}
-.article h3{margin-top:18px}.article a{color:var(--pine);text-decoration:underline}.article .clinical{border-left:4px solid var(--pine);background:#eff6f0;padding:15px 18px;border-radius:4px 12px 12px 4px}.hero .copy{position:relative}.qdeck .qfoot{flex-wrap:wrap}.doc .grow a{overflow-wrap:anywhere}.qbox label input[type=file]{display:block;max-width:100%;margin:10px 0}.qbox{min-width:0}
-@media print{header,footer,.reading>.row,.reading>.compact,.reading>.links,.reading>.qbox,.alert{display:none!important}body{background:#fff}.reading{display:block;max-width:100%}.article{padding:0;background:none;border:none;font-size:11pt}.article h2,.article h3{break-after:avoid}.article p{break-inside:avoid}}
-.identity{display:grid;justify-items:end;gap:2px}.identity a{font-size:13px}.identity .primary{padding:9px 14px}#who[hidden],.identity:has(#who[hidden]){display:none}#syncText{font-size:11px;max-width:119px;line-height:1.2;color:var(--pine);text-align:right}.authpage{background:#fff;border-radius:20px;max-width:520px;overflow:hidden;margin:42px auto;border:1px solid var(--line)}.loginArt{padding:32px;background:linear-gradient(125deg,#103d37,#106659);color:#fff;border-radius:16px}.loginArt small{color:#cdecb5;font-weight:bold;letter-spacing:2px;font-size:11px}.loginArt h1,.loginArt h2{font:normal 35px/1.15 var(--serif);margin:20px 0 10px}.loginArt p{font-size:15px;color:#e3f3ef}.loginArt .primary{background:#daf5bf;color:#174439;margin-top:18px}.authpage .loginArt{border-radius:0}.authform{padding:28px 32px;gap:15px}.authform label{display:grid;gap:7px;font-size:14px;font-weight:600}.authform input{width:100%;min-width:0;font-size:16px;font-weight:400}.authform .textlink{justify-content:center}.formError{color:#9d3934;font-size:14px}.formError:empty{display:none}.doc .grow small{display:block}.filters:has(#libquery){display:grid;grid-template-columns:1fr auto;gap:12px}#libquery{min-width:0}.qbox .grow{min-width:0}.tools:has(#who:not([hidden])) .avatar{display:none}#liblist a{overflow-wrap:anywhere}
+@media(max-width:590px){nav{gap:2px}nav a{font-size:clamp(10px,2.83vw,12px)}.qmodes,.qfields{gap:10px}.qfields{grid-template-columns:minmax(0,1fr)}.qmod{padding:12px;gap:6px}.qmod small{font-size:12px}.qpromo .primary{width:100%}.qpromo .textlink{font-size:14px}.qopt{padding:12px}.qdeck{margin:17px 0}.qstack{gap:13px}.qfoot .primary{flex-grow:1}.qpill{padding:8px 11px;font-size:13px}.qstack .secondary{padding:10px 12px}.qsummary h2{font-size:26px}.qsection .qbar{gap:6px}}.qplot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.qrail{display:flex;flex-direction:column;justify-content:end;margin:5px auto;height:67px;width:min(24px,75%);border-radius:5px 5px 0 0;overflow:hidden;background:var(--soft)}.qplot small{font-size:12px}.qrail i,.qlegend small+small:before{background:var(--bad)}.qrail b,.qlegend small:first-child:before{background:var(--ok)}.qlegend small:before{display:inline-block;content:"";width:10px;height:10px;border-radius:3px;margin-right:6px}.qlegend{justify-content:center;gap:16px}
+.article h3{margin-top:18px}.article a{color:var(--pine);text-decoration:underline}.article .clinical{border-left:4px solid var(--pine);background:var(--tint);padding:15px 18px;border-radius:4px 12px 12px 4px}.hero .copy{position:relative}.qdeck .qfoot{flex-wrap:wrap}.doc .grow a{overflow-wrap:anywhere}.qbox label input[type=file]{display:block;max-width:100%;margin:10px 0}.qbox{min-width:0}
+@media print{header,footer,.reading>.row,.reading>.compact,.reading>.links,.reading>.qbox,.alert{display:none!important}body{background:var(--card)}.reading{display:block;max-width:100%}.article{padding:0;background:none;border:none;font-size:11pt}.article h2,.article h3{break-after:avoid}.article p{break-inside:avoid}}
+.identity{display:grid;justify-items:end;gap:2px}.identity a{font-size:13px}.identity .primary{padding:9px 14px}#who[hidden],.identity:has(#who[hidden]){display:none}#syncText{font-size:11px;max-width:119px;line-height:1.2;color:var(--pine);text-align:right}.authpage{background:var(--card);border-radius:20px;max-width:520px;overflow:hidden;margin:42px auto;border:1px solid var(--line)}.loginArt{padding:32px;background:linear-gradient(125deg,var(--hero2),var(--hero1));color:#fff;border-radius:16px}.loginArt small{color:var(--onhero);font-weight:bold;letter-spacing:2px;font-size:11px}.loginArt h1,.loginArt h2{font:normal 35px/1.15 var(--serif);margin:20px 0 10px}.loginArt p{font-size:15px;color:var(--onhero)}.loginArt .primary{background:#daf5bf;color:#174439;margin-top:18px}.authpage .loginArt{border-radius:0}.authform{padding:28px 32px;gap:15px}.authform label{display:grid;gap:7px;font-size:14px;font-weight:600}.authform input{width:100%;min-width:0;font-size:16px;font-weight:400}.authform .textlink{justify-content:center}.formError{color:var(--pine);font-size:14px}.formError:empty{display:none}.doc .grow small{display:block}.filters:has(#libquery){display:grid;grid-template-columns:1fr auto;gap:12px}#libquery{min-width:0}.qbox .grow{min-width:0}.tools:has(#who:not([hidden])) .avatar{display:none}#liblist a{overflow-wrap:anywhere}
 @media(max-width:1070px){nav{gap:10px}nav a{font-size:13px}.tools{gap:4px}}@media(max-width:900px){nav{gap:2px}.filters:has(#libquery){grid-template-columns:1fr}.authform,.loginArt{padding:22px}.authpage{margin:24px auto}}@media(max-width:590px){nav a{font-size:clamp(10px,2.83vw,12px)}.identity .primary{padding:7px 9px}.identity a{font-size:12px}.identity #syncText{font-size:10px;max-width:87px}.doc .qpill{font-size:11px;gap:5px;padding:7px 9px}.doc .qpill .i{width:16px}.filters .qbar .qpill{font-size:12px;padding:7px 9px}}
 .authform .compact>a{flex:1;text-align:center}.authform input{font-size:16px}.qbox h3,.qbox p,.doc h3,dialog h3,dialog p{overflow-wrap:anywhere}#cardForm textarea{min-height:105px}/* Atlas · área de estudo */
-:root{--ink:#122b3d;--sub:#586d7c;--pine:#007564;--line:#e0e8ec;--paper:#f4f7f9;--light:#e0f5ed;--serif:"Segoe UI",Arial,sans-serif}
+
 body{font-size:15px} [hidden]{display:none!important}
 .wrap{width:min(1190px,93%)}.top{height:68px}.logo,.loginArt h1,h1,.intro h1{font-family:var(--serif);font-weight:720}.intro h1{font-size:clamp(26px,2.2vw,33px);letter-spacing:-1px}.intro{margin:26px 0 21px}.logo{font-size:26px;letter-spacing:-1px}.logo svg{width:34px;height:34px}
-h2{font-size:19px}h3{font-size:16px}small{line-height:1.45}.qbox,.box{border-radius:16px;box-shadow:0 2px 5px #16394904}.qbox{padding:22px}.stack{align-content:start;min-width:0}.row{min-width:0}.qdeck{max-width:895px}.authpage{max-width:510px}.loginArt h1{font-size:30px}.qwhy,.qopt{font-size:16px}.qopt{border-radius:12px}.qfields{grid-template-columns:repeat(2,minmax(0,1fr))}.qsection{padding-top:2px}.qfields select{max-width:100%}
+h2{font-size:19px}h3{font-size:16px}small{line-height:1.45}.qbox,.box{border-radius:16px;box-shadow:0 2px 5px #0000000d}.qbox{padding:22px}.stack{align-content:start;min-width:0}.row{min-width:0}.qdeck{max-width:895px}.authpage{max-width:510px}.loginArt h1{font-size:30px}.qwhy,.qopt{font-size:16px}.qopt{border-radius:12px}.qfields{grid-template-columns:repeat(2,minmax(0,1fr))}.qsection{padding-top:2px}.qfields select{max-width:100%}
 header nav a{padding:11px 14px;gap:12px;border:0;font-size:14px;line-height:1.4;border-radius:10px;flex-direction:row;justify-content:flex-start;white-space:nowrap}
-header nav a.active,header nav a:hover{background:#ddf5ed;color:#006d5a}
-.navLabel{display:block;margin:21px 14px 7px;color:#758693;font-size:10px;font-weight:700;letter-spacing:1.4px}
+header nav a.active,header nav a:hover{background:var(--tint);color:var(--pine)}
+.navLabel{display:block;margin:21px 14px 7px;color:var(--sub);font-size:10px;font-weight:700;letter-spacing:1.4px}
 header .row.top:before{content:'Residência médica';font-size:14px;color:var(--sub);font-weight:600}
 @media screen and (min-width:1001px){
  body{padding-left:226px}
- header nav{position:fixed;inset:0 auto 0 0;width:226px;height:100dvh;overflow-y:auto;background:white;padding:74px 15px 25px;border-right:1px solid var(--line);z-index:6;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:start}
+ header nav{position:fixed;inset:0 auto 0 0;width:226px;height:100dvh;overflow-y:auto;background:var(--card);padding:74px 15px 25px;border-right:1px solid var(--line);z-index:6;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:start}
  header .logo{position:fixed;left:27px;top:20px;z-index:7}
  .top{justify-content:space-between}.tools{margin-left:auto}
 }
@@ -59,91 +59,93 @@ header .row.top:before{content:'Residência médica';font-size:14px;color:var(--
  header nav a{padding:8px 11px;font-size:13px;gap:6px;flex:none}
 }
 .statsRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:21px}
-.statTile,.deckTile,.baction{border-radius:15px;background:white;border:1px solid var(--line);padding:18px;gap:14px;min-width:0}
-.statTile:hover,.deckTile:hover,.baction:hover,.topicRow:hover{border-color:#8dcbbc;background:#f4fdf9}
+.statTile,.deckTile,.baction{border-radius:15px;background:var(--card);border:1px solid var(--line);padding:18px;gap:14px;min-width:0}
+.statTile:hover,.deckTile:hover,.baction:hover,.topicRow:hover{border-color:var(--line2);background:var(--tint)}
 .statTile strong,.statTile small,.topicRow small,.baction small{display:block}.statTile strong{font-size:24px;line-height:1.25;letter-spacing:-.75px;margin-top:3px}
 .bmark{display:grid;place-items:center;border-radius:13px;width:45px;height:45px;flex:none}.bmark .i{width:23px;height:23px}
 .mint{background:#ddf6ee;color:#007b65}.rose{background:#ffede6;color:#c35327}.blue{background:#e4f0ff;color:#2561b2}.violet{background:#efebff;color:#7051bd}
 .bgrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(283px,1fr);gap:20px}.bgrid>.stack{gap:20px}.brainHome .qbox{gap:10px}.brainHome aside .qmore{border:0;padding:0;margin-top:6px}.brainHome .qplot{gap:9px}.brainHome .qrail{border-radius:6px}
-.brainHero{background:radial-gradient(ellipse at 91% 45%,#117d76,transparent 60%),linear-gradient(113deg,#0b303e,#00554f);color:white;position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:center;min-height:274px;isolation:isolate}
+.brainHero{background:radial-gradient(ellipse at 91% 45%,#c02a33,transparent 62%),linear-gradient(113deg,var(--hero2),var(--hero1));color:white;position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:center;min-height:274px;isolation:isolate}
 .neural{position:absolute;width:39%;max-height:96%;top:50%;right:1%;transform:translateY(-50%);z-index:-1}
-.brainCopy{padding:30px;width:72%}.btitle{color:var(--pine);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.brainHero .btitle{color:#acf2d8;letter-spacing:.3px}.brainHero .btitle .i{width:23px;height:23px}
-.brainHero h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-1.05px;line-height:1.12;margin:17px 0 10px}.brainHero p{color:#dbf2ef;max-width:93%;font-size:15px}.brainHero .compact{margin-top:24px;align-items:center;gap:18px}.brainHero .primary{background:#c1f6a8;color:#103d30}.brainHero .primary:hover{background:white}.bhLink,.bhLink:hover{color:white;font-size:14px;font-weight:600}.bhLink:hover{text-decoration:underline}
-.topicRow{width:100%;display:flex;gap:12px;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.topicRow>svg{color:var(--pine)}.topicRow .badge{width:41px;height:41px}.bscore{font-size:12px;font-weight:600;background:#f0f4f8;color:#455d72;border-radius:20px;padding:5px 10px}.topicRow small{margin-top:3px}
-.btools{padding:16px;background:#f2f8f6;border-radius:15px}.bchoices{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.baction{font-size:14px;text-align:left;padding:15px;gap:10px}.baction .i{color:var(--pine)}.baction .i:last-child{margin-left:auto}.baction small{margin-top:4px;font-size:12px}
-.deckStrip{display:flex;gap:12px;overflow-x:auto;padding-bottom:15px;margin-bottom:5px}.deckTile{display:grid;gap:6px;min-width:195px;max-width:245px;overflow-wrap:anywhere}.deckTile .i{color:var(--pine)}.deckTile[aria-pressed=true]{border-color:var(--pine);background:#e5f6ef;box-shadow:inset 0 0 0 1px var(--pine)}
-.bcontext{background:#f0f6f6;padding:14px 17px;border-radius:12px;display:grid;gap:6px;overflow-wrap:anywhere}.bcontext p,#reviewNote p{font-size:14px}.bcontext summary,article summary{cursor:pointer;color:var(--pine);font-weight:600}
-#studio .qbar{margin:15px 0}dialog:has(#studio){width:min(740px,96%)}.candidate{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:10px}.candidate:has(input[type=checkbox]:not(:checked)){background:#f3f6f7}
+.brainCopy{padding:30px;width:72%}.btitle{color:var(--pine);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.brainHero .btitle{color:var(--onhero);letter-spacing:.3px}.brainHero .btitle .i{width:23px;height:23px}
+.brainHero h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-1.05px;line-height:1.12;margin:17px 0 10px}.brainHero p{color:var(--onhero);max-width:93%;font-size:15px}.brainHero .compact{margin-top:24px;align-items:center;gap:18px}.brainHero .primary{background:#c1f6a8;color:#103d30}.brainHero .primary:hover{background:var(--card)}.bhLink,.bhLink:hover{color:white;font-size:14px;font-weight:600}.bhLink:hover{text-decoration:underline}
+.topicRow{width:100%;display:flex;gap:12px;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.topicRow>svg{color:var(--pine)}.topicRow .badge{width:41px;height:41px}.bscore{font-size:12px;font-weight:600;background:var(--soft);color:var(--sub);border-radius:20px;padding:5px 10px}.topicRow small{margin-top:3px}
+.btools{padding:16px;background:var(--tint);border-radius:15px}.bchoices{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.baction{font-size:14px;text-align:left;padding:15px;gap:10px}.baction .i{color:var(--pine)}.baction .i:last-child{margin-left:auto}.baction small{margin-top:4px;font-size:12px}
+.deckStrip{display:flex;gap:12px;overflow-x:auto;padding-bottom:15px;margin-bottom:5px}.deckTile{display:grid;gap:6px;min-width:195px;max-width:245px;overflow-wrap:anywhere}.deckTile .i{color:var(--pine)}.deckTile[aria-pressed=true]{border-color:var(--pine);background:var(--tint);box-shadow:inset 0 0 0 1px var(--pine)}
+.bcontext{background:var(--soft);padding:14px 17px;border-radius:12px;display:grid;gap:6px;overflow-wrap:anywhere}.bcontext p,#reviewNote p{font-size:14px}.bcontext summary,article summary{cursor:pointer;color:var(--pine);font-weight:600}
+#studio .qbar{margin:15px 0}dialog:has(#studio){width:min(740px,96%)}.candidate{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:10px}.candidate:has(input[type=checkbox]:not(:checked)){background:var(--soft)}
 #studio label:not(.flex),#reviewNote label,.pickDeck label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
 #studio textarea,#studio select,#reviewNote textarea,#reviewNote select,.pickDeck select{font-size:15px;font-weight:400;width:100%;min-width:0}
-#studio textarea{min-height:75px;height:82px;resize:vertical}#studio input[type=checkbox]{width:18px;height:18px;accent-color:var(--pine)}#studio label.flex{font-weight:600;display:flex;width:auto;align-items:center}.saveCards{padding:15px;border-radius:12px;background:#edf8f5}.saveCards select{max-width:100%}.saveCards button{width:100%}
+#studio textarea{min-height:75px;height:82px;resize:vertical}#studio input[type=checkbox]{width:18px;height:18px;accent-color:var(--pine)}#studio label.flex{font-weight:600;display:flex;width:auto;align-items:center}.saveCards{padding:15px;border-radius:12px;background:var(--tint)}.saveCards select{max-width:100%}.saveCards button{width:100%}
 #app .qstack,#app .qstack>*{min-width:0;overflow-wrap:anywhere}#app .qstack:not(.authpage){grid-template-columns:minmax(0,1fr)}#app .bgrid .stack{grid-template-columns:minmax(0,1fr)}dialog{overscroll-behavior:contain}dialog textarea{max-width:100%}
 @media(max-width:1240px){.statTile{padding:13px;gap:9px}.bmark{width:38px;height:38px}.statTile small{font-size:12px}.brainCopy{padding:23px}.brainHero .compact{gap:11px}.bgrid{gap:15px}.qbox{padding:18px}}
 @media(max-width:845px){.bgrid{grid-template-columns:1fr}.bgrid>aside.stack{grid-template-columns:1fr 1fr!important}.statsRow{grid-template-columns:1fr 1fr;gap:10px}.bchoices{grid-template-columns:1fr}}
 @media(max-width:590px){.wrap{width:92%}.intro{margin:19px 0 15px}.intro h1{font-size:26px}.intro .date{font-size:12px}.statsRow{margin-bottom:14px}.statTile{padding:10px;gap:8px}.statTile strong{font-size:20px}.statTile small{font-size:11px}.bmark{width:32px;height:34px;border-radius:9px}.bmark .i{width:18px;height:18px}.brainCopy{padding:21px;width:100%}.brainHero h2,.brainHero p{max-width:68%}.brainHero{min-height:228px}.brainHero .compact{margin-top:18px;gap:14px}.brainHero .primary{padding:11px 13px}.neural{right:-3%;top:38%;width:38%}.brainHero p{font-size:14px}.bgrid>aside.stack{grid-template-columns:1fr!important}.bgrid>.stack{gap:14px}.qbox,.btools,dialog .padded{padding:14px}.qfields{grid-template-columns:minmax(0,1fr)}.topicRow{gap:7px}.topicRow .badge{width:34px;height:34px}.baction{padding:11px}.candidate{padding:11px}.qbox h2{font-size:18px}#studio .qpill{padding:7px 9px;font-size:12px}header nav a{flex-direction:column;padding:7px 10px;font-size:12px}header .tools{gap:4px}.loginArt h1{font-size:27px}.brainHero .bhLink{font-size:13px}.deckTile{min-width:167px}}
 
-#studio .bcontext{padding:10px 14px;gap:4px}#studio .bcontext details{margin:0;padding:0;background:none;border:none}#studio .bcontext summary{font-size:13px;margin:0;padding:3px 0}#studio .qbar{margin:12px 0}#studio #hint{font-size:13px}#studio .candidate{padding:12px 16px;gap:6px}#studio .candidate .flex{font-size:13px}#studio .textlink{font-size:13px}.brief{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.brief p{margin:4px 0 0;color:#3d5960}.draftFields{display:grid;gap:10px}#genForm{gap:10px}.saveCards{gap:9px}#studio .candidate:has(input[type=checkbox]:not(:checked)) .brief{opacity:.62}
+#studio .bcontext{padding:10px 14px;gap:4px}#studio .bcontext details{margin:0;padding:0;background:none;border:none}#studio .bcontext summary{font-size:13px;margin:0;padding:3px 0}#studio .qbar{margin:12px 0}#studio #hint{font-size:13px}#studio .candidate{padding:12px 16px;gap:6px}#studio .candidate .flex{font-size:13px}#studio .textlink{font-size:13px}.brief{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.brief p{margin:4px 0 0;color:var(--sub)}.draftFields{display:grid;gap:10px}#genForm{gap:10px}.saveCards{gap:9px}#studio .candidate:has(input[type=checkbox]:not(:checked)) .brief{opacity:.62}
 @media screen and (min-width:640px){.saveCards{grid-template-columns:1fr auto;align-items:end}.saveCards .flex,.saveCards .formError{grid-column:1/-1}#saveDraft{grid-column:2}.saveCards .formError:not(:empty){grid-row:1}.saveCards #globalDeck{min-width:0}}
 @media screen and (max-height:745px) and (min-width:1001px){header nav{padding-top:62px;gap:2px}header nav a{padding-block:9px}.navLabel{margin-top:14px}.logo{top:14px!important}}
 
+/* Temas do Atlas: escuro com vermelho (padrão) e claro off-white com vermelho */
+:root,html[data-theme=light]{color-scheme:light;--ink:#241c1a;--sub:#6b5e59;--pine:#b0202a;--btn:#b8232d;--btn2:#951a23;--onbtn:#fff;--line:#e5ddd0;--line2:#d3c6b6;--paper:#f7f3ea;--card:#fffdf8;--soft:#f1ebdf;--light:#f8e5e1;--tint:#f9eae5;--hero1:#8f1a22;--hero2:#4b1014;--onhero:#ffe3de;--ok:#13786a;--okbg:#e7f4ec;--okline:#4b9374;--okink:#135744;--bad:#c2410c;--badbg:#fdeee8;--badline:#d98b80;--badink:#85302a;--warnbg:#fdf1dd;--warnink:#7c4a12;--star:#a86400;--shade:#2b0f0f1f}
+html[data-theme=dark]{color-scheme:dark;--ink:#f3eeec;--sub:#b3a7a4;--pine:#ff6b6e;--btn:#cf2a33;--btn2:#e23a43;--onbtn:#fff;--line:#312a2b;--line2:#4b4042;--paper:#0f0d0e;--card:#191617;--soft:#262122;--light:#331a1c;--tint:#2a1719;--hero1:#8a1820;--hero2:#2a0c0f;--onhero:#ffd9d4;--ok:#37a077;--okbg:#12291e;--okline:#3c8a65;--okink:#a6e6c4;--bad:#e0763f;--badbg:#33181a;--badline:#8f3f42;--badink:#ffb9b3;--warnbg:#2f2412;--warnink:#f3c98a;--star:#f0b429;--shade:#0009}
+html{background:var(--paper)}
+input,textarea,select{color:var(--ink)}input::placeholder,textarea::placeholder{color:var(--sub);opacity:.8}
+input[type=checkbox]{accent-color:var(--btn)}
+dialog{background:var(--card)}
+html[data-theme=dark] .badge{background:color-mix(in srgb,var(--color) 26%,var(--card));color:color-mix(in srgb,var(--color) 45%,white)}
+.mint{background:var(--okbg);color:var(--okink)}.rose{background:var(--light);color:var(--pine)}
+html[data-theme=dark] .blue{background:#17243a;color:#9cc3ff}html[data-theme=dark] .violet{background:#251d3b;color:#c4b2ff}
+.qstar .i{stroke:var(--star)}.qstar[aria-pressed=true] .i{fill:var(--star)}
+.primary,.primary:hover,.qpill[aria-pressed=true]{color:var(--onbtn)}
+.brainHero .primary,.qsummary .primary,.loginArt .primary{background:#fff;color:#8f1a22}.brainHero .primary:hover,.qsummary .primary:hover,.loginArt .primary:hover{background:#ffe9e5;color:#8f1a22}
+.brainHero h2,.loginArt h1,.loginArt h2,.qsummary h2{color:#fff}
+.qwrong[aria-pressed=true] b{background:#a52a31;color:#fff}.qright b{background:var(--ok);color:#fff}
+/* provas */
+.qfig{display:flex;flex-wrap:wrap;gap:10px}.qfig a{display:block;max-width:100%;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}.qfig img{display:block;max-width:100%;max-height:440px;object-fit:contain}
+.qopt .qfig img{max-height:210px}.qtext{white-space:pre-line}
+.qlib{border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:grid;gap:9px;background:var(--card)}.qlib blockquote{margin:0;border-left:3px solid var(--btn);padding:2px 0 2px 13px;font-size:15px;line-height:1.55}.qlib .btitle{margin:0}
+.qlib cite{font-style:normal;font-size:13px;color:var(--sub)}
+.prova{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.prova .qmeter{margin-top:8px;max-width:420px}
+@media(max-width:650px){.prova{grid-template-columns:minmax(0,1fr)}}
+.setbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+/* revisão em tela cheia */
+body.focus{padding:0!important;overflow:hidden}body.focus header,body.focus footer{display:none!important}
+body.focus main{width:100%;max-width:none;margin:0}
+.rv{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--paper)}
+.rvTop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;min-height:60px}.rvTop>div{display:flex;align-items:center;gap:8px;min-width:0}.rvTop .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.rvTop .icon{width:42px;height:42px}.rvTop .icon:disabled{opacity:.35}
+.rvCount{display:flex;gap:12px;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}.rvCount b{padding:2px 3px;border-bottom:3px solid transparent}.rvCount b.on{border-color:currentColor}.rvCount .n{color:#2f6fc4}.rvCount .l{color:var(--pine)}.rvCount .r{color:var(--ok)}html[data-theme=dark] .rvCount .n{color:#8dbbff}
+.rvBar{height:4px;background:var(--soft)}.rvBar i{display:block;height:100%;background:var(--btn);transition:width .2s}
+.rvCard{overflow-y:auto;overscroll-behavior:contain;margin:18px 22px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,56px);display:flex;flex-direction:column}
+.rvCard>div{width:100%;max-width:1080px;margin:auto;text-align:center;font-size:clamp(20px,2.1vw,30px);line-height:1.45;overflow-wrap:anywhere}
+.rvCard .face{white-space:pre-line}.rvCard .face.long{font-size:clamp(17px,1.45vw,21px);text-align:left;line-height:1.6}.rvCard hr{border:0;border-top:1px solid var(--line2);margin:clamp(18px,3vh,34px) 0}.rvCard .qfig{justify-content:center;margin-top:18px}
+.rvCard small{display:block;margin-bottom:16px;font-size:13px}
+.rvAns{padding:16px 22px max(18px,env(safe-area-inset-bottom));display:grid;gap:12px}.rvAns.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rvAns button{min-height:70px;border-radius:14px;justify-content:center;text-align:center;font-weight:650;font-size:17px}.rvAns .g{display:grid;gap:1px;border:1px solid var(--g);background:color-mix(in srgb,var(--g) 13%,var(--card));color:var(--ink);align-content:center}.rvAns .g:hover{background:color-mix(in srgb,var(--g) 26%,var(--card));color:var(--ink)}.rvAns .g small{font-size:13px;color:var(--sub);font-weight:500}.rvAns .g kbd{font:inherit;color:var(--g);margin-right:6px}
+.g1{--g:#d8343d}.g2{--g:#d98324}.g3{--g:#2f9d6c}.g4{--g:#3d7fd6}
+html[data-theme=light] .g1{--g:#b8232d}html[data-theme=light] .g2{--g:#a85d0b}html[data-theme=light] .g3{--g:#1d7a50}html[data-theme=light] .g4{--g:#2b62ad}
+.rvEnd{max-width:640px;margin:auto;display:grid;gap:18px;text-align:center}.rvEnd .compact{justify-content:center}.rvEnd .statsRow{margin:0}
+@media(max-width:590px){.rvTop{padding:8px 10px;gap:6px}.rvTop>div{gap:3px}.rvCount{gap:8px;font-size:15px}.rvCard{margin:10px 10px 0;border-radius:16px;padding:18px}.rvAns{padding:10px 10px max(12px,env(safe-area-inset-bottom));gap:7px}.rvAns button{font-size:15px;padding:6px 2px;min-height:64px}.rvAns .g small{font-size:12px}}
+@media print{html{background:#fff}}
+
+/* Atlas Brain */
+.genLoad{display:grid;gap:10px;padding:6px 0}.genLoad i{height:58px;border-radius:14px;background:linear-gradient(90deg,var(--soft),var(--tint),var(--soft));background-size:200% 100%;animation:genl 1.3s linear infinite}.genLoad.one i{height:10px;width:min(240px,50vw)}
+@keyframes genl{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.genLoad i{animation:none}}
+.brief b{display:block;font-size:17px;line-height:1.4}.brief p{margin:7px 0 0;color:var(--sub);white-space:pre-line}
+.chat{display:grid;gap:14px}.chatLog{display:flex;flex-direction:column;gap:12px;min-height:38vh;max-height:60vh;overflow-y:auto}
+.msg{max-width:min(720px,92%);padding:13px 16px;border-radius:16px;background:var(--soft);white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}.msg.me{align-self:flex-end;background:var(--btn);color:var(--onbtn)}.msg.bad{background:var(--badbg);color:var(--badink)}
+.chatStart{margin:auto;text-align:center;display:grid;gap:14px;max-width:560px}.chatStart .compact{justify-content:center;flex-wrap:wrap}
+.askBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.askBar textarea{min-height:56px;resize:vertical}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:590px){.askBar{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6156"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#d6f7bc"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#0b6156" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
-<div class="flex tools"><button class="icon" data-act="share" aria-label="Compartilhar página" title="Compartilhar página"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></svg></button><button class="icon" data-act="search" aria-label="Buscar no portal" title="Buscar (/)"></button><button data-act="profile" class="avatar" aria-label="Preferências e backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button><div class="identity"><a href="#entrar" id="who" class="primary">Entrar</a><span id="syncText" role="status"></span></div></div></div></header>
+<header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#c9262d"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#fff"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#c9262d" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
+<div class="flex tools"><button class="icon" data-act="share" aria-label="Compartilhar página" title="Compartilhar página"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4m-6.8 7 6.8 4"/></svg></button><button class="icon" data-act="theme" type="button"></button><button class="icon" data-act="search" aria-label="Buscar no portal" title="Buscar (/)"></button><button data-act="profile" class="avatar" aria-label="Preferências e backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button><div class="identity"><a href="#entrar" id="who" class="primary">Entrar</a><span id="syncText" role="status"></span></div></div></div></header>
 <main id="app" class="wrap"></main>
 <div class="wrap"><footer class="row"><span>Atlas · Estudos de Medicina</span><div class="links"><button data-act="profile">Meus dados</button><a href="https://portal.unisalesiano.com.br/salaEstudo/alunos/" target="_blank" rel="noopener noreferrer">Portal do aluno</a><button data-act="share">Compartilhar</button></div></footer></div>
 <dialog id="modal"></dialog><div class="alert" role="status" hidden></div>
-<template id="artwork"><svg id="art" viewBox="0 0 400 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="paper" x2="0.3" y2="1"><stop stop-color="#ffe3af"/><stop offset=".5" stop-color="#fff4d5"/><stop offset="1" stop-color="#e8c38f"/></linearGradient>
- <linearGradient id="spine" x2="0" y2="1"><stop stop-color="#5eafa0"/><stop offset=".35" stop-color="#2f9285"/><stop offset="1" stop-color="#11585b"/></linearGradient>
- <linearGradient id="cover" x2=".7" y2="1"><stop stop-color="#cdeacc"/><stop offset="1" stop-color="#67bfac"/></linearGradient>
- <linearGradient id="metal"><stop stop-color="#78989e"/><stop offset=".4" stop-color="#fdf3d6"/><stop offset=".8" stop-color="#99bfc1"/><stop offset="1" stop-color="#527679"/></linearGradient>
- <g id="book" stroke="#103e40" stroke-width="2" stroke-linejoin="round">
- <path fill="currentColor" d="M37 124L185 68 357 123Q363 125 356 130L211 195Q205 198 200 196L37 134Q28 131 37 124"/>
- <path fill="url(#paper)" d="M202 153L350 92Q342 108 350 125L204 189L195 181Z"/>
- <path d="M211 164L340 109M211 180L302 140M241 155L347 110M267 158L348 121" stroke="#b59569" stroke-width="1" opacity=".68"/>
- <path fill="url(#spine)" d="M38 89Q22 97 30 124Q32 132 42 135L207 196Q193 177 208 156Z"/>
- <path d="M38 98L190 157M39 127L190 182" stroke="#f5cc89" stroke-width="1.3" opacity=".82"/>
- <path d="M62 106Q56 121 63 137M68 109Q62 123 69 139M166 146Q160 159 166 176M172 148Q166 161 172 178" stroke="#f7d898" stroke-width="3" fill="none"/>
- <path fill="currentColor" d="M35 90L178 39Q184 37 190 39L356 86Q364 89 355 94L207 159Q202 161 195 158L35 98Q29 95 35 90Z"/>
- <path d="M48 93L203 151L346 90" fill="none" stroke="#ffe9b8" stroke-width="1.4" opacity=".82"/>
- </g>
- <path id="tube" d="M152 115C153 141 204 160 203 213C202 317 353 325 354 224C355 169 277 172 276 142" fill="none"/>
- <path id="ears" d="M122 58C95 37 67 62 77 84C86 106 131 132 153 125C182 116 205 79 199 49C196 33 174 24 154 40" fill="none"/>
- <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#ffe6aa"/>
-</defs>
-<g fill="none" stroke="#b2ddc8" opacity=".28">
-<circle cx="211" cy="173" r="147" stroke-dasharray="3 6"/><circle cx="211" cy="173" r="132"/>
-<ellipse cx="210" cy="180" rx="196" ry="82" transform="rotate(-32 210 180)"/>
-</g>
-
-
-<ellipse cx="199" cy="280" rx="155" ry="22" opacity=".2" fill="#041d25"/>
-<use href="#book" color="#449885" transform="translate(8 105) rotate(-4 190 103)"/>
-<use href="#book" color="#efae59" transform="translate(-7 63) rotate(4 190 103)"/>
-<path d="M273 203L304 189L306 233L291 229L275 247Z" stroke="#713927" stroke-width="1.5" fill="#e78351"/>
-<use href="#book" color="url(#cover)" transform="translate(3 21)"/>
-<path fill="url(#cover)" d="M46 114L185 62L353 111L205 175Z"/>
-<path stroke="#437e71" stroke-width="1.5" fill="none" d="M65 114L186 69L330 112L205 166Z"/>
-<path fill="#ffefc6" d="M198 101L211 96L223 100L235 95L250 100L236 106L250 110L237 116L222 111L208 117L194 111L207 106Z"/>
-<g stroke-linecap="round" stroke-linejoin="round">
-<use href="#tube" stroke="#052e37" stroke-width="15"/>
-<use href="#tube" stroke="#285860" stroke-width="9" transform="translate(-1 -2)"/>
-<use href="#tube" stroke="#7bb7ae" stroke-width="2" transform="translate(-2 -4)"/>
-<use href="#ears" stroke="#103e40" stroke-width="11"/><use href="#ears" stroke="url(#metal)" stroke-width="7"/>
-<path d="M100 108Q146 147 178 104" stroke="#082f39" stroke-width="15" fill="none"/>
-<path d="M100 106Q146 144 178 102" stroke="#467876" stroke-width="5" fill="none"/>
-<path d="M112 51L124 60M164 33L153 41" stroke="#102e32" stroke-width="15"/>
-<path d="M112 48L124 57M164 30L153 38" stroke="#508280" stroke-width="4"/>
-<path d="M287 157L278 145" stroke="#f3dba5" stroke-width="15"/>
-</g>
-<g transform="translate(273 138) rotate(-18) scale(1 .82)" stroke="#133a3f" stroke-width="2">
-<circle r="33" cy="7" fill="url(#metal)"/><circle r="33" fill="url(#metal)"/>
-<circle r="28" fill="#f8eacb"/><circle r="24" fill="#426d6e"/>
-<circle r="18" fill="#699b95"/><circle r="10" fill="url(#metal)"/>
-</g></svg></template>
 <script id="catalog" type="application/json">{"courses":[{"code":"UC11","id":"UC11","name":"Gastroenterologia","files":["Pancreatite aguda"]},{"code":"UC12","id":"UC12","name":"Hematologia","files":["Hemograma","Hemostasia"]},{"code":"UC10","id":"UC10","name":"Endocrinologia","files":["Pâncreas endócrino"]},{"code":"PNE","id":"PNE","name":"Pneumologia","files":["Tuberculose"]}],"lessons":[{"name":"Pancreatite aguda","course":"UC11","key":"clinica-2026-12-30","date":"2026-12-30","body":"\u003cp>\u003cstrong>Objetivo\u003c/strong> · Distinguir a confirmação do diagnóstico, a investigação da causa e a classificação da gravidade.\u003c/p>\u003ch2>5 min · Caso clínico\u003c/h2>\u003cdiv class=\"clinical\">\u003cp>Uma mulher de 47 anos procura a emergência por dor epigástrica intensa e contínua há oito horas, com irradiação para o dorso e vômitos. A lipase é de 820 U/L, com limite superior de 100 U/L. Ela já teve cólicas após refeições gordurosas. Ainda não há exame de imagem.\u003c/p>\u003cstrong>O que já está demonstrado? Que pergunta a ultrassonografia ainda pode responder?\u003c/strong>\u003c/div>\u003ch2>15 min · Raciocínio clínico\u003c/h2>\u003ch3>Diagnóstico\u003c/h3>\u003cp>A classificação de Atlanta exige pelo menos dois de três elementos. Dor compatível, lipase ou amilase ≥ 3 vezes o limite superior e imagem característica. Aqui, a dor é típica e a lipase vale 8,2 vezes o limite. A imagem pode esclarecer a causa, mas não é obrigatória para confirmar este caso. \u003csmall>[1]\u003c/small>\u003c/p>\u003ch3>Fisiologia exócrina\u003c/h3>\u003cp>Quimo ácido no duodeno estimula a liberação de secretina. Os ductos pancreáticos respondem com secreção rica em bicarbonato. Gorduras e produtos da digestão proteica estimulam a colecistocinina (CCK), que favorece a secreção de enzimas pelos ácinos. \u003csmall>[2]\u003c/small>\u003c/p>\u003ch3>Fisiopatologia\u003c/h3>\u003cp>Em condições normais, a enteropeptidase ativa o tripsinogênio no duodeno. Na pancreatite, a ativação prematura de enzimas dentro do pâncreas pode amplificar a lesão acinar e a resposta inflamatória. Esse é um dos mecanismos envolvidos. \u003csmall>[3]\u003c/small>\u003c/p>\u003ch3>Investigação da causa\u003c/h3>\u003cp>As cólicas anteriores levantam a hipótese biliar. A ultrassonografia abdominal procura cálculos. A tomografia é reservada, em geral, para dúvida diagnóstica ou ausência de melhora após 48 a 72 horas. A intensidade da elevação da lipase não classifica a gravidade. \u003csmall>[4]\u003c/small>\u003c/p>\u003ch3>Gravidade\u003c/h3>\u003cp>Na classificação de Atlanta, falência orgânica persistente por mais de 48 horas define a forma grave. Falência transitória ou complicação local ou sistêmica sem falência persistente caracteriza a forma moderadamente grave. A forma leve não apresenta esses achados. \u003csmall>[5]\u003c/small>\u003c/p>\u003ch2>10 min · Aplicação\u003c/h2>\u003cp>Resolva as cinco questões desta revisão. Marque as dúvidas para rever amanhã.\u003c/p>\u003ch3>Referências\u003c/h3>\u003col>\u003cli>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.aafp.org/afp/2022/0700/acute-pancreatitis\">AAFP · Acute Pancreatitis, 2022\u003c/a>\u003c/li>\u003cli>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124086/\">NCBI · The Pancreas, fisiologia exócrina\u003c/a>\u003c/li>\u003cli>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/pancreatite/pancreatite-aguda\">Manual MSD · Pancreatite aguda, fisiopatologia\u003c/a>\u003c/li>\u003cli>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf\">ACG · Diretriz de pancreatite aguda, 2024\u003c/a>\u003c/li>\u003cli>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://pubmed.ncbi.nlm.nih.gov/23100216/\">Banks et al. · Atlanta revisada, Gut, 2013\u003c/a>\u003c/li>\u003c/ol>","ids":["clinica-2026-12-30-1","clinica-2026-12-30-2","clinica-2026-12-30-3","clinica-2026-12-30-4","clinica-2026-12-30-5"],"cards":[["Quantos critérios de Atlanta confirmam pancreatite aguda?","Pelo menos dois de três. Dor típica, elevação enzimática compatível ou imagem característica. · AAFP · Acute Pancreatitis, 2022"],["Quimo ácido no duodeno estimula qual resposta pancreática?","A secretina estimula os ductos a secretar bicarbonato. · NCBI · The Pancreas, fisiologia exócrina"],["Por que secretar tripsinogênio em vez de tripsina?","O precursor inativo limita a proteólise no pâncreas até a ativação no duodeno. · Manual MSD · Pancreatite aguda, fisiopatologia"],["Qual exame inicial pesquisa uma origem biliar?","Ultrassonografia transabdominal para investigar cálculos. · ACG · Diretriz de pancreatite aguda, 2024"],["Qual achado define a forma grave segundo Atlanta?","Falência orgânica persistente por mais de 48 horas. · Banks et al. · Atlanta revisada, Gut, 2013"]],"sources":[]}],"questions":[["clinica-2026-12-30-1",0,"Pancreatite aguda",8,"Um homem de 36 anos apresenta dor epigástrica persistente irradiada para as costas e vômitos. A lipase sérica é 640 U/L e o limite superior é 80 U/L. Ainda não há imagem. Qual é a interpretação mais adequada?","Falta dosar amilase para completar dois critérios.","A dor típica e a lipase oito vezes acima do limite sustentam o diagnóstico.","É indispensável visualizar edema pancreático na tomografia.","A lipase já classifica o episódio como grave.","B","A dor e a lipase preenchem dois critérios de Atlanta. Amilase e lipase pertencem ao mesmo critério. A imagem pode investigar a causa e a magnitude da lipase não define falência orgânica."],["clinica-2026-12-30-2",0,"Pancreatite aguda",9,"Após uma refeição, o quimo ácido alcança o duodeno. Um paciente tem secreção ductal de bicarbonato reduzida, apesar da liberação preservada de enzimas pelos ácinos. Qual eixo fisiológico está comprometido?","Gastrina e secreção ácida pelas células parietais.","CCK e contração da vesícula biliar.","Secretina e secreção alcalina pelos ductos pancreáticos.","Insulina e captação de glicose no músculo.","C","A pista é a falta de neutralização do ácido com secreção enzimática preservada. A secretina estimula a secreção ductal de bicarbonato. A CCK atua especialmente sobre a vesícula e a secreção enzimática acinar."],["clinica-2026-12-30-3",0,"Pancreatite aguda",10,"Uma paciente com pancreatite de provável origem biliar pergunta por que enzimas digestivas podem lesar a própria glândula. Qual evento contribui diretamente para essa lesão?","Ativação prematura de tripsinogênio no compartimento acinar.","Ativação do tripsinogênio pela enteropeptidase no duodeno.","Aumento da secreção de bicarbonato após acidificação duodenal.","Liberação de proteases como precursores inativos.","A","Ativar proteases antes de chegarem ao intestino pode desencadear uma cascata enzimática e inflamatória. A ativação no duodeno é fisiológica e a secreção de precursores inativos ajuda a proteger a glândula."],["clinica-2026-12-30-4",0,"Pancreatite aguda",11,"Uma mulher de 59 anos apresenta pancreatite aguda já confirmada e história de cólicas no hipocôndrio direito. Está estável, sem sinais de colangite. Qual exame inicial investiga melhor a hipótese de cálculos na vesícula?","Tomografia contrastada de rotina para confirmar o diagnóstico.","Dosagem seriada de lipase até a normalização.","Colangiopancreatografia retrógrada endoscópica de rotina.","Ultrassonografia abdominal transabdominal.","D","O objetivo é identificar uma possível causa biliar. A ultrassonografia é a investigação inicial. A lipase não localiza cálculos e a CPRE é invasiva. A tomografia não é um requisito de rotina quando o diagnóstico já está claro."],["clinica-2026-12-30-5",0,"Pancreatite aguda",12,"Dois pacientes têm pancreatite aguda. O primeiro evolui com uma coleção líquida peripancreática e sem falência orgânica. O segundo apresenta falência respiratória documentada por 60 horas consecutivas. Como classificá-los, respectivamente, segundo Atlanta?","Leve e moderadamente grave.","Moderadamente grave e grave.","Grave e grave.","Moderadamente grave e leve.","B","A coleção é uma complicação local que afasta a forma leve, mas não basta para definir a forma grave. No segundo paciente, a falência respiratória persiste além de 48 horas, preenchendo o critério de gravidade."],["ie1",3,"Tuberculose","5","Em uma visita domiciliar, uma família pergunta como ocorre a transmissão da tuberculose pulmonar ativa sem tratamento. Qual é a via principal?","Contato com talheres","Ingestão de água","Contato com lençóis","Inalação de aerossóis contendo bacilos","D","Os bacilos podem permanecer suspensos no ar após fala, tosse ou espirro. Separar objetos de uso diário não atua sobre essa via de transmissão."],["ie2",3,"Tuberculose","5","Uma equipe compara mudanças em uma sala de espera. Qual delas reduz diretamente a concentração de aerossóis potencialmente infecciosos no ambiente?","Aumentar a renovação do ar com ventilação adequada.","Trocar as cadeiras de tecido por plástico.","Separar os copos usados pelos pacientes.","Reforçar a limpeza das maçanetas como única medida.","A","A renovação do ar dilui os aerossóis. Limpar superfícies pode ter outras finalidades, mas não substitui a ventilação nem as demais medidas de controle da tuberculose."],["ie5",3,"Tuberculose","5","Ao explicar a investigação de contatos, qual cenário corresponde à exposição respiratória mais relevante para tuberculose?","Compartilhar por horas um quarto mal ventilado com uma pessoa com tuberculose pulmonar transmissível.","Tocar em uma maçaneta usada no dia anterior.","Lavar separadamente a roupa de uma pessoa tratada.","Passar por um copo usado sobre uma mesa.","A","Tempo de convivência e pouca ventilação favorecem a exposição aos aerossóis. O risco não decorre simplesmente de tocar objetos. A avaliação de contatos cabe à equipe de saúde."],["en4",2,"Pâncreas endócrino","6","Após uma refeição rica em carboidratos, qual combinação de célula pancreática e hormônio favorece a redução da glicemia?","Alfa e insulina","Beta e glucagon","Beta e insulina","Acinar e glucagon","C","Células beta das ilhotas liberam insulina, que favorece captação de glicose em tecidos sensíveis e armazenamento de nutrientes. Células acinares têm função exócrina."],["en5",2,"Pâncreas endócrino","6","Quando a glicemia cai durante o jejum, qual resposta pancreática favorece a produção hepática de glicose?","Liberação de insulina pelas células alfa","Liberação de glucagon pelas células alfa","Produção de amilase pelas ilhotas","Secreção de glucagon pelas células beta","B","O glucagon das células alfa favorece glicogenólise e gliconeogênese hepáticas. A insulina das células beta favorece o armazenamento de glicose."],["he1",1,"Hemograma","2","Uma amostra de sangue anticoagulado é centrifugada. Qual parâmetro corresponde à fração do volume sanguíneo ocupada pelas hemácias?","Hematócrito","Hemoglobina corpuscular média","Contagem de plaquetas","Concentração plasmática de proteínas","A","O hematócrito é a proporção do volume de eritrócitos no sangue. Ele não equivale à concentração de hemoglobina nem à contagem absoluta das células."],["he2",1,"Hemograma","2","Qual componente das hemácias liga reversivelmente a maior parte do oxigênio transportado no sangue?","Fibrinogênio","Albumina","Trombina","Hemoglobina","D","A hemoglobina contém grupos heme com ferro capazes de ligar oxigênio. Uma pequena parcela do oxigênio permanece dissolvida no plasma."],["he3",1,"Hemograma","2","Em uma revisão de hematopoiese, qual hormônio produzido principalmente pelos rins estimula a produção de hemácias em resposta à baixa disponibilidade de oxigênio?","Trombopoietina","Eritropoietina","Insulina","Glucagon","B","A eritropoietina estimula precursores eritroides da medula óssea. A trombopoietina atua na linhagem que produz plaquetas."],["he4",1,"Hemostasia","7","Após lesão de um pequeno vaso, quais elementos aderem à região lesionada e se agregam para formar o tampão primário?","Hemácias","Linfócitos","Plaquetas","Eosinófilos","C","As plaquetas participam da adesão, ativação e agregação. A formação de fibrina pela coagulação ajuda a estabilizar esse tampão."],["he5",1,"Hemostasia","7","Na etapa final da coagulação, qual transformação é catalisada pela trombina?","Hemoglobina em heme","Fibrina em fibrinogênio","Plaquetas em megacariócitos","Fibrinogênio em fibrina","D","A trombina cliva o fibrinogênio solúvel e permite a formação de fibrina. A rede de fibrina reforça o tampão plaquetário."]],"refs":[["OpenStax","https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"],["OpenStax","https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"],["OpenStax","https://openstax.org/books/anatomy-and-physiology-2e/pages/18-chapter-review"],["OpenStax","https://openstax.org/books/introductory-statistics-2e/pages/2-key-terms"],["Ministério da Saúde","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue"],["Ministério da Saúde","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tuberculose"],["OpenStax","https://openstax.org/books/anatomy-and-physiology/pages/17-9-the-endocrine-pancreas"],["OpenStax","https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis"],["AAFP · Acute Pancreatitis, 2022","https://www.aafp.org/afp/2022/0700/acute-pancreatitis"],["NCBI · The Pancreas, fisiologia exócrina","https://pmc.ncbi.nlm.nih.gov/articles/PMC7124086/"],["Manual MSD · Pancreatite aguda, fisiopatologia","https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/pancreatite/pancreatite-aguda"],["ACG · Diretriz de pancreatite aguda, 2024","https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"],["Banks et al. · Atlanta revisada, Gut, 2013","https://pubmed.ncbi.nlm.nih.gov/23100216/"]]}</script>
 <!--
 ISC License
@@ -196,6 +198,8 @@ const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
 const {courses:C,lessons:L}=JSON.parse($('#catalog').textContent)
 const icons={"Star":"<path d='M12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3Z'/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Microscope":"<path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>","Dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","Droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>"}
 icons.Brain='<path d="M12 5a3 3 0 0 0-6-1 4 4 0 0 0-3 6 5 5 0 0 0 1 8 4 4 0 0 0 8 0V5a3 3 0 0 1 6-1 4 4 0 0 1 3 6 5 5 0 0 1-1 8 4 4 0 0 1-8 0M6 4q0 4 3 4m9-4q0 4-3 4M4 18q0-4 4-4m12 4q0-4-4-4"/>'
+icons.Sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+icons.Moon='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/>'
 icons.Pulse='<path d="M3 3v18h18M6 14l4-6 4 5 6-8"/>'
 const icon=(n)=>'<svg aria-hidden="true" class="i" viewBox="0 0 24 24">'+icons[n]+'</svg>'
 const e=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
@@ -206,7 +210,7 @@ const noon=d=>new Date(d+'T12:00:00Z'), shift=(d,k)=>dayOf(new Date(+noon(d)+864
 const fmt=(d,opt={day:'2-digit',month:'short'})=>noon(d).toLocaleDateString('pt-BR',{...opt,timeZone:'America/Sao_Paulo'}).replaceAll('.','')
 const fullDate=d=>{const s=fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)}
 const route=()=>location.hash.slice(1).split('/'),go=r=>location.hash=r
-const menu=[["inicio","Início","LayoutGrid"],["questoes","Banco de questões","FileText"],["questoes/erros","Caderno de erros","NotebookPen"],["meus-cartoes","Flashcards","Layers"],["desempenho","Desempenho","Pulse"],["agenda","Agenda","CalendarDays"],["revisoes","Revisões","RotateCcw"],["leituras","Biblioteca","BookOpen"],["disciplinas","Disciplinas","LayoutGrid"],["notas","Minhas notas","NotebookPen"]]
+const menu=[["inicio","Início","LayoutGrid"],["questoes","Banco de questões","FileText"],["questoes/erros","Caderno de erros","NotebookPen"],["meus-cartoes","Flashcards","Layers"],["perguntar","Perguntar","Brain"],["desempenho","Desempenho","Pulse"],["agenda","Agenda","CalendarDays"],["revisoes","Revisões","RotateCcw"],["leituras","Biblioteca","BookOpen"],["disciplinas","Disciplinas","LayoutGrid"],["notas","Minhas notas","NotebookPen"]]
 const key='atlas.medicina.v1'
 let state={checks:{},tasks:[],notes:[],mastered:{}},tmp,warning=false
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warning=true}
@@ -298,41 +302,12 @@ async function manage(op,id,btn){
 // Atlas Brain • perguntas, notas e baralhos pessoais
 const ownCards=()=>state.cards||[], deckList=()=>state.decks||[], records=()=>state.mistakes||[]
 const findRecord=id=>records().find(x=>x.id===id)
-const numberQ=q=>'Q'+String(Q.indexOf(q)+1).padStart(2,'0')
+const numberQ=q=>q.exam?q.exam.nome+' · Q'+q.n:'Q'+String(q.i+1).padStart(2,'0')
 const qTitle=q=>numberQ(q)+' · '+q.topic
 const topicOf=c=>qby(c.qid)?.topic||c.source||'Geral'
 const uniq=xs=>[...new Set(xs.filter(Boolean))]
 const myQuestions=()=>Q.filter(q=>findRecord(q.id)||weak(latest(q.id)))
 const causeList=['Conceito','Distração','Interpretação','Dúvida entre alternativas','Revisar depois']
-const keyPoints={
- 'clinica-2026-12-30-1':['Dor típica e lipase 8 vezes o limite. É preciso imagem para confirmar pancreatite?','Não. Dor típica e lipase pelo menos 3 vezes o limite já preenchem dois critérios.','Amilase e lipase elevadas contam como dois critérios?','Não. As duas enzimas representam um único critério laboratorial.','A magnitude da lipase define gravidade?','Não. Procure complicações e avalie a duração de eventual falência orgânica.'],
- 'clinica-2026-12-30-2':['Que estímulo duodenal provoca liberação de secretina?','A chegada de quimo ácido.','Como o pâncreas neutraliza o quimo ácido?','A secretina estimula os ductos a secretar bicarbonato.','Como distinguir a resposta ductal da acinar?','Os ductos fornecem secreção alcalina. Os ácinos liberam enzimas digestivas, sob estímulo da CCK.'],
- 'clinica-2026-12-30-3':['Como a ativação do tripsinogênio pode lesar o pâncreas?','Sua ativação precoce dentro do ácino pode iniciar uma cascata de proteases e inflamação.','Em que local o tripsinogênio costuma ser ativado?','No duodeno.','Como a secreção de zimogênios protege a glândula?','As proteases são liberadas como precursores inativos, o que limita a digestão do próprio tecido.'],
- 'clinica-2026-12-30-4':['Qual exame inicial pesquisa causa biliar na pancreatite?','Ultrassonografia abdominal transabdominal.','Por que a lipase não esclarece a etiologia biliar?','A elevação apoia o diagnóstico, mas não mostra cálculos.','Toda pancreatite com diagnóstico claro exige tomografia imediata?','Não. A investigação inicial deve considerar a causa e a evolução clínica.'],
- 'clinica-2026-12-30-5':['Qual a duração da falência orgânica que caracteriza pancreatite grave?','Mais de 48 horas.','Coleção local sem falência orgânica persistente indica qual categoria de Atlanta?','Moderadamente grave.','O que separa a forma moderadamente grave da grave?','Na grave existe falência orgânica persistente. Complicação local isolada ou falência transitória caracteriza a moderadamente grave.'],
- ie1:['Qual a via de transmissão da tuberculose pulmonar contagiosa?','A inalação de aerossóis com bacilos.','O que pode suspender bacilos no ar?','Fala, tosse ou espirro de uma pessoa com tuberculose respiratória transmissível.','Por que separar talheres não controla a transmissão?','O risco decorre do ar compartilhado, não do contato com utensílios.'],
- ie2:['Que medida ambiental diminui a exposição à tuberculose em sala de espera?','Renovar o ar por ventilação adequada.','Como a ventilação reduz a exposição aos bacilos?','A renovação do ar dilui os aerossóis.','Higienizar superfícies substitui a ventilação?','Não. Limpar superfícies não retira os aerossóis suspensos.'],
- ie5:['Que aspecto do ambiente aumenta a exposição à tuberculose?','A pouca renovação do ar.','Como a duração do contato influencia a exposição?','Convivência prolongada aumenta o tempo de inalação de ar potencialmente contaminado.','O que avaliar ao investigar um contato domiciliar?','O tempo e a proximidade da convivência, a ventilação e a possibilidade de transmissão pelo caso de origem.'],
- en4:['Que células pancreáticas liberam insulina?','As células beta das ilhotas.','Como a insulina favorece a redução da glicemia após comer?','Favorece a captação de glicose nos tecidos sensíveis e o armazenamento de nutrientes.','Por que as células acinares não são a fonte de insulina?','São células exócrinas que produzem enzimas digestivas.'],
- en5:['Que hormônio pancreático ajuda a sustentar a glicemia no jejum?','Glucagon, secretado pelas células alfa.','Quais vias hepáticas o glucagon estimula?','Glicogenólise e gliconeogênese.','Como diferenciar a ação de glucagon e insulina no jejum?','O glucagon aumenta a oferta hepática de glicose. A insulina favorece seu uso e armazenamento.'],
- he1:['O que mede o hematócrito?','A fração do volume sanguíneo ocupada por hemácias.','Hematócrito e contagem de hemácias são equivalentes?','Não. Um expressa uma fração de volume e o outro, número de células por volume.','Hematócrito e hemoglobina medem a mesma coisa?','Não. A hemoglobina é informada como concentração da proteína no sangue.'],
- he2:['Qual proteína transporta a maior parte do oxigênio no sangue?','A hemoglobina das hemácias.','Em que parte da hemoglobina ocorre a ligação do oxigênio?','No ferro do grupo heme, de modo reversível.','Todo o oxigênio sanguíneo está ligado à hemoglobina?','Não. Uma pequena parte está dissolvida no plasma.'],
- he3:['Qual hormônio estimula a produção de hemácias?','Eritropoietina.','Sobre quais células age a eritropoietina?','Precursores eritroides na medula óssea.','Qual é a diferença entre eritropoietina e trombopoietina?','A primeira estimula a linhagem eritroide. A segunda estimula a produção de plaquetas.'],
- he4:['Quais elementos formam o tampão hemostático primário?','Plaquetas.','Quais são as três etapas principais da resposta plaquetária?','Adesão, ativação e agregação.','O que estabiliza o tampão plaquetário?','A rede de fibrina produzida pela coagulação.'],
- he5:['Que enzima converte fibrinogênio em fibrina?','Trombina.','Qual é o substrato solúvel da trombina na formação da fibrina?','Fibrinogênio.','Qual é o papel da fibrina no coágulo?','Forma uma rede que reforça o tampão plaquetário.']
-}
-function suggest(q,a){
- const p=keyPoints[q.id],answer=q.opts[q.right]
- if(p)return [0,2,4].map(i=>({front:p[i],back:p[i+1]}))
- const explanation=q.why.trim().split(/(?<=[.!?])\s+(?=[A-ZÁ-Ú])/)
- const clue=explanation[0]
- const words=clue.match(/[\p{L}\d]+/gu)||[]
- const term=words.filter(w=>w.length>4).sort((a,b)=>b.length-a.length)[0]
- const missedOption=a&&!right(a)?q.opts[a.pick]:''
- return [{front:q.text,back:answer+'\n'+clue},
- {front:term?q.topic+' · Complete a explicação\n'+clue.replace(term,'[…]'):'Qual é o fundamento desta resposta?\n'+answer,back:clue},
- {front:q.topic+' · '+(missedOption?'Que detalhe afasta a alternativa “'+missedOption+'”?':'Que justificativa sustenta a resposta “'+answer+'”?')+'\n'+q.text,back:answer+'\n'+q.why}]
-}
 function deckField(id='',prefix=''){
  return qfilter(prefix+'deck','Deck',[['','Geral'],...deckList().map(d=>[d.id,d.name]),['new','+ Criar novo deck']],id)+'<label hidden>Novo deck<input maxlength="80" id="'+prefix+'name" placeholder="Nome do deck"></label>'
 }
@@ -364,12 +339,12 @@ function brainActions(q,a){
  const note=findRecord(q.id),n=ownCards().filter(c=>c.qid===q.id).length
  return '<div class="btools"><div class="btitle">'+icon('Brain')+' Atlas Brain</div><div class="bchoices">'+
  act('errorEntry',icon('NotebookPen')+'<span><b>'+(note?'Ver anotação':'Adicionar ao caderno de erros')+'</b><small>'+e(note?.cause||'Registre o que confundiu você')+'</small></span>'+icon('ChevronRight'),'baction',q.id)+
- act('generate',icon('Layers')+'<span><b>Gerar flashcards</b><small>'+(n?n+' já salvos · ':'')+'3 sugestões editáveis</small></span>'+icon('ChevronRight'),'baction',q.id)+'</div></div>'
+ act('generate',icon('Layers')+'<span><b>Gerar flashcards</b><small>'+(n?n+' já salvos · ':'')+'Escritos na hora, de 3 em 3</small></span>'+icon('ChevronRight'),'baction',q.id)+act('askAbout',icon('Brain')+'<span><b>Perguntar</b><small>Tire dúvidas sobre esta questão</small></span>'+icon('ChevronRight'),'baction',q.id)+'</div></div>'
 }
 function errorEditor(q){
  const a=latest(q.id),prev=findRecord(q.id)
- show('Caderno de erros','<form id="reviewNote" class="stack"><div class="bcontext"><b>'+e(qTitle(q))+'</b><p>'+e(q.text)+'</p><small>'+e(C[q.ci].name)+'</small></div>'+
- (a?'<p>Sua resposta · '+e(q.opts[a.pick])+'</p>':'')+'<strong>Gabarito · '+e(q.opts[q.right])+'</strong><p>'+e(q.why)+'</p>'+
+ show('Caderno de erros','<form id="reviewNote" class="stack"><div class="bcontext"><b>'+e(qTitle(q))+'</b><p>'+e(q.text)+'</p><small>'+e(S[q.ci].name)+'</small></div>'+
+ (a?'<p>Sua resposta · '+e(optText(q,a.pick))+'</p>':'')+'<strong>Gabarito · '+e(answerOf(q))+'</strong><p>'+e(q.why)+'</p>'+
  qfilter('reason','O que aconteceu?',causeList.map(c=>[c,c]),prev?.cause||(a?.doubt?causeList[3]:causeList[0]))+
  '<label>O que quero lembrar<textarea id="lessonNote" maxlength="3500" placeholder="Qual pista deixei passar? Como vou diferenciar na próxima vez?">'+e(prev?.body||'')+'</textarea></label><button class="primary">Salvar no caderno</button></form>')
  $('#reviewNote').onsubmit=ev=>{
@@ -386,88 +361,7 @@ function refreshBrain(q){
   if(target)target.outerHTML=brainActions(q,latest(q.id))
  }else render()
 }
-function generator(q){
- const stored=()=>ownCards().filter(c=>c.qid===q.id),answer=latest(q.id),rows=suggest(q,answer)
- show('Criar flashcards','<div id="studio"><div class="bcontext"><strong>'+e(qTitle(q))+'</strong><details><summary>Ver questão e correção</summary><p>'+e(q.text)+'</p><b>'+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></div><div class="qbar" id="modes"></div><form class="stack" id="genForm"></form><div class="stack" hidden id="existing"></div></div>')
- const f=$('#genForm'),existing=$('#existing')
- let mode=0
- const prior=stored()
- f.innerHTML='<p class="qsub" id="hint">Confira cada sugestão antes de salvar. Edite a frente e o verso ou desmarque o que não quiser.</p>'+rows.concat({front:'',back:''}).map((row,i)=>{
-  const has=prior.some(c=>c.slot===i||c.front===row.front)
-  return '<fieldset class="candidate"><div class="qfoot"><label class="flex"><input type="checkbox" '+(has?'':'checked')+'> '+(i===3?'Manual':'Cartão '+(i+1)+(has?' · já salvo':''))+'</label>'+(i<3?'<div class="compact">'+(i===2&&answer&&!right(answer)?'<button type="button" class="textlink focusError">Usar meu erro</button>':'')+'<button class="textlink editSuggestion" aria-expanded="false" type="button">Editar</button></div>':'')+'</div><div class="brief" hidden></div><div class="draftFields"><label>Frente<textarea maxlength="1600">'+e(row.front)+'</textarea></label><label>Verso<textarea maxlength="4000">'+e(row.back)+'</textarea></label></div><div class="ownDeck" hidden>'+deckField('','c'+i)+'</div></fieldset>'
- }).join('')+'<div class="saveCards stack"><label class="flex" id="sameLabel"><input type="checkbox" checked id="oneDeck"> Usar o mesmo deck</label><div id="globalDeck">'+deckField('', 'main')+'</div><span role="alert" class="formError" id="cardError"></span><button class="primary" id="saveDraft">Salvar cartões</button></div>'
- const fields=[...f.querySelectorAll('fieldset')],all=$('#oneDeck')
- wireDeck('main');fields.forEach((el,i)=>wireDeck('c'+i))
- fields.slice(0,3).forEach((field,i)=>{
-  const brief=field.querySelector('.brief'),editor=field.querySelector('.draftFields'),button=field.querySelector('.editSuggestion'),special=field.querySelector('.focusError')
-  const [front,back]=field.querySelectorAll('textarea')
-  function setEdit(edit){
-   editor.hidden=!edit;brief.hidden=edit
-   button.setAttribute('aria-expanded',String(edit));button.textContent=edit?'Concluir edição':'Editar'
-   brief.innerHTML='<b>'+e(front.value)+'</b><p>'+e(back.value)+'</p>'
-   if(edit)front.focus()
-  }
-  button.onclick=()=>setEdit(editor.hidden)
-  if(special){
-   let old
-   special.onclick=()=>{
-    if(!old){
-     old=[front.value,back.value]
-     front.value='Qual foi a pista que faltou?\\n'+q.text+'\\nMinha escolha incorreta foi “'+q.opts[answer.pick]+'”.'
-     back.value='Resposta correta · '+q.opts[q.right]+'\\n'+q.why
-     special.textContent='Restaurar sugestão'
-    }else{[front.value,back.value]=old;old=null;special.textContent='Usar meu erro'}
-    field.querySelector('input').checked=true;setEdit(false);update()
-   }
-  }
-  setEdit(false)
- })
- const chosen=()=>fields.filter(el=>!el.hidden&&el.querySelector('input').checked)
- function update(){
-  for(const [i,field] of fields.entries()){
-   field.hidden=(i===3)!==(mode===1)
-   const single=!all.checked&&mode===0
-   field.querySelector('.ownDeck').hidden=!single
-   field.disabled=field.hidden
-   field.querySelector('.ownDeck input').required=single&&field.querySelector('input').checked&&field.querySelector('select').value==='new'
-  }
-  $('#sameLabel').hidden=mode!==0
-  $('#globalDeck').hidden=!all.checked&&mode===0
-  $('#mainname').required=!$('#globalDeck').hidden&&$('#maindeck').value==='new'
-  const n=chosen().length
-  $('#saveDraft').textContent=n?'Salvar '+n+(n===1?' cartão':' cartões'):'Selecione os cartões'
-  $('#saveDraft').disabled=!n
- }
- function draw(){
-  $('#modes').innerHTML=['Atlas Brain','Manual','Já criados · '+stored().length].map((name,i)=>'<button type="button" class="qpill" aria-pressed="'+(mode===i)+'">'+name+'</button>').join('')
-  ;[...$('#modes').children].forEach((el,i)=>el.onclick=()=>{mode=i;draw()})
-  f.hidden=mode===2;existing.hidden=mode!==2;$('#hint').hidden=mode!==0
-  existing.innerHTML=stored().map(c=>'<div class="bcontext"><small>'+e(deckName(c.deck))+'</small><b>'+e(c.front)+'</b><p>'+e(c.back)+'</p>'+act('editCard','Editar','textlink',c.id)+'</div>').join('')||empty('Nenhum cartão salvo para esta questão.')
-  update()
- }
- draw();f.onchange=update
- f.onsubmit=ev=>{
-  ev.preventDefault()
-  const batch=[],err=$('#cardError')
-  for(const field of chosen()){
-   const [front,back]=[...field.querySelectorAll('textarea')].map(t=>t.value.trim())
-   if(!front||!back){if(field.querySelector('.draftFields').hidden)field.querySelector('.editSuggestion').click();err.textContent='Preencha a frente e o verso.';return}
-   const i=fields.indexOf(field)
-   const prefix=all.checked||mode===1?'main':'c'+i
-   if($('#'+prefix+'deck').value==='new'&&!$('#'+prefix+'name').value.trim()){err.textContent='Dê um nome ao deck.';return}
-   batch.push({front,back,prefix,slot:mode===1?null:i})
-  }
-  const add=[]
-  for(const {prefix,...x} of batch){
-   const deck=resolveDeck(prefix)
-   if([...stored(),...add].some(c=>c.front===x.front&&c.back===x.back&&(c.deck||'')===deck))continue
-   add.push({...x,id:crypto.randomUUID(),source:q.topic,qid:q.id,deck,level:0,due:today})
-  }
-  if(!add.length){err.textContent='Estes cartões já estão salvos no deck.';return}
-  ;(state.cards??=[]).unshift(...add);save();refreshBrain(q);toast(add.length===1?'Flashcard salvo.':add.length+' flashcards salvos.')
- }
-}
-let filterCards={deck:'',topic:'',question:''},reviewQueue=[],notesFilter={topic:'',status:''}
+let filterCards={deck:'',topic:'',question:''},notesFilter={topic:'',status:''}
 function filteredCards(){
  const {deck,topic,question}=filterCards
  return ownCards().filter(c=>(!deck||(c.deck||'general')===deck)&&(!topic||topicOf(c)===topic)&&(!question||question===c.qid))
@@ -475,25 +369,26 @@ function filteredCards(){
 const dueCards=()=>ownCards().filter(c=>c.due<=today)
 function personalCards(){
  const cards=ownCards(),list=filteredCards(),due=list.filter(c=>c.due<=today)
- const names=uniq(cards.map(topicOf)),qs=Q.filter(q=>cards.some(c=>c.qid===q.id))
+ const names=uniq(cards.map(topicOf)),qs=uniq(cards.map(c=>c.qid)).map(qby).filter(Boolean)
  return intro('Flashcards','<div class="compact">'+act('newDeck',icon('Plus')+'Criar deck','secondary')+act('createCard','Novo flashcard','primary')+'</div>')+
  '<div class="deckStrip">'+[['','Todos os decks'],['general','Geral'],...deckList().map(d=>[d.id,d.name])].map(([id,name])=>{
  const pool=cards.filter(c=>!id||(c.deck||'general')===id)
  return qtoggle('openDeck',id,icon('Layers')+'<b>'+e(name)+'</b><small>'+pool.length+' cartões · '+pool.filter(c=>c.due<=today).length+' para hoje</small>',filterCards.deck===id,'deckTile')
- }).join('')+'</div><div class="qbox qstack"><div class="qfields">'+qfilter('cardTopic','Conteúdo',[['','Todos os conteúdos'],...names.map(t=>[t,t])],filterCards.topic)+qfilter('cardQuestion','Questão de origem',[['','Todas as questões'],...qs.map(q=>[q.id,qTitle(q)])],filterCards.question)+'</div><div class="qfoot"><h2>'+due.length+' para revisar hoje</h2><div class="compact">'+(due.length?act('practice','Revisar agora','primary'):'')+(list.length?act('allCards','Revisar seleção','secondary'):'')+'</div></div><p class="qsub">Acertos voltam em 1, 7 e 30 dias. Se errar, o cartão continua na fila de hoje.</p></div>'+section('Meus cartões · '+list.length,link('revisoes','Baralhos das aulas'))+
- '<div class="stack">'+(list.map(c=>'<div class="qbox qstack"><small>'+e(deckName(c.deck))+' · '+e(topicOf(c))+' · '+fmt(c.due)+'</small><h3>'+e(c.front)+'</h3><div class="compact">'+act('practice','Responder','primary',c.id)+act('editCard','Editar','secondary',c.id)+(qby(c.qid)?act('origin','Ver '+numberQ(qby(c.qid)),'textlink',c.qid):'')+'</div></div>').join('')||empty('Nenhum cartão nesta seleção. Crie um aqui ou a partir de uma correção.')+link('questoes','Ir ao banco de questões'))+'</div>'
+ }).join('')+'</div><div class="qbox qstack"><div class="qfields">'+qfilter('cardTopic','Conteúdo',[['','Todos os conteúdos'],...names.map(t=>[t,t])],filterCards.topic)+qfilter('cardQuestion','Questão de origem',[['','Todas as questões'],...qs.map(q=>[q.id,qTitle(q)])],filterCards.question)+'</div><div class="qfoot"><h2>'+due.length+' para revisar hoje</h2><div class="compact">'+(due.length?act('practice','Revisar agora '+icon('ChevronRight'),'primary'):'')+(list.length?act('allCards','Revisar seleção','secondary'):'')+'</div></div><p class="qsub">A cada resposta (1 errei, 2 difícil, 3 bom, 4 fácil) o Atlas calcula quando o cartão volta.</p></div>'+section('Meus cartões · '+list.length,link('revisoes','Baralhos das aulas'))+
+ '<div class="stack">'+(list.map(c=>'<div class="qbox qstack"><small>'+e(deckName(c.deck))+' · '+e(topicOf(c))+' · '+fmt(c.due)+'</small><h3 class="qtext">'+e(c.front.length>260?c.front.slice(0,260)+'…':c.front)+'</h3><div class="compact">'+act('practice','Responder','primary',c.id)+act('editCard','Editar','secondary',c.id)+(qby(c.qid)?act('origin','Ver '+numberQ(qby(c.qid)),'textlink',c.qid):'')+'</div></div>').join('')||empty('Nenhum cartão nesta seleção. Crie um aqui ou a partir de uma correção.')+link('questoes','Ir ao banco de questões'))+'</div>'
 }
 function reviewPanel(q){
  if(modal.open)modal.close()
- show('Questão de origem','<div class="stack"><small>'+e(qTitle(q))+'</small><p>'+e(q.text)+'</p><strong>'+e(q.opts[q.right])+'</strong><p>'+e(q.why)+'</p>'+act('qOne','Refazer questão','primary',q.id)+'</div>')
+ show('Questão de origem','<div class="stack"><small>'+e(qTitle(q))+'</small><p class="qtext">'+tx(q)+'</p>'+figures(q.fig)+q.opts.map((_,i)=>'<div>'+'ABCDE'[i]+') '+ox(q,i)+figures(q.ofig?.[i])+'</div>').join('')+'<details><summary>Ver resposta</summary><strong>'+letters(q)+'. '+e(answerOf(q))+'</strong><p>'+e(q.why)+'</p></details>'+act('qOne','Resolver esta questão','primary',q.id)+'</div>')
 }
 function notebook(){
  const groups=myQuestions(),{topic,status}=notesFilter
  const list=groups.filter(q=>(!topic||q.topic===topic)&&(!status|| (status==='pending'?weak(latest(q.id)):status==='written'?findRecord(q.id):!weak(latest(q.id)))))
+ const shown=list.slice(0,60)
  return '<div class="qbox qstack"><div class="qfoot"><h2>Caderno de erros</h2>'+(list.length?act('tryNotebook','Refazer seleção','primary'):'')+'</div><p class="qsub">Erros e dúvidas entram automaticamente. Suas anotações continuam aqui depois de acertar.</p><div class="qfields">'+qfilter('notebookTopic','Tema',[['','Todos os temas'],...uniq(groups.map(q=>q.topic)).map(t=>[t,t])],topic)+qfilter('notebookStatus','Situação',[['','Todas'],['pending','Pendentes'],['written','Com anotação'],['solved','Acertos seguros']],status)+'</div>'+
- (list.map(q=>{
+ (list.length>60?'<p class="qsub">Mostrando 60 de '+list.length+'. Use os filtros para ver as outras.</p>':'')+(shown.map(q=>{
  const a=latest(q.id),rec=findRecord(q.id),pick=rec?.pick??a?.pick,related=ownCards().filter(c=>c.qid===q.id).length
- return '<article class="qmore qstack" data-notebook="'+e(q.id)+'"><div class="qfoot"><b>'+e(qTitle(q))+'</b><span class="chip">'+(weak(a)?'Pendente':'Acerto seguro')+'</span></div><p>'+e(q.text)+'</p>'+(rec?'<div class="bcontext"><b>'+e(rec.cause)+' · '+fmt(rec.date)+'</b><p style="white-space:pre-wrap">'+e(rec.body)+'</p></div>':'')+'<div class="compact">'+act('qOne','Refazer','secondary',q.id)+act('errorEntry',rec?'Editar nota':'Anotar erro','textlink',q.id)+act('generate','Gerar flashcards','textlink',q.id)+(related?act('studyRelated','Revisar cartões · '+related,'textlink',q.id):'')+'</div><details><summary>Ver correção</summary><p>Resposta registrada · '+e(q.opts[pick]||'—')+'</p><b>Gabarito · '+e(q.opts[q.right])+'</b><p>'+e(q.why)+'</p></details></article>'
+ return '<article class="qmore qstack" data-notebook="'+e(q.id)+'"><div class="qfoot"><b>'+e(qTitle(q))+'</b><span class="chip">'+(weak(a)?'Pendente':'Acerto seguro')+'</span></div><p class="qtext">'+e(q.text)+'</p>'+figures(q.fig)+(rec?'<div class="bcontext"><b>'+e(rec.cause)+' · '+fmt(rec.date)+'</b><p style="white-space:pre-wrap">'+e(rec.body)+'</p></div>':'')+'<div class="compact">'+act('qOne','Refazer','secondary',q.id)+act('errorEntry',rec?'Editar nota':'Anotar erro','textlink',q.id)+act('generate','Gerar flashcards','textlink',q.id)+(related?act('studyRelated','Revisar cartões · '+related,'textlink',q.id):'')+'</div><details><summary>Ver correção</summary><p>Resposta registrada · '+e(pick==null?'—':optText(q,pick))+'</p><b>Gabarito · '+e(answerOf(q))+'</b><p>'+e(q.why)+'</p></details></article>'
  }).join('')||empty('Nenhuma questão nesta seleção.'))+'</div>'
 }
 document.addEventListener('change',ev=>{
@@ -504,10 +399,10 @@ document.addEventListener('change',ev=>{
  }
 })
 function topicStats(){
- return uniq(Q.map(q=>q.topic)).map(topic=>{
-  const list=Q.filter(q=>q.topic===topic),log=qb().log.filter(a=>qby(a.id).topic===topic),n=log.length,ok=log.filter(right).length
-  return {topic,list,n,ok,weakCount:list.filter(q=>weak(latest(q.id))).length,percent:n?Math.round(ok*100/n):0}
- }).sort((a,b)=>b.weakCount-a.weakCount||b.n-a.n)
+ const by=new Map()
+ for(const q of Q){if(!by.has(q.topic))by.set(q.topic,{topic:q.topic,list:[],n:0,ok:0,weakCount:0});const t=by.get(q.topic);t.list.push(q);if(weak(latest(q.id)))t.weakCount++}
+ for(const a of qb().log){const t=by.get(qby(a.id).topic);t.n++;if(right(a))t.ok++}
+ return [...by.values()].map(t=>({...t,percent:t.n?Math.round(t.ok*100/t.n):0})).sort((a,b)=>b.weakCount-a.weakCount||b.n-a.n)
 }
 function brainHome(){
  const log=qb().log,stats=topicStats(),run=qb().run,remaining=Q.filter(q=>dueQ(q)).length,weakQs=missed(),primary=weakQs.length?weakQs:dailyList()
@@ -519,19 +414,19 @@ function brainHome(){
  return '<div class="brainHome">'+intro(account?'Olá, '+e(account.split(' ')[0])+'!':'Painel de estudos',link('agenda',icon('CalendarDays')+fullDate(today),'date'))+
  '<div class="statsRow">'+metrics.map(([r,i,t,n,c])=>link(r,'<span class="bmark '+c+'">'+icon(i)+'</span><span><small>'+t+'</small><strong>'+n+'</strong></span>','statTile')).join('')+'</div>'+
  '<div class="bgrid"><div class="stack"><section class="brainHero"><div class="brainCopy"><span class="btitle">'+icon('Brain')+' Atlas Brain</span><h2>'+e(title)+'</h2><p>'+e(desc)+'</p><div class="compact">'+start+link('questoes','Montar treino','bhLink')+'</div></div>'+neuralArt()+'</section>'+
- '<section class="qbox qstack"><div class="qfoot"><h2>Revisão por conteúdo</h2>'+link('desempenho','Desempenho '+icon('ChevronRight'))+'</div>'+stats.map(t=>act('topicRun',badge(C[t.list[0].ci])+'<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.list.length+' questões'+(t.weakCount?' · '+t.weakCount+' para refazer':'')+'</small></span><span class="bscore">'+(t.n?t.percent+'%':'Inédito')+'</span>'+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</section></div>'+
+ '<section class="qbox qstack"><div class="qfoot"><h2>Revisão por conteúdo</h2>'+link('desempenho','Desempenho '+icon('ChevronRight'))+'</div>'+stats.slice(0,8).map(t=>act('topicRun',badge(S[t.list[0].ci])+'<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.list.length+' questões'+(t.weakCount?' · '+t.weakCount+' para refazer':'')+'</small></span><span class="bscore">'+(t.n?t.percent+'%':'Inédito')+'</span>'+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</section></div>'+
  '<aside class="stack"><section class="qbox qstack"><div class="qfoot"><h2>Minha semana</h2>'+act('qGoal','Meta diária')+'</div>'+weekScores()+'</section>'+
  '<section class="qbox qstack"><h2>Próximos passos</h2>'+link('meus-cartoes',icon('Layers')+'<span class="grow"><b>Flashcards</b><small>'+dueCards().length+' pendentes hoje</small></span>'+icon('ChevronRight'),'topicRow')+link('agenda',icon('CalendarDays')+'<span class="grow"><b>Agenda</b><small>'+remaining+' questões no prazo de revisão</small></span>'+icon('ChevronRight'),'topicRow')+link('estudo/'+L.indexOf(current),icon('BookOpen')+'<span class="grow"><b>'+e(current.name)+'</b><small>Revisão em destaque</small></span>'+icon('ChevronRight'),'topicRow')+'</section></aside></div></div>'
 }
 function neuralArt(){
  const side='<path d="M116 36C107 16 77 21 70 42C49 41 36 58 37 76C16 87 15 116 31 129C23 150 42 172 62 172C72 194 109 192 116 169Z"/><path d="M70 42Q66 56 80 66L91 71Q103 77 98 94M37 76Q54 67 63 84T83 99M31 129Q46 110 61 121T84 116M62 172Q52 147 75 141T94 154M116 108Q99 103 97 126M116 60Q93 62 93 45"/><path opacity=".5" stroke-width="1.2" d="M40 97L68 74L86 104L44 146L93 164L86 104L108 78L68 74L83 36"/>'
- const dots=[[40,97],[68,74],[86,104],[44,146],[93,164],[108,78],[83,36]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?5:3)+'" fill="#c6fbac" stroke="none"/>').join('')
- return '<svg class="neural" viewBox="0 0 260 218" aria-hidden="true"><g transform="translate(10 3)" fill="none" stroke="#8eebce" stroke-width="3" stroke-linecap="round"><g opacity=".24" stroke-width="1"><circle cx="120" cy="105" r="103"/><circle cx="120" cy="105" r="117"/><ellipse cx="120" cy="105" rx="139" ry="55" transform="rotate(-28 120 105)"/></g>'+side+dots+'<g transform="translate(240 0) scale(-1 1)">'+side+dots+'</g></g></svg>'
+ const dots=[[40,97],[68,74],[86,104],[44,146],[93,164],[108,78],[83,36]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?5:3)+'" fill="#ffe1dc" stroke="none"/>').join('')
+ return '<svg class="neural" viewBox="0 0 260 218" aria-hidden="true"><g transform="translate(10 3)" fill="none" stroke="#ff9d97" stroke-width="3" stroke-linecap="round"><g opacity=".24" stroke-width="1"><circle cx="120" cy="105" r="103"/><circle cx="120" cy="105" r="117"/><ellipse cx="120" cy="105" rx="139" ry="55" transform="rotate(-28 120 105)"/></g>'+side+dots+'<g transform="translate(240 0) scale(-1 1)">'+side+dots+'</g></g></svg>'
 }
 
 function composeCard(id,source){
  const c=(state.cards||[]).find(x=>x.id===id);if(modal.open)modal.close()
- show(c?'Editar flashcard':'Novo flashcard','<form class="stack" id="cardForm"><div class="pickDeck">'+deckField(c?.deck??(filterCards.deck==='general'?'':filterCards.deck))+'</div><label>Tema ou fonte<input name="source" maxlength="200" value="'+e(c?.source||source||'')+'"></label><label>Pergunta<textarea name="front" required maxlength="800" autofocus>'+e(c?.front||'')+'</textarea></label><label>Resposta<textarea name="back" required maxlength="4000">'+e(c?.back||'')+'</textarea></label><button class="primary">Salvar flashcard</button></form>')
+ show(c?'Editar flashcard':'Novo flashcard','<form class="stack" id="cardForm"><div class="pickDeck">'+deckField(c?.deck??(filterCards.deck==='general'?'':filterCards.deck))+'</div><label>Tema ou fonte<input name="source" maxlength="200" value="'+e(c?.source||source||'')+'"></label><label>Pergunta<textarea name="front" required maxlength="1600" autofocus>'+e(c?.front||'')+'</textarea></label><label>Resposta<textarea name="back" required maxlength="4000">'+e(c?.back||'')+'</textarea></label><button class="primary">Salvar flashcard</button></form>')
  wireDeck()
  $('#cardForm').onsubmit=ev=>{
   ev.preventDefault()
@@ -541,15 +436,9 @@ function composeCard(id,source){
   if(c)Object.assign(c,data)
   else (state.cards??=[]).unshift({...data,id:crypto.randomUUID(),due:today,level:0})
   save();modal.close()
-  if(route()[0]==='meus-cartoes')render()
+  if(['meus-cartoes','revisar','cartoes'].includes(route()[0]))render()
   toast('Cartão salvo em Flashcards.')
  }
-}
-function practice(id,answer=false){
- const c=state.cards?.find(x=>x.id===(id||reviewQueue[0]))
- if(!c)return
- if(modal.open)modal.close()
- show('Revisar flashcard · '+reviewQueue.length+' na fila','<div class="stack"><small>'+e(c.source||'Geral')+'</small><h3>'+e(c.front)+'</h3>'+(answer?'<p style="white-space:pre-wrap">'+e(c.back)+'</p><div class="compact">'+act('missCard','Repetir hoje','secondary',c.id)+act('knowCard','Lembrei','primary',c.id)+'</div>':act('revealCard','Mostrar resposta','primary',c.id))+'</div>')
 }
 function mergeState(prev,mine,other){
  function choose(a,b,c){return same(a,b)?c:b}
@@ -567,7 +456,9 @@ function mergeState(prev,mine,other){
  }
  const s={...other,...mine}
  for(const k of ['checks','mastered','reading'])s[k]=dict(prev[k],mine[k],other[k])
- for(const k of ['notes','tasks','cards','decks','mistakes'])s[k]=list(prev[k]||[],mine[k]||[],other[k]||[])
+ // Mesmo cartão revisado em dois aparelhos: vale a revisão mais recente, sem duplicar
+ const agree=(a,b)=>{const by=Object.fromEntries((b||[]).map(c=>[c.id,c]));return (a||[]).map(c=>{const o=by[c.id];return o&&o.front===c.front&&o.back===c.back&&(o.deck||'')===(c.deck||'')&&(o.t||0)>(c.t||0)?o:c})}
+ for(const k of ['notes','tasks','cards','decks','mistakes'])s[k]=k==='cards'?list(prev.cards||[],agree(mine.cards,other.cards),agree(other.cards,mine.cards)):list(prev[k]||[],mine[k]||[],other[k]||[])
  const a=prev.bank,b=mine.bank,c=other.bank
  s.bank={...c}
  for(const k of ['goal','run','last'])s.bank[k]=choose(a[k],b[k],c[k])
@@ -596,11 +487,12 @@ async function flush(){
    for(let tries=0;dirty&&tries<4;tries++){
     const next=snapshot(state)
     syncLabel('Salvando…')
-    const r=await service('save',{login:account,version:rev,state:next})
+    const r=await service('save',{login:account,version:rev,state:next,client:3})
     if(r.status===401){onExpired();return}
     if(r.status===409&&r.state){
-     installState(mergeState(baseState,state,r.state))
-     rev=r.version;baseState=snapshot(r.state)
+     const remote={...r.state,bank:cleanQ(r.state.bank)}
+     installState(mergeState(baseState,state,remote))
+     rev=r.version;baseState=snapshot(remote)
      if(!modal.open)render()
      continue
     }
@@ -636,7 +528,10 @@ async function connectAccount(justSignedIn=false){
   if(account&&account!==r.login){onExpired();return}
   const changed=fullAccess!==!!r.access
   isAdmin=!!r.admin;fullAccess=r.access!==false
-  if(account&&!changed&&r.version===rev){onlineLib=r.lib;syncLabel('Sincronizado');return}
+  if(account&&!changed&&r.version===rev&&(!r.bank||r.bank===bankVersion)){onlineLib=r.lib;syncLabel('Sincronizado');return}
+  // As provas entram antes do histórico, para nenhuma resposta ficar sem a sua questão
+  if(r.bank&&fullAccess)try{syncLabel('Carregando provas…');await loadBank(r.bank)}catch(err){if(JSON.stringify(r.state?.bank||'').includes('"p-'))throw err;setTimeout(()=>toast('As provas não carregaram. Atualize a página para tentar de novo.'),400)}
+  if(dirty||writing)return
   const first=!account
   account=r.login;onlineLib=r.lib;rev=r.version
   if(r.state)installState(r.state)
@@ -682,7 +577,341 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&dirty)flush()
  else if(!document.hidden&&account&&!modal.open)connectAccount()
 })
-const styles={'HP IV':['Stethoscope','#e4f3e9','#237659'],'IESC IV':['Users','#e3eefb','#3a65aa'],UC11:['Microscope','#feecd9','#ae591d'],UC10:['Dna','#eee9fd','#7553af'],UC12:['Droplet','#fbe5e7','#b14555']}
+// Tema por aparelho
+const themeNow=()=>document.documentElement.dataset.theme==='light'?'light':'dark'
+function paintTheme(){
+ const dark=themeNow()==='dark',b=$('[data-act=theme]')
+ document.querySelector('meta[name=theme-color]').content=dark?'#0f0d0e':'#f7f3ea'
+ b.innerHTML=icon(dark?'Sun':'Moon');b.title=dark?'Usar tema claro':'Usar tema escuro';b.setAttribute('aria-label',b.title)
+}
+function switchTheme(){
+ document.documentElement.dataset.theme=themeNow()==='dark'?'light':'dark'
+ try{localStorage.setItem('atlas.tema',themeNow())}catch{}
+ paintTheme()
+}
+// Revisão espaçada: 1 errei, 2 difícil, 3 bom, 4 fácil
+const daysOf=c=>c.ivl??[0,1,7,30][c.level||0]??0
+const roundDays=x=>Math.min(365,Math.max(1,Math.round(x)))
+function schedule(c,grade,now=Date.now()){
+ const ivl=daysOf(c),step=c.step||0,n={ease:c.ease??2.5,lapses:c.lapses||0,step:0,ivl,at:0,prev:c.prev||0}
+ if(ivl<1){
+  if(grade===1)n.at=now+60000
+  else if(grade===2){n.step=step;n.at=now+360000}
+  else if(grade===3&&step<1){n.step=1;n.at=now+600000}
+  else{n.ivl=grade===4?Math.max(4,(n.prev||0)+1):Math.max(1,n.prev||1);n.prev=0}
+ }else{
+  // Se revisou antes do prazo, conta só o tempo que passou. Se atrasou, o atraso ajuda.
+  const gap=Math.round((noon(today)-noon(c.due))/86400000),early=gap<0
+  const base=early?Math.max(1,ivl+gap):ivl,late=Math.max(0,gap)
+  if(grade===1){n.lapses++;n.ease=Math.max(1.3,n.ease-.2);n.prev=roundDays(ivl*.2);n.ivl=0;n.step=1;n.at=now+600000}
+  else{
+   const hard=Math.max(base+1,base*1.2),good=Math.max(hard+1,(base+late/2)*n.ease),easy=Math.max(good+1,(base+late)*n.ease*1.3)
+   n.ivl=roundDays(grade===2?hard:grade===3?good:easy)
+   if(early)n.ivl=Math.max(n.ivl,ivl)
+   n.ease=Math.max(1.3,n.ease+(grade===2?-.15:grade===4?.15:0))
+  }
+ }
+ n.ease=Math.round(n.ease*100)/100
+ n.level=n.ivl<1?0:n.ivl<7?1:n.ivl<30?2:3
+ n.due=n.ivl<1?today:shift(today,n.ivl)
+ return n
+}
+const waitText=(n,now=Date.now())=>n.ivl<1?Math.max(1,Math.round((n.at-now)/60000))+' min':n.ivl<30?n.ivl+(n.ivl===1?' dia':' dias'):(n.ivl/30).toFixed(1).replace('.0','').replace('.',',')+(n.ivl<45?' mês':' meses')
+const phase=c=>!c.reps&&daysOf(c)<1?'n':daysOf(c)<1?'l':'r'
+let rv=null
+const lessonCard=id=>{
+ const m=/^aula-(.+)-(\d+)$/.exec(id),l=m&&L.find(x=>x.key===m[1]),row=l?.cards[m[2]]
+ return row?{id,front:row[0],back:row[1],source:l.name,deck:'aulas',level:0,due:today}:null
+}
+const cardOf=id=>ownCards().find(c=>c.id===id)||lessonCard(id)
+function startReview(ids,title,back='meus-cartoes',lesson=null){
+ ids=ids.filter(cardOf)
+ if(!ids.length)return toast('Não há cartões para revisar aqui.')
+ rv={queue:ids,title,back,lesson,open:false,undo:[],total:ids.length,seen:new Set(),score:[0,0,0,0]}
+}
+function openReview(ids,title){startReview(ids,title);if(rv?.queue.length){if(modal.open)modal.close();route()[0]==='revisar'?render(true):go('revisar')}}
+// Primeiro os cartões cujo tempo curto venceu, depois a fila e, no fim, os que ainda estão esperando
+function nextCard(){
+ const now=Date.now(),wait=id=>cardOf(id)?.at||0
+ rv.queue=rv.queue.filter(cardOf)
+ const ready=rv.queue.filter(id=>rv.seen.has(id)&&wait(id)<=now)
+ return ready[0]||rv.queue.find(id=>!rv.seen.has(id))||[...rv.queue].sort((a,b)=>wait(a)-wait(b))[0]
+}
+function figures(ids,label='Figura da questão'){
+ return ids?.length&&account?'<div class="qfig">'+ids.map((f,i)=>'<a href="/api/atlas?op=fig&amp;id='+e(f)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/api/atlas?op=fig&amp;id='+e(f)+'" alt="'+label+(ids.length>1?' '+(i+1):'')+'"></a>').join('')+'</div>':''
+}
+const face=(text,figs)=>'<div class="face'+(text.length>190?' long':'')+'">'+e(text)+'</div>'+figures(figs,'Figura do cartão')
+function reviewPage(){
+ const id=nextCard()
+ if(!id)return reviewEnd()
+ const c=cardOf(id),kind=phase(c),count=k=>rv.queue.filter(x=>phase(cardOf(x))===k).length
+ rv.id=id
+ const bar='<div class="rvTop"><div class="grow">'+act('rvExit',icon('X'),'icon','','Sair da revisão')+'<span class="grow">'+e(rv.title)+'</span></div><div class="rvCount" aria-label="Novos, aprendendo e revisão">'+[['n','Novos'],['l','Aprendendo'],['r','Revisão']].map(([k,t])=>'<b class="'+k+(k===kind?' on':'')+'" title="'+t+'">'+count(k)+'</b>').join('')+'</div><div><button type="button" class="icon" data-act="rvUndo" title="Desfazer (Z)" aria-label="Desfazer última resposta" '+(rv.undo.length?'':'disabled')+'>'+icon('RotateCcw')+'</button>'+act('rvEdit',icon('Pencil'),'icon',id,'Editar cartão (E)')+'</div></div>'
+ const done=rv.total-rv.queue.length
+ return '<section class="rv">'+bar+'<div class="rvBar" role="progressbar" aria-label="Progresso da rodada" aria-valuemin="0" aria-valuemax="'+rv.total+'" aria-valuenow="'+done+'"><i style="width:'+100*done/rv.total+'%"></i></div><div class="rvCard" tabindex="-1"><div><small>'+e(c.source||'Geral')+'</small>'+face(c.front,c.f)+(rv.open?'<hr>'+face(c.back,c.bf):'')+'</div></div>'+
+ (rv.open?'<div class="rvAns four">'+['Errei','Difícil','Bom','Fácil'].map((t,i)=>'<button type="button" class="g g'+(i+1)+'" data-act="rvGrade" data-id="'+(i+1)+'"><small>'+waitText(schedule(c,i+1))+'</small><span><kbd>'+(i+1)+'</kbd>'+t+'</span></button>').join('')+'</div>':'<div class="rvAns">'+act('rvShow','Mostrar resposta','primary')+'</div>')+'</section>'
+}
+function reviewEnd(){
+ const [a,b,c,d]=rv.score,n=a+b+c+d
+ return '<section class="rv" style="grid-template-rows:minmax(0,1fr)"><div class="rvCard" style="margin-bottom:22px"><div class="rvEnd"><h1>'+(n?'Rodada concluída':'Nada para revisar agora')+'</h1>'+(n?'<p class="qsub">'+rv.seen.size+(rv.seen.size===1?' cartão':' cartões')+' · '+n+' respostas</p><div class="statsRow">'+[['Errei',a],['Difícil',b],['Bom',c],['Fácil',d]].map(([t,x])=>'<div class="statTile"><span><small>'+t+'</small><strong>'+x+'</strong></span></div>').join('')+'</div>':'')+'<div class="compact">'+act('rvExit','Concluir','primary')+(rv.undo.length?act('rvUndo','Desfazer última resposta','secondary'):'')+'</div></div></div></section>'
+}
+function gradeCard(grade){
+ if(!rv?.open||!rv.queue.length)return
+ let c=ownCards().find(x=>x.id===rv.id)
+ const fresh=!c,last=rv.queue.length===1
+ if(fresh){c=lessonCard(rv.id);if(!c)return}
+ rv.undo.push({id:rv.id,card:fresh?null:snapshot(c),queue:[...rv.queue],seen:new Set(rv.seen),score:[...rv.score],marks:rv.lesson?snapshot({m:state.mastered,c:state.checks}):null})
+ if(rv.undo.length>50)rv.undo.shift()
+ if(fresh){
+  if(!deckList().some(d=>d.id==='aulas'))(state.decks??=[]).push({id:'aulas',name:'Aulas'})
+  ;(state.cards??=[]).push(c)
+ }
+ Object.assign(c,schedule(c,grade),{reps:(c.reps||0)+1,t:Date.now()})
+ rv.score[grade-1]++;rv.seen.add(c.id);rv.open=false
+ rv.queue=rv.queue.filter(x=>x!==c.id)
+ if(daysOf(c)<1)rv.queue.push(c.id)
+ if(rv.lesson){
+  const {l,k}=rv.lesson,j=c.id.split('-').pop()
+  state.mastered[l.key+'-'+j]=grade>1
+  if(last&&!rv.queue.length)state.checks[(k?'rev'+k:'cards')+l.key]=true
+ }
+ save();render()
+}
+function undoCard(){
+ const u=rv?.undo.pop()
+ if(!u)return
+ const i=ownCards().findIndex(x=>x.id===u.id)
+ if(u.card){if(i>=0)state.cards[i]=u.card}else if(i>=0)state.cards.splice(i,1)
+ if(u.marks){state.mastered=u.marks.m;state.checks=u.marks.c}
+ Object.assign(rv,{queue:u.queue,seen:u.seen,score:u.score,open:false})
+ save();render()
+}
+function reviewAct(a,id){
+ if(a==='rvShow'){rv.open=true;render();const el=$('.rvCard hr');if(el&&$('.rvCard').scrollHeight>$('.rvCard').clientHeight)el.scrollIntoView({block:'start'});return}
+ if(a==='rvGrade')return gradeCard(+id)
+ if(a==='rvUndo')return undoCard()
+ if(a==='rvExit'){const to=rv?.back||'meus-cartoes';rv=null;go(to);return}
+ if(a==='rvEdit'){
+  if(!ownCards().some(c=>c.id===id)){
+   const c=lessonCard(id);if(!c)return
+   if(!deckList().some(d=>d.id==='aulas'))(state.decks??=[]).push({id:'aulas',name:'Aulas'})
+   ;(state.cards??=[]).push(c)
+  }
+  composeCard(id,'')
+ }
+}
+document.addEventListener('keydown',ev=>{
+ if(!document.body.classList.contains('focus')||!rv||modal.open||ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||ev.target.matches('input,textarea,select'))return
+ const k=ev.key.toLowerCase(),onTop=ev.target.closest?.('.rvTop,.qfig')
+ if((k===' '||k==='enter')&&onTop)return
+ if(k===' '||k==='enter'){
+  ev.preventDefault()
+  if(!rv.queue.length)return reviewAct('rvExit')
+  if(!rv.open)return reviewAct('rvShow')
+  const g=ev.target.closest?.('[data-act=rvGrade]');return gradeCard(g?+g.dataset.id:3)
+ }
+ if(/^[1-4]$/.test(k)&&rv.open){ev.preventDefault();return gradeCard(+k)}
+ if(k==='z'){ev.preventDefault();return undoCard()}
+ if(k==='e'&&rv.queue.length){ev.preventDefault();return reviewAct('rvEdit',rv.id)}
+ if(k==='escape')reviewAct('rvExit')
+})
+function flash(l,i,k){
+ if(!rv?.lesson||rv.lesson.l.key!==l.key||rv.lesson.k!==k)startReview(l.cards.map((_,j)=>'aula-'+l.key+'-'+j),(k?'D+'+k+' · ':'')+l.name,'revisoes',{l,k})
+ return reviewPage()
+}
+function reviewRoute(){
+ if(!rv||rv.lesson){
+  const ids=dueCards().map(c=>c.id)
+  if(!ids.length){rv=null;return personalCards()}
+  startReview(ids,'Todos os decks')
+ }
+ return reviewPage()
+}
+// Banco de provas: chega só depois do login, nunca fica no arquivo público
+let bankInfo=null,bankVersion='',bankLoading=null
+const areaCodes=['CM','CIR','GO','PED','PREV']
+const S=[...C]
+const letters=q=>q.ok.map(i=>'ABCDE'[i]).join(' ou ')
+const optText=(q,i)=>q.opts[i]||'Alternativa '+'ABCDE'[i]
+const answerOf=q=>q.ok.map(i=>optText(q,i)).join(' ou ')
+const tx=q=>q.exam?e(q.text):q.text
+const ox=(q,i)=>q.exam?e(optText(q,i)):q.opts[i]
+function installBank(b){
+ if(!Array.isArray(b?.q)||!b.provas||!b.areas)throw Error('banco')
+ Q.splice(0,Q.length,...Q.filter(q=>!q.exam));S.splice(C.length)
+ b.areas.forEach((name,i)=>S.push({name,code:areaCodes[i],files:[]}))
+ for(const [id,p,n,t,text,opts,key,fig,ofig,rel,tr] of b.q){
+  const ok=[...key].map(c=>'ABCDE'.indexOf(c)),pr=b.provas[p],[area,topic]=b.temas[t]
+  Q.push({id,exam:pr,n,ci:C.length+area,topic,text,opts,ok,right:ok[0],why:'Gabarito marcado na prova '+pr.nome+(ok.length>1?'. A banca aceitou mais de uma alternativa.':'.'),fig,ofig,rel,tr})
+ }
+ bankInfo=b;indexQ()
+}
+async function loadBank(v){
+ if(bankVersion===v)return
+ bankLoading??=(async()=>{
+  const r=await fetch('/api/atlas?op=bank&v='+v,{credentials:'same-origin',cache:'no-cache',signal:AbortSignal.timeout(45000)})
+  if(r.status!==200)throw Error('banco')
+  installBank(await r.json());bankVersion=v
+ })().finally(()=>bankLoading=null)
+ return bankLoading
+}
+const examIds=p=>p.ids.filter(qby)
+function examsPage(){
+ if(!bankInfo)return '<div class="qbox qstack"><h2>Provas na íntegra</h2><p>'+(account?fullAccess?'As provas ainda não carregaram. Verifique a conexão e tente de novo.':'As provas fazem parte da biblioteca completa. Peça a liberação ao administrador.':'Entre na sua conta para resolver as provas de residência.')+'</p><div>'+(account?act('syncNow','Atualizar','primary'):link('entrar','Entrar no Atlas','primary'))+'</div></div>'
+ const groups=uniq(bankInfo.provas.map(p=>p.banca))
+ return '<div class="qbox qstack"><h2>Provas na íntegra</h2><p class="qsub">Simulado mostra a correção no final. Estudar corrige a cada resposta e começa pelas que você ainda não fez. As anuladas ficam de fora.</p></div>'+groups.map(g=>'<div class="qbox"><h2 style="margin-bottom:12px">'+e(g)+'</h2>'+bankInfo.provas.filter(p=>p.banca===g).sort((a,b)=>b.ano-a.ano).map(p=>{
+  const ids=examIds(p),done=ids.map(latest).filter(Boolean),ok=done.filter(right).length
+  return '<div class="prova"><div><h3>'+e(p.nome)+'</h3><small>'+ids.length+' questões'+(p.anuladas.length?' · '+p.anuladas.length+(p.anuladas.length===1?' anulada':' anuladas'):'')+(done.length?' · '+done.length+' feitas · '+Math.round(100*ok/done.length)+'% de acerto':'')+'</small>'+qmeter(done.length,ids.length)+'</div><div class="compact">'+act('examFull','Simulado','primary',p.slug)+act('examStudy','Estudar','secondary',p.slug)+'<a class="secondary" target="_blank" rel="noopener noreferrer" href="/api/atlas?op=prova&amp;id='+e(p.slug)+'">'+icon('FileText')+'PDF</a></div></div>'
+ }).join('')+'</div>').join('')
+}
+function openExam(slug,mode){
+ const p=bankInfo?.provas.find(p=>p.slug===slug);if(!p)return
+ const list=examIds(p).map(qby)
+ if(mode==='exam')return qopen(list,'exam')
+ const fresh=list.filter(q=>!latest(q.id))
+ qopen(fresh.length?fresh:list,'tutor')
+}
+// Correção: trecho da biblioteca e questões parecidas
+const bookLink=(t)=>{const b=bankInfo.livros[t[0]];return '<a class="textlink" target="_blank" rel="noopener noreferrer" href="/api/atlas?op=book&amp;id='+e(b[1])+'#page='+t[1]+'">'+icon('BookOpen')+e(b[0])+' · página '+t[1]+'</a>'}
+function brainNotes(q){
+ if(!q.exam||!bankInfo)return ''
+ const tr=q.tr.map(i=>bankInfo.trechos[i]),rel=q.rel.map(qby).filter(Boolean)
+ return (tr.length?'<div class="qlib"><div class="btitle">'+icon('BookOpen')+' Na sua biblioteca</div>'+tr.map(t=>'<blockquote>'+e(t[2])+'</blockquote>'+bookLink(t)).join('')+'<small>Trecho encontrado por busca de palavras. Confira o contexto no capítulo.</small></div>':'')+
+ (rel.length?'<div class="qlib"><div class="btitle">'+icon('FileText')+' Questões parecidas</div>'+rel.map(r=>act('origin','<span class="grow"><b>'+e(numberQ(r))+'</b><small>'+e(r.text.length>150?r.text.slice(0,150)+'…':r.text)+'</small></span>'+icon('ChevronRight'),'topicRow',r.id)).join('')+'</div>':'')
+}
+// Atlas Brain: os cartões e as respostas são escritos na hora pelo servidor
+const seedOf=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)
+async function brainCall(op,body){
+ if(!account)throw Error('Entre na sua conta para usar o Atlas Brain.')
+ if(!fullAccess)throw Error('O Atlas Brain faz parte do acesso completo. Peça a liberação ao administrador.')
+ let r
+ try{
+  const x=await fetch('/api/atlas?op='+op,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Atlas':'1'},body:JSON.stringify(body),signal:AbortSignal.timeout(100000)})
+  r={status:x.status,...await x.json()}
+ }catch{throw Error('Sem resposta do Atlas Brain. Verifique a internet e tente de novo.')}
+ if(r.status===200)return r
+ throw Error(r.status===429?'Muitos pedidos seguidos. Espere um minuto.':r.status===401?'Sua sessão terminou. Entre de novo.':r.status===502?'O Atlas Brain está sem resposta ou atingiu o limite gratuito. Tente de novo em alguns minutos.':'Não foi possível gerar agora. Tente de novo.')
+}
+const forBrain=q=>q.exam?{id:q.id}:{id:q.id,q:{topic:q.topic,text:q.text,options:q.opts,right:q.right,why:q.why}}
+function generator(q){
+ const stored=()=>ownCards().filter(c=>c.qid===q.id),answer=latest(q.id),sets=[]
+ let mode=0,set=0,busy=false,failed=''
+ show('Gerar flashcards','<div id="studio"><div class="bcontext"><strong>'+e(qTitle(q))+'</strong><details><summary>Ver questão e correção</summary><p class="qtext">'+e(q.text)+'</p>'+figures(q.fig)+'<b>'+e(answerOf(q))+'</b><p>'+e(q.why)+'</p></details></div><div class="qbar" id="modes"></div><form class="stack" id="genForm"><p class="qsub" id="hint">Escritos agora por IA a partir desta questão'+(answer&&!right(answer)?' e do seu erro':'')+'. Confira antes de salvar.</p><div id="genWait" role="status"></div><div class="stack" id="cands"></div><div class="setbar" id="setbar"><span class="compact"><button type="button" class="icon" id="prevSet" aria-label="Conjunto anterior">'+icon('ChevronLeft')+'</button><small id="setName" role="status"></small><button type="button" class="icon" id="nextSet" aria-label="Próximo conjunto">'+icon('ChevronRight')+'</button></span><button type="button" class="secondary" id="moreCards">'+icon('RotateCcw')+'Gerar outros 3</button></div><fieldset class="candidate" id="manual"><label>Frente<textarea maxlength="1600"></textarea></label><label>Verso<textarea maxlength="4000"></textarea></label></fieldset><div class="saveCards stack"><label class="flex" id="sameLabel"><input type="checkbox" checked id="oneDeck"> Usar o mesmo deck</label><div id="globalDeck">'+deckField('','main')+'</div><span role="alert" class="formError" id="cardError"></span><button class="primary" id="saveDraft">Salvar cartões</button></div></form><div class="stack" hidden id="existing"></div></div>')
+ const f=$('#genForm'),box=$('#cands'),manual=$('#manual'),all=$('#oneDeck'),here=()=>modal.open&&f.isConnected
+ wireDeck('main')
+ const fields=()=>[...box.children],pool=()=>sets[set]||[]
+ const keep=()=>fields().forEach((el,i)=>{const row=pool()[i];if(row){row.on=el.querySelector('input').checked;[row.front,row.back]=[...el.querySelectorAll('textarea')].map(t=>t.value)}})
+ async function create(){
+  if(busy)return
+  keep();busy=true;failed='';paint()
+  try{
+   const avoid=[...stored().map(c=>c.front+' → '+c.back),...sets.flat().map(c=>c.made)]
+   const r=await brainCall('cards',{...forBrain(q),pick:answer&&!right(answer)?answer.pick:null,avoid})
+   sets.push(r.cards.map(c=>({front:c.front,back:c.back,made:c.front+' → '+c.back,on:true})));set=sets.length-1
+  }catch(err){failed=err.message}
+  busy=false
+  if(here())paint()
+ }
+ function paint(){
+  const saved=stored()
+  $('#genWait').innerHTML=busy?'<div class="genLoad"><i></i><i></i><i></i><small>Escrevendo 3 cartões sobre '+e(q.topic)+'…</small></div>':failed?'<div class="bcontext"><p>'+e(failed)+'</p><button type="button" class="secondary" id="retry">Tentar de novo</button></div>':''
+  if($('#retry'))$('#retry').onclick=create
+  box.innerHTML=busy?'':pool().map((row,i)=>{
+   const has=saved.some(c=>c.front===row.front.trim())
+   return '<fieldset class="candidate"><div class="qfoot"><label class="flex"><input type="checkbox" '+(row.on&&!has?'checked':'')+'> Cartão '+(i+1)+(has?' · já salvo':'')+'</label><button class="textlink editSuggestion" aria-expanded="false" type="button">Editar</button></div><div class="brief"></div><div class="draftFields" hidden><label>Frente<textarea maxlength="1600">'+e(row.front)+'</textarea></label><label>Verso<textarea maxlength="4000">'+e(row.back)+'</textarea></label></div><div class="ownDeck" hidden>'+deckField('','c'+i)+'</div></fieldset>'
+  }).join('')
+  fields().forEach((field,i)=>{
+   wireDeck('c'+i)
+   const brief=field.querySelector('.brief'),editing=field.querySelector('.draftFields'),button=field.querySelector('.editSuggestion'),[front,back]=field.querySelectorAll('textarea')
+   const setEdit=on=>{
+    editing.hidden=!on;brief.hidden=on;button.setAttribute('aria-expanded',String(on));button.textContent=on?'Concluir edição':'Editar'
+    brief.innerHTML='<b>'+e(front.value)+'</b><p>'+e(back.value)+'</p>'
+    if(on)front.focus()
+   }
+   button.onclick=()=>setEdit(editing.hidden)
+   setEdit(false)
+  })
+  $('#setName').textContent='Conjunto '+(set+1)+' de '+sets.length
+  $('#prevSet').hidden=$('#nextSet').hidden=$('#setName').hidden=sets.length<2
+  $('#prevSet').disabled=set===0;$('#nextSet').disabled=set===sets.length-1
+  update()
+ }
+ const chosen=()=>mode===1?[manual]:fields().filter(el=>el.querySelector('input').checked)
+ function update(){
+  box.hidden=$('#genWait').hidden=mode!==0;$('#setbar').hidden=mode!==0||busy||!sets.length;manual.hidden=mode!==1;manual.disabled=mode!==1
+  fields().forEach(field=>{
+   const single=!all.checked&&mode===0
+   field.hidden=field.disabled=mode!==0;field.querySelector('.ownDeck').hidden=!single
+   field.querySelector('.ownDeck input').required=single&&field.querySelector('input').checked&&field.querySelector('select').value==='new'
+  })
+  f.querySelector('.saveCards').hidden=mode===0&&(busy||!sets.length)
+  $('#sameLabel').hidden=mode!==0;$('#globalDeck').hidden=!all.checked&&mode===0
+  $('#mainname').required=!$('#globalDeck').hidden&&$('#maindeck').value==='new'
+  const n=chosen().length
+  $('#saveDraft').textContent=n?'Salvar '+n+(n===1?' cartão':' cartões'):'Selecione os cartões';$('#saveDraft').disabled=!n
+ }
+ function draw(){
+  $('#modes').innerHTML=['Atlas Brain','Manual','Já criados · '+stored().length].map((name,i)=>'<button type="button" class="qpill" aria-pressed="'+(mode===i)+'">'+name+'</button>').join('')
+  ;[...$('#modes').children].forEach((el,i)=>el.onclick=()=>{mode=i;draw()})
+  f.hidden=mode===2;$('#existing').hidden=mode!==2;$('#hint').hidden=mode!==0
+  $('#existing').innerHTML=stored().map(c=>'<div class="bcontext"><small>'+e(deckName(c.deck))+'</small><b class="qtext">'+e(c.front)+'</b><p class="qtext">'+e(c.back)+'</p>'+act('editCard','Editar','textlink',c.id)+'</div>').join('')||empty('Nenhum cartão salvo para esta questão.')
+  update()
+ }
+ const turn=d=>{keep();set+=d;$('#cardError').textContent='';paint()}
+ $('#moreCards').onclick=()=>{$('#cardError').textContent='';create()}
+ $('#prevSet').onclick=()=>turn(-1);$('#nextSet').onclick=()=>turn(1)
+ draw();f.onchange=update;create()
+ f.onsubmit=ev=>{
+  ev.preventDefault()
+  const batch=[],err=$('#cardError')
+  for(const field of chosen()){
+   const [front,back]=[...field.querySelectorAll('textarea')].map(t=>t.value.trim()),i=fields().indexOf(field)
+   if(!front||!back){if(mode===0&&field.querySelector('.draftFields').hidden)field.querySelector('.editSuggestion').click();err.textContent='Preencha a frente e o verso.';return}
+   const prefix=all.checked||mode===1?'main':'c'+i
+   if($('#'+prefix+'deck').value==='new'&&!$('#'+prefix+'name').value.trim()){err.textContent='Dê um nome ao deck.';return}
+   batch.push({front,back,prefix})
+  }
+  const add=[]
+  for(const {prefix,...x} of batch){
+   const deck=resolveDeck(prefix)
+   if([...stored(),...add].some(c=>c.front===x.front&&c.back===x.back&&(c.deck||'')===deck))continue
+   add.push({...x,id:crypto.randomUUID(),source:q.topic,qid:q.id,deck,level:0,due:today})
+  }
+  if(!add.length){err.textContent='Estes cartões já estão salvos no deck.';return}
+  ;(state.cards??=[]).unshift(...add);save();refreshBrain(q);toast(add.length===1?'Flashcard salvo.':add.length+' flashcards salvos.')
+ }
+}
+// Perguntar: conversa com o Brain. Fica só nesta aba do navegador e some ao fechar.
+let chat={id:'',list:[],busy:false}
+const rich=t=>e(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+function askPage(){
+ const q=chat.id&&qby(chat.id)
+ return intro('Perguntar ao Atlas Brain')+'<div class="qbox chat"><div class="chatLog" id="chatLog" aria-live="polite">'+
+ (q?'<div class="bcontext"><div class="qfoot"><b>'+e(qTitle(q))+'</b>'+act('askFree','Tirar questão','textlink')+'</div><p class="qtext">'+e(q.text.length>260?q.text.slice(0,260)+'…':q.text)+'</p></div>':'')+
+ (chat.list.length?chat.list.map(m=>'<div class="msg '+(m.me?'me':m.bad?'bad':'')+'">'+rich(m.text)+'</div>').join(''):'<div class="chatStart"><p>'+(q?'O que você quer entender nesta questão?':'Tire dúvidas de medicina. A resposta é escrita na hora por IA e pode ter erros.')+'</p><div class="compact">'+(q?['Por que a resposta é essa?','Por que as outras estão erradas?','Que pista do caso eu devia ter visto?']:['Como diferenciar exsudato de transudato?','Critérios de pré-eclâmpsia','Quando trombolisar um AVC?']).map(t=>act('askTip',e(t),'secondary',t)).join('')+'</div></div>')+
+ (chat.busy?'<div class="msg"><div class="genLoad one"><i></i><small>Pensando…</small></div></div>':'')+
+ '</div><form id="askForm" class="askBar"><label class="sr" for="askText">Sua pergunta</label><textarea id="askText" maxlength="2000" rows="2" required placeholder="Escreva sua dúvida"></textarea><button class="primary"'+(chat.busy?' disabled':'')+'>Perguntar</button></form><div class="qfoot"><small>Não escreva dados de pacientes. A conversa vai para o Gemini, do Google, e não fica salva no Atlas.</small>'+(chat.list.length?act('askClear','Limpar conversa','textlink'):'')+'</div></div>'
+}
+function wireAsk(){
+ const f=$('#askForm');if(!f)return
+ const box=$('#askText'),log=$('#chatLog')
+ log.scrollTop=log.scrollHeight
+ f.onsubmit=ev=>{ev.preventDefault();ask(box.value)}
+ box.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();f.requestSubmit()}}
+}
+async function ask(text){
+ text=text.trim()
+ if(!text||chat.busy)return
+ const mine=chat,q=chat.id&&qby(chat.id)
+ mine.list=mine.list.filter(m=>!m.bad);mine.list.push({me:true,text});mine.busy=true;render()
+ try{
+  const r=await brainCall('ask',{...(q?forBrain(q):{}),messages:mine.list.slice(-8).map(m=>({me:!!m.me,text:m.text.slice(0,2400)}))})
+  mine.list.push({text:r.text})
+ }catch(err){mine.list.push({bad:true,text:err.message})}
+ mine.busy=false
+ if(chat===mine&&route()[0]==='perguntar'){const typed=$('#askText')?.value||'';render();if($('#askText')){$('#askText').value=typed;$('#askText').focus({preventScroll:true})}}
+}
+const styles={'HP IV':['Stethoscope','#e4f3e9','#237659'],'IESC IV':['Users','#e3eefb','#3a65aa'],UC11:['Microscope','#feecd9','#ae591d'],UC10:['Dna','#eee9fd','#7553af'],UC12:['Droplet','#fbe5e7','#b14555'],CM:['Stethoscope','#e4f0ff','#2561b2'],CIR:['Pulse','#fbe5e7','#b0202a'],GO:['Users','#f3e8fb','#8a3fae'],PED:['Star','#fdf0d5','#97660a'],PREV:['LayoutGrid','#e4f3e9','#237659']}
 const badge=c=>{const [i,b,f]=styles[c?.code]||['BookOpen','#e5f0e6','#195c4c'];return '<span class="badge" style="--bg:'+b+';--color:'+f+'">'+icon(i)+'</span>'}
 const act=(a,label,cl='textlink',id='',title='')=>'<button type="button" class="'+cl+'" data-act="'+a+'" data-id="'+e(id)+'" '+(title?'aria-label="'+e(title)+'" title="'+e(title)+'"':'')+'>'+label+'</button>'
 const link=(r,t,cl='textlink')=>'<a class="'+cl+'" href="#'+r+'">'+t+'</a>'
@@ -708,6 +937,7 @@ function bookId(f){return f.id||f.url.split('/')[5]}
 function libItems(q=''){
  const d=myLibrary()
  if(!d)return ''
+ if(readingGroup==='provas')return `<div class="box padded">${(d.provas||[]).filter(p=>norm(p.nome).includes(norm(q))).sort((a,b)=>a.banca.localeCompare(b.banca)||b.ano-a.ano).map(p=>`<div class="doc"><div class="grow"><a class="textlink" target="_blank" rel="noopener noreferrer" href="/api/atlas?op=prova&amp;id=${e(p.slug)}">${icon('FileText')}${e(p.nome)}</a><small>Prova completa em PDF · ${p.total} questões</small></div>${link('questoes/provas','Resolver aqui','secondary')}</div>`).join('')||empty('Nenhuma prova encontrada.')}</div>`
  const find=f=>norm((f.area||'')+' '+f.titulo).includes(norm(q))
  const items=readingGroup==='pdf'?Object.entries(d.dias).reverse().map(([day,v])=>({...v,day,titulo:L.find(l=>l.date===day)?.name||day,area:'Revisão em PDF'})):d[readingGroup]
  return `<div class="box padded">${items.filter(find).map(f=>{
@@ -723,7 +953,7 @@ function libraryPage(){
  const done=lib.capitulos.filter(f=>state.reading?.[bookId(f)]).length
  return intro('Minhas leituras',link('meus-cartoes','Meus flashcards','secondary'))+
  `<section class="qbox qstack"><div class="qfoot"><h2>${done} de ${lib.capitulos.length} capítulos revistos</h2><span class="chip">${account?'Conta pessoal':'Biblioteca local'}</span></div>${qmeter(done,lib.capitulos.length)}<p class="qsub">Marque cada capítulo ao terminar a revisão. ${account?'Os PDFs abrem aqui mesmo, sem precisar do Drive.':'Os originais abrem no Google Drive.'}</p></section>
- <div class="filters"><div class="qbar">${[['capitulos','Capítulos',lib.capitulos.length],['complementos','Resumos',lib.complementos.length],['pdf','PDFs',Object.keys(lib.dias).length]].map(([v,n,k])=>qtoggle('group',v,n+' · '+k,readingGroup===v)).join('')}</div><input class="wide" id="libquery" type="search" placeholder="Buscar nesta seção" aria-label="Buscar leitura"></div><div id="liblist">${libItems()}</div>`
+ <div class="filters"><div class="qbar">${[['capitulos','Capítulos',lib.capitulos.length],['complementos','Resumos',lib.complementos.length],['pdf','PDFs',Object.keys(lib.dias).length],...(lib.provas?[['provas','Provas',lib.provas.length]]:[])].map(([v,n,k])=>qtoggle('group',v,n+' · '+k,readingGroup===v)).join('')}</div><input class="wide" id="libquery" type="search" placeholder="Buscar nesta seção" aria-label="Buscar leitura"></div><div id="liblist">${libItems()}</div>`
 }
 document.addEventListener('input',ev=>{if(ev.target.id==='libquery')$('#liblist').innerHTML=libItems(ev.target.value)})
 function activeLesson(l){
@@ -750,31 +980,43 @@ function nextPractice(){
  if(!d)return ''
  return d<=today?act('qDue','Revisar pendências de hoje','textlink'):act('qSeeDay',icon('CalendarDays')+'Próxima revisão · '+fmt(d),'textlink',d)
 }
-const Q=rawQuestions.map(([id,ci,topic,source,text,a,b,c,d,key,why])=>({id,ci:+ci,topic,source:+source,text,opts:[a,b,c,d],right:'ABCD'.indexOf(key),why}))
-const qby=id=>Q.find(q=>q.id===id)
+const Q=rawQuestions.map(([id,ci,topic,source,text,a,b,c,d,key,why])=>({id,ci:+ci,topic,source:+source,text,opts:[a,b,c,d],right:'ABCD'.indexOf(key),ok:['ABCD'.indexOf(key)],why}))
+const qmap=new Map()
+function indexQ(){qmap.clear();Q.forEach((q,i)=>{q.i=i;qmap.set(q.id,q)})}
+indexQ()
+const qby=id=>qmap.get(id)
 const freshQ=()=>({log:[],stars:[],goal:5,run:null,last:null})
-const qvalid=a=>a&&qby(a.id)&&Number.isInteger(a.pick)&&a.pick>=0&&a.pick<=3&&typeof a.doubt==='boolean'&&/^\d{4}-\d\d-\d\d$/.test(a.date)
+const qvalid=a=>a&&qby(a.id)&&Number.isInteger(a.pick)&&a.pick>=0&&a.pick<qby(a.id).opts.length&&typeof a.doubt==='boolean'&&/^\d{4}-\d\d-\d\d$/.test(a.date)
 function cleanQ(d){
  const b=freshQ()
  if(!d)return b
- if(Array.isArray(d.log))b.log=d.log.filter(qvalid)
- if(Array.isArray(d.stars))b.stars=[...new Set(d.stars.filter(qby))]
- if([3,5,10,15,20,25].includes(d.goal))b.goal=d.goal
+ // Respostas de provas que esta sessão não conhece ficam guardadas, nunca descartadas
+ const old=d.parked||{},list=x=>Array.isArray(x)?x:[],isExam=id=>typeof id==='string'&&id.startsWith('p-'),log=list(old.log).filter(a=>qby(a?.id)).concat(list(d.log)),stars=list(old.stars).concat(list(d.stars))
+ b.log=log.filter(qvalid)
+ b.stars=[...new Set(stars.filter(id=>qby(id)))]
+ const lost={log:list(old.log).concat(list(d.log)).filter(a=>isExam(a?.id)&&!qby(a.id)),stars:[...new Set(stars.filter(id=>isExam(id)&&!qby(id)))]}
+ if(lost.log.length||lost.stars.length)b.parked=lost
+ if([3,5,10,15,20,25,30,50,100].includes(d.goal))b.goal=d.goal
  for(const field of ['run','last']){
   const r=d[field]
-  if(!r||!Array.isArray(r.ids)||!r.ids.length||r.ids.length>Q.length||!r.ids.every(qby)||!Array.isArray(r.answers)||!r.answers.every((v,i)=>qvalid(v)&&v.id===r.ids[i])||!['exam','tutor'].includes(r.mode))continue
+  if(!r||!Array.isArray(r.ids)||!r.ids.length||r.ids.length>Q.length||!r.ids.every(id=>qby(id))||!Array.isArray(r.answers)||!r.answers.every((v,i)=>qvalid(v)&&v.id===r.ids[i])||!['exam','tutor'].includes(r.mode))continue
   if(field==='last'&&r.answers.length!==r.ids.length)continue
   if(field==='run'&&(!Number.isInteger(r.pos)||r.pos<0||r.pos>=r.ids.length||![r.pos,r.pos+1].includes(r.answers.length)))continue
-  b[field]={...r,secs:Math.max(0,Number(r.secs)||0),pick:[0,1,2,3].includes(r.pick)?r.pick:null,doubt:!!r.doubt}
+  b[field]={...r,secs:Math.max(0,Number(r.secs)||0),pick:[0,1,2,3,4].includes(r.pick)?r.pick:null,doubt:!!r.doubt}
  }
  return b
 }
 if(state.bank&&!state.archive2026&&state.bank.log?.some(a=>!qby(a.id)))state.archive2026=state.bank
 state.bank=cleanQ(state.bank)
 const qb=()=>state.bank
-const right=a=>a.pick===qby(a.id).right
+const right=a=>qby(a.id).ok.includes(a.pick)
 const weak=a=>a&&(a.doubt||!right(a))
-const latest=id=>qb().log.findLast(a=>a.id===id)
+let lastLog=null,lastSize=-1,lastMap=new Map()
+const latest=id=>{
+ const log=qb().log
+ if(log!==lastLog||log.length!==lastSize){lastMap=new Map(log.map(a=>[a.id,a]));lastLog=log;lastSize=log.length}
+ return lastMap.get(id)
+}
 function nextQ(id){
  const a=latest(id)
  if(!a)return ''
@@ -784,7 +1026,8 @@ const dueQ=(q,day=today)=>!!latest(q.id)&&nextQ(q.id)<=day
 const qToday=()=>qb().log.filter(a=>a.date===today).length
 const qmeter=(done,n)=>`<div class="qmeter"><i style="width:${Math.min(100,100*done/(n||1))}%"></i></div>`
 const qcircle=()=>`<div class="qcircle" style="--angle:${Math.min(360,360*qToday()/qb().goal)}deg"><span>${qToday()}/${qb().goal}</span></div>`
-let qf={ci:'',topic:'',filter:'all',mode:'tutor',limit:5},tick=0
+const freshFilter=()=>({ci:'',topic:'',filter:'all',mode:'tutor',limit:5,fonte:'',banca:'',ano:''})
+let qf=freshFilter(),tick=0
 const clockText=n=>[Math.floor(n/60),n%60].map(i=>String(i).padStart(2,'0')).join(':')
 function qtick(){
  const r=qb().run
@@ -796,19 +1039,17 @@ setInterval(()=>{if(tick){qtick();const el=$('#qtime');if(el)el.textContent=cloc
 window.addEventListener('pagehide',qpause);window.addEventListener('pageshow',qclock)
 document.addEventListener('visibilitychange',()=>document.hidden?qpause():qclock())
 function qlist(f=qf){
- return Q.filter(q=>(f.ci===''||q.ci===+f.ci)&&(!f.topic||q.topic===f.topic)&&({all:true,new:!latest(q.id),miss:!!weak(latest(q.id)),star:qb().stars.includes(q.id),due:dueQ(q)})[f.filter])
+ return Q.filter(q=>(f.ci===''||q.ci===+f.ci)&&(!f.fonte||(f.fonte==='prova')===!!q.exam)&&(!f.banca||q.exam?.banca===f.banca)&&(!f.ano||String(q.exam?.ano)===String(f.ano))&&(!f.topic||q.topic===f.topic)&&({all:true,new:!latest(q.id),miss:!!weak(latest(q.id)),star:qb().stars.includes(q.id),due:dueQ(q)})[f.filter])
 }
 const missed=()=>Q.filter(q=>weak(latest(q.id)))
 function dailyList(){
- const score=q=>!latest(q.id)?current.ids.includes(q.id)?2:3:dueQ(q)?weak(latest(q.id))?0:1:weak(latest(q.id))?4:5
- const offset=Math.floor(+noon(today)/86400000)%5
- const order=q=>(Q.indexOf(q)%5)*5+(q.ci+offset)%5
- return [...Q].sort((a,b)=>score(a)-score(b)||(latest(a.id)?.date||'').localeCompare(latest(b.id)?.date||'')||order(a)-order(b)).slice(0,Math.max(1,qb().goal-qToday()))
+ const mix=q=>seedOf(today+q.id),score=q=>!latest(q.id)?current.ids.includes(q.id)?2:3:dueQ(q)?weak(latest(q.id))?0:1:weak(latest(q.id))?4:5
+ return Q.map(q=>({q,s:score(q),d:latest(q.id)?.date||'',m:mix(q)})).sort((a,b)=>a.s-b.s||a.d.localeCompare(b.d)||a.m-b.m).slice(0,Math.max(1,qb().goal-qToday())).map(x=>x.q)
 }
 const qpromo=()=>`<section class="box qpromo">${qcircle()}<div class="grow"><h3>${qb().run?'Treino em andamento':qToday()>=qb().goal?'Meta do dia atingida':'Questões do dia'}</h3><small>${qb().run?'Questão '+(qb().run.pos+1)+' de '+qb().run.ids.length+' · Progresso salvo':Q.filter(q=>dueQ(q)).length+' para revisar · '+Q.filter(q=>!latest(q.id)).length+' inéditas'}</small></div>${link('questoes','Banco de questões')}${qb().run?link('treino','Continuar treino','primary'):qToday()>=qb().goal?link('questoes/erros','Ver caderno','secondary'):act('qDaily','Treinar agora '+icon('ChevronRight'),'primary')}</section>`
 function qstats(){
  const n=qb().log.length, ok=qb().log.filter(right).length
- return `<aside class="qbox qstack"><div class="row"><h2>Meu desempenho</h2>${act('qGoal','Editar meta')}</div><div class="flex">${qcircle()}<div><h3>Questões hoje</h3><small>Meta diária de ${qb().goal} respostas</small></div></div><div class="qmore"><span class="qresults">${n?Math.round(ok*100/n)+'%':'—'}</span><small>${n?ok+' acertos em '+n+' respostas, incluindo repetições.':'A precisão aparece após a primeira resposta.'}</small></div>${C.map((c,i)=>{
+ return `<aside class="qbox qstack"><div class="row"><h2>Meu desempenho</h2>${act('qGoal','Editar meta')}</div><div class="flex">${qcircle()}<div><h3>Questões hoje</h3><small>Meta diária de ${qb().goal} respostas</small></div></div><div class="qmore"><span class="qresults">${n?Math.round(ok*100/n)+'%':'—'}</span><small>${n?ok+' acertos em '+n+' respostas, incluindo repetições.':'A precisão aparece após a primeira resposta.'}</small></div>${S.map((c,i)=>{
  const a=qb().log.filter(t=>qby(t.id).ci===i),k=a.filter(right).length
  return act('qSubject',`<span class="row"><strong>${e(c.name.replace('Sistema ',''))}</strong><small>${a.length?k+'/'+a.length+' · '+Math.round(k*100/a.length)+'%':'Sem treino'}</small></span>`+qmeter(k,a.length),'qmini',i)
  }).join('')}${weekScores()}<div class="qmore qstack"><h3>O que revisar</h3>${missed().length?`<p class="qsub">${missed().filter(q=>!right(latest(q.id))).length} erros e ${missed().filter(q=>right(latest(q.id))).length} acertos com dúvida na última tentativa.</p>`+link('questoes/erros','Abrir caderno '+icon('ChevronRight')):empty('Erros e acertos com dúvida ficam aqui até você acertar com segurança.')}</div></aside>`
@@ -821,30 +1062,31 @@ const qstar=q=>qtoggle('qStar',q.id,icon('Star')+(qb().stars.includes(q.id)?'Sal
 function qbank(sub){
  const n=qlist().length, run=qb().run
  const topics=[...new Set(Q.filter(q=>qf.ci===''||q.ci===+qf.ci).map(q=>q.topic))]
- const tabs=[['questoes','Montar treino'],['questoes/erros','Caderno de erros · '+myQuestions().length],['questoes/salvas','Salvas · '+qb().stars.length]]
+ const tabs=[['questoes','Montar treino'],['questoes/provas','Provas'],['questoes/erros','Caderno de erros · '+myQuestions().length],['questoes/salvas','Salvas · '+qb().stars.length]]
  const head=intro('Banco de questões',qb().last?link('resultado','Último resultado '+icon('ChevronRight')):'')+
  `<div class="qbar" style="margin-bottom:18px">${tabs.map(([v,t])=>`<a href="#${v}" class="qpill" aria-pressed="${v===route().join('/')}">${t}</a>`).join('')}</div>`
  const banner=run?`<div class="qbox qsummary qstack"><div class="qfoot"><div><h2>Retome seu treino</h2><small>${run.mode==='exam'?'Simulado':'Estudo'} · Questão ${run.pos+1} de ${run.ids.length}</small></div>${link('treino','Continuar','primary')}</div>${act('qDiscard','Encerrar treino atual')}</div>`:''
  let main
  if(sub==='erros')main=notebook()
+ else if(sub==='provas')main=examsPage()
  else if(sub==='salvas'){
  const list=Q.filter(q=>qb().stars.includes(q.id))
  main=`<div class="qbox qstack"><div class="qfoot"><h2>Questões salvas</h2>${list.length?act('qRepeat','Treinar estas '+icon('RotateCcw'),'primary',sub):''}</div><p class="qsub">Use a estrela durante o treino para montar sua lista.</p>${list.map(q=>{
  const a=latest(q.id)
- return `<div class="qmore qstack"><div class="row"><small>${e(C[q.ci].code)} · ${q.topic}</small>${qstar(q)}</div><p>${q.text}</p><div class="qfoot"><small>${a?(right(a)?a.doubt?'Acerto com dúvida':'Acerto':'Erro')+' · '+fmt(a.date):'Inédita'}</small>${act('qOne','Resolver agora','secondary',q.id)}</div>${a?`<details><summary>Conferir explicação</summary>${qwhy(q,a)}</details>`:''}</div>`
+ return `<div class="qmore qstack"><div class="row"><small>${e(q.exam?numberQ(q):S[q.ci].code)} · ${q.topic}</small>${qstar(q)}</div><p class="qtext">${tx(q)}</p><div class="qfoot"><small>${a?(right(a)?a.doubt?'Acerto com dúvida':'Acerto':'Erro')+' · '+fmt(a.date):'Inédita'}</small>${act('qOne','Resolver agora','secondary',q.id)}</div>${a?`<details><summary>Conferir explicação</summary>${qwhy(q,a)}</details>`:''}</div>`
  }).join('')||empty('Você ainda não salvou questões.')}</div>`
  }else{
- const available=qlist({ci:'',topic:'',filter:'due'}).length
- main=`<div class="qbox qstack"><div class="qfoot"><h2>Novo treino</h2><span class="chip">${Q.length} questões autorais</span></div><div class="qfields">${qfilter('qci','Disciplina',[['','Todas as disciplinas'],...C.map((c,i)=>[i,c.code+' · '+c.name])],qf.ci)}${qfilter('qtopic','Tema',[['','Todos os temas'],...topics.map(t=>[t,t])],qf.topic)}${qfilter('qfilter','Histórico',[['all','Todas'],['new','Inéditas'],['miss','Erros e dúvidas'],['star','Salvas'],['due','Revisão pendente']],qf.filter)}${qfilter('qlimit','Quantidade máxima',[1,3,5,10,15,25].map(i=>[i,String(i)]),qf.limit)}</div>
+ const available=qlist({...freshFilter(),filter:'due'}).length,exams=bankInfo?.provas||[]
+ main=`<div class="qbox qstack"><div class="qfoot"><h2>Novo treino</h2><span class="chip">${Q.length.toLocaleString('pt-BR')} questões</span></div><div class="qfields">${exams.length?qfilter('qfonte','Fonte',[['','Provas e questões autorais'],['prova','Só provas de residência'],['aut','Só questões autorais']],qf.fonte)+qfilter('qbanca','Prova',[['','Todas as provas'],...uniq(exams.map(p=>p.banca)).map(b=>[b,b])],qf.banca)+qfilter('qano','Ano',[['','Todos os anos'],...uniq(exams.map(p=>p.ano)).sort((a,b)=>b-a).map(y=>[y,y])],qf.ano):''}${qfilter('qci',exams.length?'Área':'Disciplina',[['',exams.length?'Todas as áreas':'Todas as disciplinas'],...S.map((c,i)=>[i,(i<C.length?c.code+' · ':'')+c.name])],qf.ci)}${qfilter('qtopic','Tema',[['','Todos os temas'],...topics.sort((a,b)=>a.localeCompare(b)).map(t=>[t,t])],qf.topic)}${qfilter('qfilter','Histórico',[['all','Todas'],['new','Inéditas'],['miss','Erros e dúvidas'],['star','Salvas'],['due','Revisão pendente']],qf.filter)}${qfilter('qlimit','Quantidade máxima',[1,3,5,10,15,25,50,100].map(i=>[i,String(i)]),qf.limit)}</div>
  <h3>Quando ver a correção?</h3><div class="qmodes">${qtoggle('qMode','tutor','<strong>Após cada resposta</strong><small>Estude a explicação antes de avançar.</small>',qf.mode==='tutor','qmod')}${qtoggle('qMode','exam','<strong>No final do simulado</strong><small>Resolva o bloco e depois confira o gabarito.</small>',qf.mode==='exam','qmod')}</div>
  <div class="qfoot qmore"><div><strong>${n} ${n===1?'disponível':'disponíveis'}</strong><small>${n?'Ordem aleatória · Sem limite de tempo':'Altere os filtros para continuar.'}</small></div>${n?act('qStart','Iniciar com '+Math.min(n,qf.limit)+icon('ChevronRight'),'primary'):act('qClear','Limpar filtros','secondary')}</div></div>
  <div class="qbox qstack"><div class="row"><h2>Treino do dia</h2><span class="chip">${available} para revisar</span></div><p class="qsub">Primeiro, as revisões vencidas. Depois, as inéditas da revisão em destaque e as de outros temas. Erros e dúvidas voltam em 1 dia e acertos seguros em 7 dias.</p><div class="qbar">${qToday()<qb().goal?act('qDaily','Treinar para a meta','secondary'):'<span class="chip">Meta atingida</span>'}${available?act('qDue','Resolver pendências','secondary'):''}</div></div>`
  }
- return `<div class="qsection">${head}<div class="qgrid"><div class="qstack">${banner+(sub?'':clinicalCall())+main}<small>Questões autorais para estudo acadêmico. Confira as fontes no gabarito.</small></div>${qstats()}</div></div>`
+ return `<div class="qsection">${head}<div class="qgrid"><div class="qstack">${banner+(sub==='provas'||sub?'':clinicalCall())+main}<small>${bankInfo?'Provas com o gabarito marcado em cada arquivo. A divisão por área e tema é automática e pode ter falhas.':'Questões autorais para estudo acadêmico. Confira as fontes no gabarito.'}</small></div>${qstats()}</div></div>`
 }
 function qwhy(q,a){
  const status=!right(a)?'Você errou':a.doubt?'Acerto com dúvida':'Acerto seguro'
- return `<div class="qwhy ${weak(a)?'qmiss':''}"><strong>${status} · Resposta ${'ABCD'[q.right]}</strong><p>${q.why}</p><a href="${e(qrefs[q.source][1])}" target="_blank" rel="noopener noreferrer">Consultar ${e(qrefs[q.source][0])} ${icon('ArrowUpRight')}</a></div>${brainActions(q,a)}`
+ return `<div class="qwhy ${weak(a)?'qmiss':''}"><strong>${status} · Resposta ${letters(q)}</strong><p>${q.exam?e(q.why):q.why}</p>${q.exam?'':`<a href="${e(qrefs[q.source][1])}" target="_blank" rel="noopener noreferrer">Consultar ${e(qrefs[q.source][0])} ${icon('ArrowUpRight')}</a>`}</div>${brainNotes(q)}${brainActions(q,a)}`
 }
 function training(){
  const r=qb().run
@@ -854,8 +1096,8 @@ function training(){
  const label=done?next:r.mode==='exam'?(r.pos===r.ids.length-1?'Finalizar simulado':'Confirmar e avançar'):'Confirmar resposta'
  return `<section class="qdeck qstack"><div class="qfoot">${link('questoes',icon('ChevronLeft')+'Pausar e sair')}<span class="flex qsub">${icon('Clock3')}<span class="qcount" id="qtime">${clockText(r.secs)}</span></span></div>
  <div class="qbox qstack"><div class="row"><span class="kicker">${r.mode==='exam'?'Simulado':'Treino'} · ${r.pos+1} de ${r.ids.length}</span>${qstar(q)}</div>${qmeter(r.answers.length,r.ids.length)}
- <small>${e(C[q.ci].name)} · ${q.topic}</small><h1 class="qanswer" style="font:500 clamp(18px,1.8vw,22px)/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:-.2px">${q.text}</h1>
- ${q.opts.map((op,i)=>`<button class="qopt ${done?(i===q.right?'qright':i===a.pick?'qwrong':''):''}" data-act="qPick" data-id="${i}" aria-pressed="${i===r.pick}" ${done?'disabled':''}><b>${'ABCD'[i]}</b><span>${op}</span>${done?(i===q.right?icon('CircleCheck'):i===a.pick?icon('X'):''):''}</button>`).join('')}
+ <small>${q.exam?e(numberQ(q))+' · ':''}${e(S[q.ci].name)} · ${q.topic}</small><h1 class="qanswer qtext" style="font:500 clamp(18px,1.8vw,22px)/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:-.2px">${tx(q)}</h1>${figures(q.fig)}
+ ${q.opts.map((op,i)=>`<button class="qopt ${done?(q.ok.includes(i)?'qright':i===a.pick?'qwrong':''):''}" data-act="qPick" data-id="${i}" aria-pressed="${i===r.pick}" ${done?'disabled':''}><b>${'ABCDE'[i]}</b><span class="grow">${op||!q.ofig?.[i]?ox(q,i):''}${q.ofig?.[i]?'<span class="qfig">'+q.ofig[i].map(f=>'<img src="/api/atlas?op=fig&amp;id='+e(f)+'" alt="Figura da alternativa '+'ABCDE'[i]+'">').join('')+'</span>':''}</span>${done?(q.ok.includes(i)?icon('CircleCheck'):i===a.pick?icon('X'):''):''}</button>`).join('')}
  ${done?qwhy(q,a):''}
  <div class="qfoot">${done?act('qNote',icon('NotebookPen')+'Anotar','textlink',q.id):qtoggle('qDoubt','',icon(r.doubt?'CircleCheck':'Circle')+'Fiquei em dúvida',r.doubt)}<button class="primary" data-act="qConfirm" ${r.pick===null?'disabled':''}>${label} ${icon('ChevronRight')}</button></div>
  <small>${done?'Revisão na agenda em '+(weak(a)?'1 dia.':'7 dias.'):r.mode==='exam'?'A resposta é definitiva ao avançar. A correção aparece no final.':'Se marcar dúvida, a questão volta para revisão mesmo se acertar.'}</small></div></section>`
@@ -867,7 +1109,7 @@ function qresult(){
  return `<div class="qdeck qstack"><div class="qfoot"><h1>Resultado</h1>${link('questoes','Voltar ao banco')}</div><div class="qbox qsummary qstack"><small>${r.mode==='exam'?'Simulado':'Treino'} · ${fmt(r.answers.at(-1).date)} · ${clockText(r.secs)}</small><h2>${k} de ${n} · ${Math.round(100*k/n)}% de acerto</h2><p>${n-k} erros · ${redo.filter(right).length} acertos com dúvida · ${n-redo.length} acertos seguros</p>${nextPractice()}<div class="qbar">${redo.length?act('qAgain','Refazer erros e dúvidas','primary'):link('questoes','Novo treino','primary')}${link('questoes/erros','Caderno de erros','textlink')}</div></div>
  <h2>Gabarito comentado</h2>${r.answers.map((a,i)=>{
  const q=qby(a.id)
- return `<details ${i===0?'open':''}><summary>${i+1}. ${q.topic} · ${right(a)?a.doubt?'Dúvida':'Acerto':'Erro'}</summary><div class="qstack"><p>${q.text}</p><p class="qsub">Sua resposta · ${'ABCD'[a.pick]}. ${q.opts[a.pick]}</p><strong>Gabarito · ${'ABCD'[q.right]}. ${q.opts[q.right]}</strong>${qwhy(q,a)}<div class="qfoot">${qstar(q)}${act('qNote',icon('NotebookPen')+'Anotar','textlink',q.id)}</div></div></details>`
+ return `<details ${i===0?'open':''}><summary>${i+1}. ${q.topic} · ${right(a)?a.doubt?'Dúvida':'Acerto':'Erro'}</summary><div class="qstack"><p class="qtext">${tx(q)}</p>${figures(q.fig)}<p class="qsub">Sua resposta · ${'ABCDE'[a.pick]}. ${ox(q,a.pick)}</p><strong>Gabarito · ${letters(q)}. ${q.exam?e(answerOf(q)):q.opts[q.right]}</strong>${qwhy(q,a)}<div class="qfoot">${qstar(q)}${act('qNote',icon('NotebookPen')+'Anotar','textlink',q.id)}</div></div></details>`
  }).join('')}</div>`
 }
 function qopen(list,mode='tutor'){
@@ -882,13 +1124,13 @@ function qact(action,id){
  const b=qb(),r=b.run
  switch(action){
  case 'qSubject':
-  qf={ci:id,topic:'',filter:'all',mode:'tutor',limit:5}
+  qf={...freshFilter(),ci:id}
   if(location.hash==='#questoes')render(true);else go('questoes')
   return
  case 'qMode':qf.mode=id;break
- case 'qClear':qf.ci=qf.topic='';qf.filter='all';break
+ case 'qClear':qf={...freshFilter(),mode:qf.mode,limit:qf.limit};break
  case 'qGoal':
-  show('Meta diária',qfilter('newGoal','Respostas por dia',[3,5,10,15,20,25].map(n=>[n,n+' questões']),b.goal)+act('qSaveGoal','Salvar meta','primary'));return
+  show('Meta diária',qfilter('newGoal','Respostas por dia',[3,5,10,15,20,25,30,50,100].map(n=>[n,n+' questões']),b.goal)+act('qSaveGoal','Salvar meta','primary'));return
  case 'qSaveGoal':b.goal=+$('#newGoal').value;break
  case 'qStart':{
   const l=qlist()
@@ -898,9 +1140,9 @@ function qact(action,id){
  case 'qSeeDay':selected=id;go('agenda');return
  case 'qLesson':{const l=L.find(l=>l.key===id);if(l)return qopen(l.ids.map(qby),qf.mode);return}
  case 'qDaily':return qopen(dailyList())
- case 'qDue':return qopen(Q.filter(q=>dueQ(q)))
+ case 'qDue':return qopen(Q.filter(q=>dueQ(q)).slice(0,50))
  case 'qOne':if(modal.open)modal.close();return qopen([qby(id)])
- case 'qRepeat':return qopen(id==='erros'?missed().sort((a,b)=>topicStats().findIndex(t=>t.topic===a.topic)-topicStats().findIndex(t=>t.topic===b.topic)):Q.filter(q=>b.stars.includes(q.id)))
+ case 'qRepeat':return qopen(id==='erros'?(()=>{const order=new Map(topicStats().map((t,i)=>[t.topic,i]));return missed().sort((a,b)=>order.get(a.topic)-order.get(b.topic)).slice(0,50)})():Q.filter(q=>b.stars.includes(q.id)))
  case 'qAgain':return qopen(b.last.answers.filter(weak).map(a=>qby(a.id)))
  case 'qDiscard':if(!confirm('Encerrar o treino incompleto? As respostas já corrigidas ficam salvas.'))return;b.run=null;break
  case 'qStar':{
@@ -912,7 +1154,7 @@ function qact(action,id){
  }
  case 'qNote':{
   const q=qby(id);editor('note','')
-  const f=$('#editor').elements;f.title.value=q.topic+' · '+id.toUpperCase();f.subject.value=C[q.ci].name;f.body.value=q.text+'\n\nO que preciso lembrar:\n';f.body.focus();return
+  const f=$('#editor').elements;f.title.value=q.topic+' · '+(q.exam?numberQ(q):id.toUpperCase());f.subject.value=q.exam?'Geral':C[q.ci].name;f.body.value=q.text+'\n\nO que preciso lembrar:\n';f.body.focus();return
  }
  case 'qPick':if(!r||r.answers[r.pos])return;r.pick=+id;break
  case 'qDoubt':if(!r||r.answers[r.pos])return;r.doubt=!r.doubt;break
@@ -935,9 +1177,9 @@ function qact(action,id){
  save();render()
 }
 document.addEventListener('change',ev=>{
- const fields={qci:'ci',qtopic:'topic',qfilter:'filter',qlimit:'limit'}
+ const fields={qci:'ci',qtopic:'topic',qfilter:'filter',qlimit:'limit',qfonte:'fonte',qbanca:'banca',qano:'ano'}
  const k=fields[ev.target.id]
- if(k){qf[k]=k==='limit'?+ev.target.value:ev.target.value;if(k==='ci')qf.topic='';render()}
+ if(k){qf[k]=k==='limit'?+ev.target.value:ev.target.value;if(k==='ci')qf.topic='';if(k==='fonte'&&qf.fonte!=='prova')qf.banca=qf.ano='';if((k==='banca'||k==='ano')&&qf[k])qf.fonte='prova';render()}
 })
 function agenda(d){
  const tasks=state.tasks.filter(t=>t.date===d)
@@ -1001,11 +1243,6 @@ function study(l,i){
  const quiz=state.checks['quiz'+l.key],read=state.checks['read'+l.key]
  return '<div class="reading"><div class="row">'+link('revisoes',''+'Estudos')+act('note',icon('NotebookPen')+'Anotar','secondary','')+'</div><small class="kicker">'+e(c?.name||'Medicina')+' · '+(l.date?fmt(l.date,{day:'numeric',month:'long',year:'numeric'}):'Complementar')+'</small><h1>'+e(l.name)+'</h1>'+myRefs(l)+'<article class="box article">'+l.body+(l.sources?.length?'<p class="muted"><small>Fonte · '+l.sources.map(e).join(' · ')+'</small></p>':'')+'</article><div class="compact">'+act('toggle',icon(read?'CircleCheck':'Circle')+(read?'Leitura concluída':'Concluir leitura'),'secondary','read'+l.key)+act('toggle',icon(quiz?'CircleCheck':'Circle')+(quiz?'Questões feitas':'Marcar questões feitas'),'secondary','quiz'+l.key)+activeLesson(l)+link('cartoes/'+i,'Revisar cartões '+'','primary')+'</div><div class="links">'+(c?link('disciplina/'+C.indexOf(c),'Temas da disciplina '+''):'')+act('anki',icon('Download')+'TSV para Anki','textlink',i)+'</div></div>'
 }
-let deck=0,flip=false
-function flash(l,i,k){
- const card=l.cards[deck]
- return '<div class="reading"><div class="row">'+link('revisoes',''+'Revisões')+act('anki',icon('Download')+'Anki','textlink',i)+'</div><h2>'+e(l.name)+'</h2><small>'+(k?'D+'+k+' · ':'')+'Cartão '+(deck+1)+' de '+l.cards.length+'</small>'+act('flip','<small class="kicker">'+(flip?'Resposta':'Pergunta')+'</small><p>'+e(card[flip?1:0])+'</p><span class="textlink">'+icon('RotateCcw')+(flip?'Ver pergunta':'Revelar resposta')+'</span>','flash box'+(flip?' back':''))+'<div class="row">'+(deck?act('previous',icon('ChevronLeft')+'Anterior'):'<span></span>')+(flip?'<div class="compact">'+act('rate','Rever depois','secondary','0')+act('rate','Lembrei '+icon('Check'),'primary','1')+'</div>':'')+'</div></div>'
-}
 function notes(){
  return intro('Minhas notas',act('note',icon('Plus')+'Nova nota','primary'))+'<p class="muted">'+(account?'Sincronizadas com sua conta.':'Salvas neste navegador.')+' Evite registrar dados pessoais de pacientes ou colegas.</p>'+section('Caderno · '+state.notes.length)+'<div class="grid">'+(state.notes.map(n=>act('note','<div><small>'+e(n.subject)+' · '+fmt(n.date)+'</small><h3 class="note">'+e(n.title)+'</h3><p class="note">'+e(n.body.slice(0,180))+'</p></div>','box item lift',n.id)).join('')||empty('Escreva sua primeira dúvida ou ideia de aula.'))+'</div>'
 }
@@ -1018,7 +1255,10 @@ function render(reset=false){
  if(reset&&window.innerWidth<=1000){const active=$('nav a.active');if(active)$('nav').scrollLeft=Math.max(0,active.offsetLeft-80)}
  if(modal.open)modal.close()
  const y=window.scrollY
- app.innerHTML= r==='desempenho'?intro('Desempenho')+'<div class="qgrid">'+qstats()+'<div class="qbox qstack"><h2>Prioridades do Atlas Brain</h2><p>Primeiro os temas com mais erros e dúvidas na última tentativa. Os percentuais consideram todas as respostas.</p>'+topicStats().map(t=>act('topicRun','<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.weakCount+' pendentes · '+t.n+' respostas</small></span>'+(t.n?t.percent+'%':'Inédito')+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</div></div>':r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ const page= r==='desempenho'?intro('Desempenho')+'<div class="qgrid">'+qstats()+'<div class="qbox qstack"><h2>Prioridades do Atlas Brain</h2><p>Primeiro os temas com mais erros e dúvidas na última tentativa. Os percentuais consideram todas as respostas.</p>'+topicStats().filter((t,i,all)=>t.n||all.length<20).map(t=>act('topicRun','<span class="grow"><b>'+e(t.topic)+'</b><small>'+t.weakCount+' pendentes · '+t.n+' respostas</small></span>'+(t.n?t.percent+'%':'Inédito')+icon('ChevronRight'),'topicRow',t.topic)).join('')+'</div></div>':r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):r==='revisar'?reviewRoute():r==='perguntar'?askPage():home()
+ app.innerHTML=page
+ wireAsk()
+ document.body.classList.toggle('focus',page.startsWith('<section class="rv"'))
  if(reset&&k==='questoes')app.querySelector('[data-act=qLesson]')?.scrollIntoView({block:'center'})
  else window.scrollTo(0,reset?0:y)
 }
@@ -1051,7 +1291,7 @@ function profile(){
    const obj=JSON.parse(await file.text())
    if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
    if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
-    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{},decks:Array.isArray(obj.decks)?obj.decks.filter(d=>d&&typeof d.name==='string'&&typeof d.id==='string'):[],mistakes:Array.isArray(obj.mistakes)?obj.mistakes.filter(n=>n&&qby(n.id)&&/^\d{4}-\d\d-\d\d$/.test(n.date)):[],cards:Array.isArray(obj.cards)?obj.cards.filter(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&typeof c.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.due)):[]};save();render();toast('Cópia restaurada.')
+    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{},decks:Array.isArray(obj.decks)?obj.decks.filter(d=>d&&typeof d.name==='string'&&typeof d.id==='string'):[],mistakes:Array.isArray(obj.mistakes)?obj.mistakes.filter(n=>n&&typeof n.id==='string'&&(qby(n.id)||n.id.startsWith('p-'))&&/^\d{4}-\d\d-\d\d$/.test(n.date)):[],cards:Array.isArray(obj.cards)?obj.cards.filter(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&typeof c.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.due)):[]};save();render();toast('Cópia restaurada.')
    }
   }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
  }
@@ -1066,32 +1306,28 @@ document.addEventListener('click',ev=>{
  if(!btn){if(ev.target.closest('a')&&modal.open)modal.close();return}
  const {act:a,id}=btn.dataset
  if(a.startsWith('q'))return qact(a,id)
+ if(a.startsWith('rv'))return reviewAct(a,id)
  switch(a){
  case 'invite':case 'panel':case 'cancel':case 'allow':case 'deny':case 'claim':manage(a,id,btn);return
  case 'createCard':composeCard('',id);return
  case 'editCard':composeCard(id,'');return
- case 'topicRun':return qopen(Q.filter(q=>q.topic===id).sort((a,b)=>Number(!!weak(latest(b.id)))-Number(!!weak(latest(a.id)))))
+ case 'topicRun':{const rank=q=>weak(latest(q.id))?0:latest(q.id)?2:1;return qopen(Q.filter(q=>q.topic===id).sort((a,b)=>rank(a)-rank(b)||seedOf(today+a.id)-seedOf(today+b.id)).slice(0,20))}
+ case 'theme':return switchTheme()
+ case 'examFull':return openExam(id,'exam')
+ case 'examStudy':return openExam(id,'tutor')
  case 'errorEntry':return errorEditor(qby(id))
  case 'generate':return generator(qby(id))
+ case 'askAbout':if(chat.id!==id||!chat.list.length)chat={id,list:[],busy:false};if(modal.open)modal.close();return go('perguntar')
+ case 'askFree':chat={id:'',list:[],busy:false};return render()
+ case 'askClear':chat={id:chat.id,list:[],busy:false};return render()
+ case 'askTip':return ask(id)
  case 'origin':return reviewPanel(qby(id))
  case 'studyRelated':filterCards={deck:'',topic:'',question:id};go('meus-cartoes');return
  case 'newDeck':return newDeck()
  case 'openDeck':filterCards={deck:id,topic:'',question:''};render();return
  case 'tryNotebook':return qopen([...document.querySelectorAll('[data-notebook]')].map(el=>qby(el.dataset.notebook)))
- case 'practice':case 'allCards':reviewQueue=id?[id]:filteredCards().filter(c=>a==='allCards'||c.due<=today).map(c=>c.id);practice('');return
- case 'revealCard':practice(id,true);return
- case 'knowCard':case 'missCard':{
-  const c=state.cards.find(x=>x.id===id)
-  if(!c)return
-  c.level=a==='knowCard'?Math.min(3,c.level+1):0
-  c.due=shift(today,[0,1,7,30][c.level])
-  state.cards=state.cards.filter(x=>x.id!==id).concat(c)
-  save();render()
-  reviewQueue=reviewQueue.filter(x=>x!==id);if(reviewQueue.length)practice('')
-  else toast(c.level?'Próxima revisão em '+fmt(c.due):'Cartão mantido para hoje.')
-  return
- }
- case 'group':if(['capitulos','complementos','pdf'].includes(id)){readingGroup=id;render()}return
+ case 'practice':case 'allCards':return openReview(id?[id]:filteredCards().filter(c=>a==='allCards'||c.due<=today).map(c=>c.id),id?'Um cartão':filterCards.deck?deckName(filterCards.deck):'Todos os decks')
+ case 'group':if(['capitulos','complementos','pdf','provas'].includes(id)){readingGroup=id;render()}return
  case 'readBook':{
   const query=$('#libquery')?.value||''
   state.reading??={};state.reading[id]=!state.reading[id];save();render()
@@ -1102,7 +1338,7 @@ document.addEventListener('click',ev=>{
  case 'pdf':window.print();return
  case 'share':{
  if(location.protocol==='file:'){show('Compartilhar o Atlas','<p>Compartilhe só a versão pública, sem seus links pessoais.</p><input id="shareUrl" readonly value="https://atlas-medicina-umber.vercel.app/">'+act('copy','Copiar link','primary'));return}
- const where=['questoes','treino','resultado'].includes(route()[0])?'#questoes':location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
+ const where=['questoes','treino','resultado','revisar'].includes(route()[0])?'#questoes':location.hash.match(/^#(?:inicio|agenda|notas|revisoes|disciplinas|(?:estudo|disciplina|cartoes)\/\d+)$/)?.[0]||''
  const address=location.origin+location.pathname+where
  show('Compartilhar página','<p>Quem abrir o link verá o portal e os estudos. O link não inclui suas notas, seus documentos nem suas respostas.</p><input aria-label="Link do portal" readonly id="shareUrl" value="'+e(address)+'">'+act('copy','Copiar link','primary'))
  $('#shareUrl').select();return
@@ -1122,18 +1358,7 @@ case 'close':modal.close();return
  case 'today':selected=today;break
  case 'toggle':state.checks[id]=!state.checks[id];save();break
  case 'anki':download('Atlas-'+(L[id].date||'UC10')+'.tsv',L[id].cards.map(row=>row.join('\t')).join('\n')+'\n','text/tab-separated-values;charset=utf-8');return
- case 'flip':flip=!flip;break
- case 'previous':deck=Math.max(0,deck-1);flip=false;break
- case 'rate':{
-  const [,i,k]=route(),l=L[i]
-  state.mastered[l.key+'-'+deck]=id==='1';save()
-  if(++deck===l.cards.length){
-   const count=l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length
-   state.checks[(k?'rev'+k:'cards')+l.key]=true;save()
-   go('revisoes');toast('Rodada concluída · '+count+' de '+l.cards.length+' lembrados.');return
-  }
-  flip=false;break
- }}
+ }
  render()
 })
 document.addEventListener('input',ev=>{
@@ -1142,9 +1367,10 @@ document.addEventListener('input',ev=>{
 })
 document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!modal.open&&!ev.target.matches('input,textarea,select')){ev.preventDefault();search()}})
 document.addEventListener('click',ev=>{if(ev.target.closest('a')?.hash===location.hash && location.hash==='#inicio'){selected=today;render(true)}})
-window.addEventListener('hashchange',()=>{receiveLink();deck=0;flip=false;if(route()[0]==='inicio')selected=today;render(true)})
+window.addEventListener('hashchange',()=>{receiveLink();if(!['revisar','cartoes'].includes(route()[0]))rv=null;if(route()[0]==='inicio')selected=today;render(true)})
 document.addEventListener('visibilitychange',()=>{const t=dayOf(new Date());if(!document.hidden&&today!==t&&!modal.open){selected=today=t;render(true)}})
 $('[data-act="search"]').innerHTML=icon('Search')
+paintTheme()
 syncLabel('')
 render(true)
 if(cloudSite&&!setup)connectAccount()
