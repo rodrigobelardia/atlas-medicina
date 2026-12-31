@@ -37,7 +37,7 @@ select{appearance:none;padding-right:35px;background:white url("data:image/svg+x
 @media print{header,footer,.reading>.row,.reading>.compact,.reading>.links,.reading>.qbox,.alert{display:none!important}body{background:#fff}.reading{display:block;max-width:100%}.article{padding:0;background:none;border:none;font-size:11pt}.article h2,.article h3{break-after:avoid}.article p{break-inside:avoid}}
 .identity{display:grid;justify-items:end;gap:2px}.identity a{font-size:13px}.identity .primary{padding:9px 14px}#who[hidden],.identity:has(#who[hidden]){display:none}#syncText{font-size:11px;max-width:119px;line-height:1.2;color:var(--pine);text-align:right}.authpage{background:#fff;border-radius:20px;max-width:520px;overflow:hidden;margin:42px auto;border:1px solid var(--line)}.loginArt{padding:32px;background:linear-gradient(125deg,#103d37,#106659);color:#fff;border-radius:16px}.loginArt small{color:#cdecb5;font-weight:bold;letter-spacing:2px;font-size:11px}.loginArt h1,.loginArt h2{font:normal 35px/1.15 var(--serif);margin:20px 0 10px}.loginArt p{font-size:15px;color:#e3f3ef}.loginArt .primary{background:#daf5bf;color:#174439;margin-top:18px}.authpage .loginArt{border-radius:0}.authform{padding:28px 32px;gap:15px}.authform label{display:grid;gap:7px;font-size:14px;font-weight:600}.authform input{width:100%;min-width:0;font-size:16px;font-weight:400}.authform .textlink{justify-content:center}.formError{color:#9d3934;font-size:14px}.formError:empty{display:none}.doc .grow small{display:block}.filters:has(#libquery){display:grid;grid-template-columns:1fr auto;gap:12px}#libquery{min-width:0}.qbox .grow{min-width:0}.tools:has(#who:not([hidden])) .avatar{display:none}#liblist a{overflow-wrap:anywhere}
 @media(max-width:1070px){nav{gap:10px}nav a{font-size:13px}.tools{gap:4px}}@media(max-width:900px){nav{gap:2px}.filters:has(#libquery){grid-template-columns:1fr}.authform,.loginArt{padding:22px}.authpage{margin:24px auto}}@media(max-width:590px){nav a{font-size:clamp(10px,2.83vw,12px)}.identity .primary{padding:7px 9px}.identity a{font-size:12px}.identity #syncText{font-size:10px;max-width:87px}.doc .qpill{font-size:11px;gap:5px;padding:7px 9px}.doc .qpill .i{width:16px}.filters .qbar .qpill{font-size:12px;padding:7px 9px}}
-</style>
+.authform .compact>a{flex:1;text-align:center}.authform input{font-size:16px}.qbox h3,.qbox p,.doc h3,dialog h3,dialog p{overflow-wrap:anywhere}#cardForm textarea{min-height:105px}</style>
 </head>
 <body>
 <header><div class="wrap row top"><a class="logo" href="#inicio" aria-label="Atlas · Início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6156"/><path d="M16 7H24V16H33V24H24V33H16V24H7V16H16Z" fill="#d6f7bc"/><path d="M5 20H14L17 15L21 25L24 20H35" fill="none" stroke="#0b6156" stroke-width="2.1" stroke-linejoin="round"/></svg>Atlas</a><nav aria-label="Principal"></nav>
@@ -191,19 +191,82 @@ function syncLabel(txt){
   node.hidden=!cloudSite
  }
 }
+let fullAccess=false,isAdmin=false,passLink=''
+function receiveLink(){
+ if(!cloudSite||!/^#cadastro\/[A-Za-z0-9_-]{43}$/.test(location.hash))return
+ passLink=location.hash.slice(10)
+ history.replaceState(null,'','/#cadastro')
+}
+receiveLink()
 function loginPage(){
  if(account)return accountPage()
- const first=!!setup
- return `<section class="qdeck authpage"><div class="loginArt"><small>ATLAS &nbsp; / &nbsp; MEDICINA</small><h1>${first?'Ative sua conta':'Entre no Atlas'}</h1><p>Acesse suas leituras e continue a revisão de onde parou, no celular ou no computador.</p></div><form class="qstack authform" id="authForm"><label>Usuário<input name="login" autocomplete="username" required maxlength="64" value="${e(viewUser)}" ${first?'readonly':''} autocapitalize="none" spellcheck="false"></label>
+ const reg=route()[0]==='cadastro',first=!!setup||reg
+ return `<section class="qdeck authpage"><div class="loginArt"><small>ATLAS &nbsp; / &nbsp; MEDICINA</small><h1>${setup?'Ative sua conta':reg?'Crie sua conta':'Entre no Atlas'}</h1><p>${passLink?'Seu convite inclui a biblioteca completa.':reg?'Tenha seus próprios flashcards, anotações e histórico de questões.':'Continue de onde parou, em qualquer dispositivo.'}</p></div><form class="qstack authform" id="authForm">
+ ${setup?'':'<div class="compact">'+link('entrar','Entrar',reg?'secondary':'primary')+link('cadastro','Criar conta',reg?'primary':'secondary')+'</div>'}
+ <label>Usuário<input name="login" autocomplete="username" required maxlength="30" minlength="3" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\\-]{2,29}" value="${e(viewUser)}" ${setup?'readonly':''} placeholder="Seu usuário" autocapitalize="none" spellcheck="false"></label>
+ ${reg?'<small>De 3 a 30 caracteres. Comece com letra ou número. Use letras sem acento, números, ponto, hífen ou sublinhado.</small>':''}
  <label>${first?'Crie sua senha':'Senha'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}" required minlength="12" maxlength="160" placeholder="${first?'Pelo menos 12 caracteres':'Sua senha'}"></label>
- ${first?'<label>Repita a senha<input type="password" name="check" autocomplete="new-password" minlength="12" maxlength="160" required></label><small>Use uma senha exclusiva. Salve-a no gerenciador de senhas do seu navegador.</small>':''}
- <div role="alert" id="authError" class="formError"></div><button type="submit" class="primary">${first?'Ativar e abrir biblioteca':'Entrar na minha conta'}</button>
+ ${setup?'<label>Repita a senha<input type="password" name="check" autocomplete="new-password" minlength="12" maxlength="160" required></label>':''}
+ ${first?'<small>Sem e-mail. Guarde o usuário e a senha no seu gerenciador de senhas.</small>':''}
+ <div role="alert" id="authError" class="formError"></div><button type="submit" class="primary">${setup?'Ativar e abrir biblioteca':reg?'Criar minha conta':'Entrar na minha conta'}</button>
  ${first?'':link('inicio','Continuar como visitante','textlink')}
- <small>${first?'Este convite é individual e só pode ser usado uma vez.':'No primeiro acesso, use o convite privado de ativação.'}</small></form></section>`
+ ${reg&&!passLink?'<small>O acesso aos livros e resumos depende de liberação pelo administrador.</small>':''}</form></section>`
 }
 function accountPage(){
  if(!account)return loginPage()
- return '<section class="qdeck qstack">'+intro('Minha conta')+`<div class="qbox qstack"><h2>${e(account)}</h2><p>${e(message)}</p><div class="compact">${link('leituras','Minhas leituras','primary')}${act('syncNow','Sincronizar agora','secondary')}${act('profile','Cópia de segurança','secondary')}</div><p class="qsub">Respostas, favoritos, revisões, notas, agenda e treino em andamento acompanham sua conta. Os documentos do Drive abrem com a permissão da conta Google.</p>${act('logout','Sair deste dispositivo','textlink')}</div></section>`
+ const panel=isAdmin?`<section class="qbox qstack"><small class="kicker">Administrador</small><h2>Gerenciar biblioteca</h2><p>Compartilhe o acervo por um link de uso único, válido por sete dias. Cada aluno mantém seu próprio progresso.</p><div class="compact">${act('invite','Criar link de acesso','primary')}${act('panel','Gerenciar alunos','secondary')}</div></section>`:''
+ return '<section class="qdeck qstack">'+intro('Minha conta')+`<div class="qbox qstack"><div class="qfoot"><h2>${e(account)}</h2><span class="chip">${isAdmin?'Administrador':fullAccess?'Aluno · biblioteca completa':'Aluno'}</span></div><p>${e(message)}</p><div class="compact">${link('leituras','Minhas leituras','primary')}${link('meus-cartoes','Meus flashcards','secondary')}${act('syncNow','Sincronizar agora','secondary')}${act('profile','Cópia de segurança','secondary')}</div><p class="qsub">Suas respostas, notas, revisões e flashcards ficam na sua conta.</p>${act('logout','Sair deste dispositivo','textlink')}</div>${panel}${passLink&&!fullAccess?act('claim','Liberar biblioteca com o convite','primary'):''}</section>`
+}
+async function manage(op,id,btn){
+ btn.disabled=true
+ try{
+  if(op==='claim'){
+   const r=await service('redeem',{code:passLink})
+   if(!r.ok)throw Error()
+   passLink='';await connectAccount();go('leituras');render();return
+  }
+  if(!isAdmin)return
+  if(op==='invite'){
+   const r=await service('invite',{})
+   if(!r.ok)throw Error()
+   show('Convite para a biblioteca','<p>Envie este link apenas ao aluno escolhido. Ele poderá cadastrar um usuário ou entrar com uma conta existente.</p><input readonly class="wide" id="shareUrl" value="'+location.origin+'/#cadastro/'+e(r.code)+'">'+act('copy','Copiar link','primary'))
+   $('#shareUrl').select();return
+  }
+  if(op==='allow'||op==='deny'||op==='cancel'){
+   if(op!=='allow'&&!confirm(op==='cancel'?'Cancelar todos os convites pendentes?':'Retirar o acesso de '+id+' à biblioteca? O progresso será mantido.'))return
+   const r=await service(op==='cancel'?'cancel':'permit',{login:id,access:op==='allow'})
+   if(!r.ok)throw Error()
+  }
+  const r=await service('panel')
+  if(!r.ok)throw Error()
+  if(modal.open)modal.close()
+  show('Alunos e convites','<div class="stack"><p>Convites pendentes · '+r.unused+'</p>'+(r.unused?act('cancel','Cancelar links pendentes','textlink'):'')+(r.students.map(u=>'<div class="doc"><div class="grow"><h3>'+e(u.login)+'</h3><small>'+(u.access?'Biblioteca completa':'Sem livros e resumos')+'</small></div>'+act(u.access?'deny':'allow',u.access?'Revogar':'Liberar','secondary',u.login)+'</div>').join('')||'<p>Sem cadastros de alunos por enquanto.</p>')+'</div>')
+ }catch{toast(op==='claim'?'Confira a validade do convite.':'Não foi possível concluir. Atualize e tente de novo.')}
+ finally{btn.disabled=false}
+}
+function personalCards(){
+ const cards=state.cards||[],due=cards.filter(c=>c.due<=today)
+ return intro('Meus flashcards',act('createCard','Novo flashcard','primary'))+'<div class="qbox qstack"><div class="qfoot"><h2>'+due.length+' para revisar hoje</h2><span class="chip">'+cards.length+' no total</span></div><p>Marque os cartões que lembrou para revisar em 1, 7 e 30 dias. Os que errou continuam na fila de hoje.</p><div class="compact">'+(due.length?act('practice','Revisar agora','primary'):'')+link('leituras','Minhas leituras','secondary')+link('revisoes','Revisões')+'</div></div>'+section('Meus cartões')+'<div class="stack">'+(cards.map(c=>'<div class="qbox qstack"><small>'+e(c.source||'Geral')+' · '+fmt(c.due)+'</small><h3>'+e(c.front)+'</h3><div class="compact">'+act('practice','Responder','primary',c.id)+act('editCard','Editar','secondary',c.id)+'</div></div>').join('')||empty('Comece com uma pergunta sobre o que acabou de ler.'))+'</div>'
+}
+function composeCard(id,source){
+ const c=(state.cards||[]).find(x=>x.id===id)
+ show(c?'Editar flashcard':'Novo flashcard','<form class="stack" id="cardForm"><label>Tema ou fonte<input name="source" maxlength="200" value="'+e(c?.source||source||'')+'"></label><label>Pergunta<textarea name="front" required maxlength="800" autofocus>'+e(c?.front||'')+'</textarea></label><label>Resposta<textarea name="back" required maxlength="4000">'+e(c?.back||'')+'</textarea></label><button class="primary">Salvar flashcard</button></form>')
+ $('#cardForm').onsubmit=ev=>{
+  ev.preventDefault()
+  const data=Object.fromEntries(new FormData(ev.target))
+  if(!data.front.trim()||!data.back.trim())return
+  if(c)Object.assign(c,data)
+  else (state.cards??=[]).unshift({...data,id:crypto.randomUUID(),due:today,level:0})
+  save();modal.close()
+  if(route()[0]==='meus-cartoes')render()
+  toast('Flashcard salvo em Revisões.')
+ }
+}
+function practice(id,answer=false){
+ const c=state.cards?.find(x=>id?x.id===id:x.due<=today)
+ if(!c)return
+ if(modal.open)modal.close()
+ show('Revisar flashcard','<div class="stack"><small>'+e(c.source||'Geral')+'</small><h3>'+e(c.front)+'</h3>'+(answer?'<p style="white-space:pre-wrap">'+e(c.back)+'</p><div class="compact">'+act('missCard','Repetir hoje','secondary',c.id)+act('knowCard','Lembrei','primary',c.id)+'</div>':act('revealCard','Mostrar resposta','primary',c.id))+'</div>')
 }
 function mergeState(prev,mine,other){
  function choose(a,b,c){return same(a,b)?c:b}
@@ -221,7 +284,7 @@ function mergeState(prev,mine,other){
  }
  const s={...other,...mine}
  for(const k of ['checks','mastered','reading'])s[k]=dict(prev[k],mine[k],other[k])
- for(const k of ['notes','tasks'])s[k]=list(prev[k],mine[k],other[k])
+ for(const k of ['notes','tasks','cards'])s[k]=list(prev[k]||[],mine[k]||[],other[k]||[])
  const a=prev.bank,b=mine.bank,c=other.bank
  s.bank={...c}
  for(const k of ['goal','run','last'])s.bank[k]=choose(a[k],b[k],c[k])
@@ -250,7 +313,7 @@ async function flush(){
    for(let tries=0;dirty&&tries<4;tries++){
     const next=snapshot(state)
     syncLabel('Salvando…')
-    const r=await service('save',{version:rev,state:next})
+    const r=await service('save',{login:account,version:rev,state:next})
     if(r.status===401){onExpired();return}
     if(r.status===409&&r.state){
      installState(mergeState(baseState,state,r.state))
@@ -278,7 +341,8 @@ function save(){
  dirty=true;syncLabel('Salvando…');clearTimeout(retryClock);retryClock=setTimeout(flush,320)
 }
 async function connectAccount(justSignedIn=false){
- if(!cloudSite||authCheck)return
+ if(!cloudSite)return
+ if(authCheck){if(justSignedIn){await new Promise(resolve=>setTimeout(resolve,100));return connectAccount(true)}return}
  if(dirty||writing){await flush();if(dirty)return}
  authCheck=true
  try{
@@ -286,19 +350,17 @@ async function connectAccount(justSignedIn=false){
   if(r.status===401){if(account){onExpired();return}syncLabel('');return}
   if(r.status!==200||!r.lib||!r.login)throw Error()
   if(dirty||writing)return
-  if(account&&r.version===rev){onlineLib=r.lib;syncLabel('Sincronizado');return}
+  if(account&&account!==r.login){onExpired();return}
+  const changed=fullAccess!==!!r.access
+  isAdmin=!!r.admin;fullAccess=r.access!==false
+  if(account&&!changed&&r.version===rev){onlineLib=r.lib;syncLabel('Sincronizado');return}
   const first=!account
   account=r.login;onlineLib=r.lib;rev=r.version
   if(r.state)installState(r.state)
+  else installState({checks:{},tasks:[],notes:[],mastered:{},reading:{},cards:[]})
   baseState=snapshot(state)
   syncLabel('Sincronizado')
-  if(!r.state){
-   dirty=true;await flush()
-  }
-  if(first&&justSignedIn&&r.state===null&&!dirty){
-   try{localStorage.removeItem(key)}catch{}
-  }
-  if(justSignedIn||['entrar','conta'].includes(route()[0])&&first){go('leituras')}
+  if(justSignedIn||['entrar','cadastro'].includes(route()[0])&&first)go(fullAccess?'leituras':passLink?'conta':'inicio')
   if(!modal.open)render()
  }catch{syncLabel('Conexão pendente');if(justSignedIn)toast('Não foi possível carregar os dados. Atualize a página.')}
  finally{authCheck=false}
@@ -311,12 +373,13 @@ document.addEventListener('submit',async ev=>{
  if(setup&&form.elements.check.value!==pass){err.textContent='As duas senhas precisam ser iguais.';return}
  submit.disabled=true;err.textContent='Verificando…'
  try{
-  const r=await service(setup?'activate':'login',{login,pass,invite:setup})
+  const reg=route()[0]==='cadastro'
+  const r=await service(setup?'activate':reg?'register':'login',{login,pass,invite:setup||passLink})
   if(!r.ok){
-   err.textContent=r.status===429?'Muitas tentativas. Aguarde dez minutos.':r.status===403?'Convite expirado ou já utilizado. Entre com sua senha.':r.status===401?'Confira seu usuário e sua senha.':'Não foi possível entrar agora. Tente novamente.'
+   err.textContent=r.status===409?'Usuário já cadastrado ou cadastro em andamento. Tente entrar ou escolha outro nome.':r.status===400?'Confira o nome de usuário e use pelo menos 12 caracteres na senha.':r.status===429?'Muitas tentativas. Aguarde dez minutos.':r.status===403?'Convite expirado ou já utilizado. Entre com sua senha.':r.status===401?'Confira seu usuário e sua senha.':'Não foi possível entrar agora. Tente novamente.'
    return
   }
-  form.reset();setup='';viewUser='';await connectAccount(true)
+  form.reset();setup='';passLink='';viewUser='';await connectAccount(true)
  }catch{err.textContent='Sem conexão com o Atlas. Tente outra vez.'}
  finally{submit.disabled=false}
 })
@@ -350,14 +413,14 @@ const lessonRow=(l,i=L.indexOf(l))=>link('estudo/'+i,badge(byCourse(l))+'<div cl
 const labelTask=(id,txt,min,ref)=>({id,txt,min,ref})
 const db=JSON.parse($('#catalog').textContent)
 function myLibrary(){return db.library||onlineLib}
-const driveOk=x=>x&&typeof x.titulo==='string'&&/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(x.url)
+const driveOk=x=>x&&typeof x.titulo==='string'&&(/^\/api\/atlas\?op=book&id=[a-f0-9]{64}$/.test(x.url)||/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(x.url))
 const listLink=(x,label)=>driveOk(x)?`<a href="${e(x.url)}" target="_blank" rel="noopener noreferrer" class="textlink">${icon('BookOpen')}${e(label)} ${icon('ArrowUpRight')}</a>`:''
 function myRefs(l){
  const lib=myLibrary(),f=lib?.dias?.[l.date]
  const pdf=f?`<a class="secondary" href="${e(f.pdf)}" target="_blank" rel="noopener noreferrer">${icon('Download')}PDF da revisão</a>`:act('pdf','Imprimir ou salvar PDF','secondary')
- return `<section class="qbox qstack"><div class="qfoot"><h3>Leituras da revisão</h3>${pdf}</div>${f?`<div class="links">${listLink(f.cap,'Abrir capítulo')}${listLink(f.res,'Resumo da tutoria')}</div><small>${e(f.trechos)} ${e(f.secoes)}</small>`:''}<div class="links">${link(f?'leituras':'entrar',f?'Minha biblioteca':'Entrar para ver capítulo, resumo e PDF')}</div></section>`
+ return `<section class="qbox qstack"><div class="qfoot"><h3>Leituras da revisão</h3><div class="compact">${act('createCard','+ Flashcard','textlink',l.name)}${pdf}</div></div>${f?`<div class="links">${listLink(f.cap,'Abrir capítulo')}${listLink(f.res,'Resumo da tutoria')}</div><small>${e(f.trechos)} ${e(f.secoes)}</small>`:''}<div class="links">${link(f?'leituras':'entrar',f?'Minha biblioteca':'Entrar para ver capítulo, resumo e PDF')}</div></section>`
 }
-function bookId(f){return f.url.split('/')[5]}
+function bookId(f){return f.id||f.url.split('/')[5]}
 function libItems(q=''){
  const d=myLibrary()
  if(!d)return ''
@@ -366,15 +429,16 @@ function libItems(q=''){
  return `<div class="box padded">${items.filter(find).map(f=>{
  if(f.pdf)return `<div class="doc"><div class="grow"><a class="textlink" target="_blank" rel="noopener noreferrer" href="${e(f.pdf)}">${icon('FileText')}${e(f.titulo)}</a><small>PDF · ${fmt(f.day,{day:'numeric',month:'long',year:'numeric'})}</small></div><a href="${e(f.pdf)}" download class="secondary">${icon('Download')} Baixar</a></div>`
  const id=bookId(f),done=!!state.reading?.[id]
- return `<div class="doc"><div class="grow">${listLink(f,f.titulo.replace(/\.pdf$/i,''))}<small>${e(f.area||'Resumo compartilhado')}</small></div>${qtoggle('readBook',id,icon(done?'CircleCheck':'Circle')+(done?'Revisto':'Marcar revisão'),done)}</div>`
+ return `<div class="doc"><div class="grow">${listLink(f,f.titulo.replace(/\.pdf$/i,''))}<small>${e(f.area||'Resumo compartilhado')}</small>${act('createCard','+ Flashcard','textlink',f.titulo.replace(/\.pdf$/i,''))}</div>${qtoggle('readBook',id,icon(done?'CircleCheck':'Circle')+(done?'Revisto':'Marcar revisão'),done)}</div>`
  }).join('')||empty('Nenhuma leitura encontrada.')}</div>`
 }
 function libraryPage(){
  const lib=myLibrary()
  if(!lib)return intro('Minhas leituras')+`<section class="loginArt"><small>ÁREA PESSOAL</small><h2>Sua biblioteca de Medicina</h2><p>Entre para abrir capítulos, resumos e PDFs e salvar seu progresso entre dispositivos.</p>${link('entrar','Entrar no Atlas','primary')}</section>`
+ if(account&&!fullAccess)return intro('Minhas leituras')+'<section class="qbox qstack"><h2>Acesso à biblioteca</h2><p>Abra o link que recebeu ou peça ao administrador para liberar seu usuário <strong>'+e(account)+'</strong>. Enquanto isso, você já pode estudar e salvar seu progresso.</p><div class="compact">'+(passLink?act('claim','Liberar biblioteca','primary'):'')+link('questoes','Banco de questões','primary')+link('meus-cartoes','Meus flashcards','secondary')+act('syncNow','Atualizar acesso')+'</div></section>'
  const done=lib.capitulos.filter(f=>state.reading?.[bookId(f)]).length
- return intro('Minhas leituras',link('inicio','Voltar ao início'))+
- `<section class="qbox qstack"><div class="qfoot"><h2>${done} de ${lib.capitulos.length} capítulos revistos</h2><span class="chip">${account?'Conta pessoal':'Biblioteca local'}</span></div>${qmeter(done,lib.capitulos.length)}<p class="qsub">Marque cada capítulo ao terminar a revisão. Os originais abrem no Google Drive e as revisões em PDF ficam disponíveis aqui.</p></section>
+ return intro('Minhas leituras',link('meus-cartoes','Meus flashcards','secondary'))+
+ `<section class="qbox qstack"><div class="qfoot"><h2>${done} de ${lib.capitulos.length} capítulos revistos</h2><span class="chip">${account?'Conta pessoal':'Biblioteca local'}</span></div>${qmeter(done,lib.capitulos.length)}<p class="qsub">Marque cada capítulo ao terminar a revisão. ${account?'Os PDFs abrem aqui mesmo, sem precisar do Drive.':'Os originais abrem no Google Drive.'}</p></section>
  <div class="filters"><div class="qbar">${[['capitulos','Capítulos',lib.capitulos.length],['complementos','Resumos',lib.complementos.length],['pdf','PDFs',Object.keys(lib.dias).length]].map(([v,n,k])=>qtoggle('group',v,n+' · '+k,readingGroup===v)).join('')}</div><input class="wide" id="libquery" type="search" placeholder="Buscar nesta seção" aria-label="Buscar leitura"></div><div id="liblist">${libItems()}</div>`
 }
 document.addEventListener('input',ev=>{if(ev.target.id==='libquery')$('#liblist').innerHTML=libItems(ev.target.value)})
@@ -650,7 +714,7 @@ function reviews(){
   const d=shift(l.date,k)
   if(d<=today&&!state.checks['rev'+k+l.key])due.push(link('cartoes/'+i+'/'+k,icon('Layers')+'D+'+k+' · '+e(l.name)+' · '+fmt(d)+icon('ChevronRight'),'doc'))
  }
- return intro('Revisões',link('questoes/erros','Caderno de erros · '+missed().length,'secondary'))+qpromo()+'<div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
+ return intro('Revisões',link('questoes/erros','Caderno de erros · '+missed().length,'secondary'))+qpromo()+'<div class="qbox qstack"><h2>Meus flashcards</h2><p>'+((state.cards||[]).filter(c=>c.due<=today).length)+' para revisar hoje</p><div class="compact">'+act('createCard','Novo flashcard','primary')+link('meus-cartoes','Ver meus cartões · '+(state.cards||[]).length,'secondary')+'</div></div><div class="box padded"><h2>Cartões pendentes</h2>'+(due.join('')||'<p class="muted">Em dia. A agenda retoma os cartões após 1, 7 e 30 dias.</p>')+'</div>'+section('Baralhos')+'<div class="stack">'+L.map((l,i)=>'<div class="box item row">'+badge(byCourse(l))+'<div class="grow"><h3>'+e(l.name)+'</h3><small>'+l.cards.length+' cartões · '+(l.cards.filter((_,j)=>state.mastered[l.key+'-'+j]).length)+' lembrados</small></div>'+bi('anki','Download','Exportar TSV para Anki',i)+link('cartoes/'+i,'Revisar','primary')+'</div>').join('')+'</div>'+section('Estudos')+'<div class="grid">'+L.map((l,i)=>lessonRow(l,i)).join('')+'</div>'
 }
 function study(l,i){
  const c=byCourse(l)
@@ -669,11 +733,11 @@ function render(reset=false){
  const [r='inicio',id,k]=route(), l=/^\d+$/.test(id)?L[id]:null,ci=/^\d+$/.test(id)?C[id]:null
  if(r!=='treino')qpause();else qclock()
  if(l&&!l.date&&(r==='estudo'||r==='cartoes')){l.date=today;state['start'+l.key]=today;save()}
- const tab=({treino:'questoes',resultado:'questoes',estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
+ const tab=({'meus-cartoes':'revisoes',treino:'questoes',resultado:'questoes',estudo:'revisoes',cartoes:'revisoes',disciplina:'disciplinas'})[r]||r||'inicio'
  $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(c)+b,tab===a?'active':'')).join('')
  if(modal.open)modal.close()
  const y=window.scrollY
- app.innerHTML= r==='entrar'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
+ app.innerHTML= r==='meus-cartoes'?personalCards():r==='entrar'||r==='cadastro'?loginPage():r==='conta'?accountPage():r==='leituras'?libraryPage():r==='questoes'?qbank(id):r==='treino'?training():r==='resultado'?qresult():r==='agenda'?agendaPage():r==='disciplinas'||r==='disciplina'?courses(ci):r==='revisoes'?reviews():r==='notas'?notes():r==='estudo'&&l?study(l,id):r==='cartoes'&&l?flash(l,id,k):home()
  if(reset&&k==='questoes')app.querySelector('[data-act=qLesson]')?.scrollIntoView({block:'center'})
  else window.scrollTo(0,reset?0:y)
 }
@@ -706,7 +770,7 @@ function profile(){
    const obj=JSON.parse(await file.text())
    if(obj.version!==1||!Array.isArray(obj.tasks)||!Array.isArray(obj.notes)||!obj.tasks.concat(obj.notes).every(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(+noon(x.date))&&typeof x.id==='string')||!obj.notes.every(n=>typeof n.body==='string')||!obj.checks||!obj.mastered)throw Error()
    if(confirm('Substituir as notas e tarefas atuais pelos dados da cópia?')){
-    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{}};save();render();toast('Cópia restaurada.')
+    tick=0;state={bank:cleanQ(obj.bank),startDate,notes:obj.notes,tasks:obj.tasks.map(({id,txt,min,date})=>({id,txt,min,date})),checks:obj.checks,mastered:obj.mastered,reading:obj.reading||{},cards:Array.isArray(obj.cards)?obj.cards.filter(c=>c&&typeof c.front==='string'&&typeof c.back==='string'&&typeof c.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.due)):[]};save();render();toast('Cópia restaurada.')
    }
   }catch{show('Falha na leitura','Selecione um arquivo JSON exportado pelo Atlas.')}
  }
@@ -722,6 +786,21 @@ document.addEventListener('click',ev=>{
  const {act:a,id}=btn.dataset
  if(a.startsWith('q'))return qact(a,id)
  switch(a){
+ case 'invite':case 'panel':case 'cancel':case 'allow':case 'deny':case 'claim':manage(a,id,btn);return
+ case 'createCard':composeCard('',id);return
+ case 'editCard':composeCard(id,'');return
+ case 'practice':case 'revealCard':practice(id,a==='revealCard');return
+ case 'knowCard':case 'missCard':{
+  const c=state.cards.find(x=>x.id===id)
+  if(!c)return
+  c.level=a==='knowCard'?Math.min(3,c.level+1):0
+  c.due=shift(today,[0,1,7,30][c.level])
+  state.cards=state.cards.filter(x=>x.id!==id).concat(c)
+  save();render()
+  if(state.cards.some(x=>x.due<=today&&x.id!==id))practice('')
+  else toast(c.level?'Próxima revisão em '+fmt(c.due):'Cartão mantido para hoje.')
+  return
+ }
  case 'group':if(['capitulos','complementos','pdf'].includes(id)){readingGroup=id;render()}return
  case 'readBook':{
   const query=$('#libquery')?.value||''
@@ -773,7 +852,7 @@ document.addEventListener('input',ev=>{
 })
 document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!modal.open&&!ev.target.matches('input,textarea,select')){ev.preventDefault();search()}})
 document.addEventListener('click',ev=>{if(ev.target.closest('a')?.hash===location.hash && location.hash==='#inicio'){selected=today;render(true)}})
-window.addEventListener('hashchange',()=>{deck=0;flip=false;if(route()[0]==='inicio')selected=today;render(true)})
+window.addEventListener('hashchange',()=>{receiveLink();deck=0;flip=false;if(route()[0]==='inicio')selected=today;render(true)})
 document.addEventListener('visibilitychange',()=>{const t=dayOf(new Date());if(!document.hidden&&today!==t&&!modal.open){selected=today=t;render(true)}})
 $('[data-act="search"]').innerHTML=icon('Search')
 syncLabel('')

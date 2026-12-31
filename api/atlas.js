@@ -5,7 +5,7 @@ import {promisify} from 'node:util'
 const origin='https://atlas-medicina-umber.vercel.app'
 const lifetime=21*86400
 const cookie='__Host-atlas'
-const account='conta/perfil.json', progress='conta/progresso.json'
+const account='conta/perfil.json'
 const hash=v=>createHash('sha256').update(v).digest('hex')
 const passwordKey=(v,salt)=>promisify(scrypt)(v,salt,64,{N:131072,r:8,p:1,maxmem:200*1024*1024})
 const read=async path=>{
@@ -20,9 +20,46 @@ const sessionCookie=(token,age)=>cookie+'='+token+'; Secure; HttpOnly; Path=/; S
 const safeObj=o=>o&&typeof o==='object'&&!Array.isArray(o)
 function validState(s){
  if(!safeObj(s)||!safeObj(s.checks)||!safeObj(s.mastered)||!Array.isArray(s.notes)||!Array.isArray(s.tasks)||!safeObj(s.bank)||!Array.isArray(s.bank.log))return false
+ if(s.cards!==undefined&&(!Array.isArray(s.cards)||!s.cards.every(c=>safeObj(c)&&typeof c.id==='string'&&typeof c.front==='string'&&typeof c.back==='string')))return false
  if(!s.notes.every(n=>safeObj(n)&&typeof n.id==='string'&&typeof n.title==='string'&&typeof n.body==='string'&&/^\d{4}-\d\d-\d\d$/.test(n.date)))return false
  if(!s.tasks.every(t=>safeObj(t)&&typeof t.id==='string'&&typeof t.txt==='string'&&/^\d{4}-\d\d-\d\d$/.test(t.date)))return false
  return true
+}
+import {Readable} from 'node:stream'
+import {pipeline} from 'node:stream/promises'
+const members='conta/alunos.json'
+const inviteTTL=7*86400000
+const freshCode=()=>randomBytes(32).toString('base64url')
+const newGroup=()=>({users:[],passes:[]})
+const validName=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_.-]{2,29}$/.test(s)
+function createPass(group,now){
+ const code=freshCode()
+ group.passes=group.passes.filter(p=>now<p.until).slice(-9)
+ group.passes.push({id:hash(code),until:now+inviteTTL})
+ return code
+}
+function redeem(group,code,student,now){
+ if(typeof code!=='string'||code.length!==43)return false
+ const i=group.passes.findIndex(p=>p.id===hash(code)&&p.until>now)
+ if(i===-1)return false
+ group.passes.splice(i,1)
+ student.access=true
+ return true
+}
+async function library(admin){
+ const [lib,files]=await Promise.all([read('leitura/acervo.json'),read('leitura/documentos.json')])
+ if(!lib||!files)throw Error('acervo')
+ function book(x){
+  if(!x)return null
+  const original=x.url.split('/')[5],key=hash(original)
+  if(!files.data[key])return null
+  return {titulo:x.titulo,area:x.area,id:admin?original:key,url:'/api/atlas?op=book&id='+key}
+ }
+ const out={atlas:1,capitulos:lib.data.capitulos.map(book).filter(Boolean),complementos:lib.data.complementos.map(book).filter(Boolean),dias:{}}
+ for(const [day,d] of Object.entries(lib.data.dias)){
+  out.dias[day]={cap:book(d.cap),res:book(d.res),trechos:d.trechos,secoes:d.secoes,pdf:'/api/atlas?op=pdf&day='+day}
+ }
+ return out
 }
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store, max-age=0')
@@ -43,53 +80,111 @@ export default async function handler(req,res){
    if(Buffer.byteLength(JSON.stringify(req.body))>(op==='save'?2500000:3000))return fail(413)
   }else if(req.method!=='GET')return fail(405)
   const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1)
-  const starting=post&&['activate','login'].includes(op)
+  const starting=post&&['activate','login','register'].includes(op)
   if(!starting&&!token)return fail(401)
-  const owner=await read(account)
-  if(!owner)return fail(503)
-  const user=owner.data, now=Date.now()
-  const sessions=(user.sessions||[]).filter(s=>s.until>now)
+  const now=Date.now()
+  const credentials=starting?req.body:{}
+  const {login,pass,invite}=credentials
+  if(starting&&(!validName(login)||typeof pass!=='string'||pass.length<12||pass.length>160))return fail(400)
+  const primary=starting||!token.startsWith('s.')?await read(account):null
+  if((starting||!token.startsWith('s.'))&&!primary)return fail(503)
+  const admin=starting?login===primary.data.login:!!primary
+  if(admin&&op==='register')return fail(409)
+  if(!admin&&op==='activate')return fail(403)
+  const roster=(!admin||['panel','permit','invite','cancel'].includes(op))?await read(members):null
+  const group=roster?.data||newGroup()
+  const saveGroup=()=>write(members,group,roster?.etag)
   const sid=token&&hash(token)
-  const logged=sessions.some(s=>s.id===sid)
+  let user=admin?primary.data:group.users.find(u=>starting?u.login===login:u.sessions.some(s=>s.id===sid&&s.until>now))
+  if(op==='register'&&post){
+   if(user)return fail(409)
+   if(group.users.length>=100)return fail(429)
+   const ip=hash((req.headers['x-vercel-forwarded-for']||req.headers['x-real-ip']||'local')+Math.floor(now/3600000))
+   if(group.users.filter(u=>u.ip===ip).length>=5)return fail(429)
+   user={login,access:false,uid:freshCode(),sessions:[],ip}
+   group.users.push(user)
+  }
+  if(!user)return fail(401)
+  const sessions=(user.sessions||[]).filter(s=>s.until>now)
+  const saveUser=()=>admin?write(account,user,primary.etag):saveGroup()
   if(starting){
-   const {login,pass,invite}=req.body
-   if(typeof pass!=='string'||pass.length<12||pass.length>160||typeof login!=='string')return fail(400)
-   if(op==='activate'){
-    if(user.password||!user.invite||user.expires<now||typeof invite!=='string'||!timingSafeEqual(Buffer.from(user.invite),Buffer.from(hash(invite))))return fail(403)
-    if(login!==user.login)return fail(403)
+   if(op==='activate'||op==='register'){
+    if(op==='activate'){
+     if(user.password||!user.invite||user.expires<now||typeof invite!=='string'||!timingSafeEqual(Buffer.from(user.invite),Buffer.from(hash(invite))))return fail(403)
+     delete user.invite;delete user.expires
+    }
     user.salt=randomBytes(24).toString('hex')
     user.password=(await passwordKey(pass,user.salt)).toString('hex')
-    delete user.invite;delete user.expires
    }else{
-    if(!user.password||login.toLowerCase()!==user.login)return fail(401)
+    if(!user.password)return fail(401)
     if(user.blocked>now)return fail(429)
     const computed=await passwordKey(pass,user.salt)
     if(!timingSafeEqual(computed,Buffer.from(user.password,'hex'))){
      user.failures=(user.failures||0)+1
      if(user.failures>=6){user.blocked=now+600000;user.failures=0}
-     await write(account,user,owner.etag);return fail(401)
+     await saveUser();return fail(401)
     }
    }
-   const fresh=randomBytes(32).toString('base64url')
+   if(invite&&!admin&&!user.access&&!redeem(group,invite,user,now))return fail(403)
+   const fresh=(admin?'':'s.')+freshCode()
    user.sessions=sessions.filter(s=>s.id!==sid).slice(-9).concat({id:hash(fresh),until:now+lifetime*1000})
    user.failures=0;user.blocked=0
-   await write(account,user,owner.etag)
+   await saveUser()
    res.setHeader('Set-Cookie',sessionCookie(fresh,lifetime))
    return json(200,{ok:true})
   }
-  if(!logged)return fail(401)
+  if(!sessions.some(s=>s.id===sid))return fail(401)
+  const access=admin||user.access===true
+  const progress=admin?'conta/progresso.json':'conta/estudo/'+user.uid+'.json'
   if(op==='logout'&&post){
    user.sessions=sessions.filter(s=>s.id!==sid)
-   await write(account,user,owner.etag)
-   res.setHeader('Set-Cookie',sessionCookie('',0));return json(200,{ok:true})
+   await saveUser()
+   res.setHeader('Set-Cookie',sessionCookie('',0))
+   return json(200,{ok:true})
+  }
+  if(['panel','permit','invite','cancel'].includes(op)){
+   if(!admin)return fail(403)
+   if(op==='panel'&&!post)return json(200,{ok:true,students:group.users.map(({login,access})=>({login,access})),unused:group.passes.filter(p=>p.until>now).length})
+   if(!post)return fail(405)
+   if(op==='invite'){
+    const code=createPass(group,now)
+    await saveGroup()
+    return json(200,{ok:true,code})
+   }
+   if(op==='permit'){
+    const u=group.users.find(u=>u.login===req.body.login)
+    if(!u||typeof req.body.access!=='boolean')return fail(400)
+    u.access=req.body.access
+   }else if(op==='cancel')group.passes=[]
+   else return fail(405)
+   await saveGroup()
+   return json(200,{ok:true})
+  }
+  if(op==='redeem'&&post&&!admin){
+   if(!access&&!redeem(group,req.body.code,user,now))return fail(403)
+   if(!access)await saveGroup()
+   return json(200,{ok:true})
   }
   if(op==='load'&&!post){
-   const [p,lib]=await Promise.all([read(progress),read('leitura/acervo.json')])
-   if(!lib)return fail(503)
-   for(const [day,d] of Object.entries(lib.data.dias))d.pdf='/api/atlas?op=pdf&day='+encodeURIComponent(day)
-   return json(200,{login:user.login,lib:lib.data,state:p?.data||null,version:p?.etag||null})
+   const [p,lib]=await Promise.all([read(progress),access?library(admin):{capitulos:[],complementos:[],dias:{}}])
+   return json(200,{login:user.login,admin,access,lib,state:p?.data||null,version:p?.etag||null})
+  }
+  if(op==='book'&&!post){
+   if(!access)return fail(403)
+   const id=url.searchParams.get('id')
+   if(!/^[a-f0-9]{64}$/.test(id))return fail(404)
+   const path=(await read('leitura/documentos.json'))?.data[id]
+   if(!/^leitura\/arquivos\/[a-f0-9]{64}\.pdf$/.test(path))return fail(404)
+   const doc=await get(path,{access:'private'})
+   if(!doc)return fail(404)
+   res.setHeader('Content-Type','application/pdf')
+   res.setHeader('Content-Disposition','inline; filename="Atlas-'+id.slice(0,10)+'.pdf"')
+   res.statusCode=200
+   await pipeline(Readable.fromWeb(doc.stream),res)
+   return
   }
   if(op==='pdf'&&!post){
+   if(!access)return fail(403)
    const day=url.searchParams.get('day')
    if(!/^\d{4}-\d\d-\d\d$/.test(day))return fail(404)
    const path=(await read('leitura/acervo.json'))?.data.dias[day]?.pdf
@@ -101,6 +196,7 @@ export default async function handler(req,res){
    res.statusCode=200;return res.end(Buffer.from(await new Response(doc.stream).arrayBuffer()))
   }
   if(op==='save'&&post){
+   if(req.body.login!==user.login)return fail(401)
    const {version,state}=req.body
    if(!validState(state))return fail(400)
    const p=await read(progress)
@@ -117,5 +213,5 @@ export default async function handler(req,res){
    }
   }
   return fail(404)
- }catch(err){return fail(err instanceof BlobPreconditionFailedError?409:503)}
+ }catch(err){if(res.headersSent){res.destroy();return}return fail(err instanceof BlobPreconditionFailedError?409:503)}
 }
